@@ -354,6 +354,16 @@ def eval_football(p):
     r = parse(p["seleccion"], home, away)
     n = norm(p["seleccion"])
     T = m["teams"]
+    if p["mercado"] == "Doble oportunidad" or "doble oportunidad" in n:
+        body = n.replace("doble oportunidad", " ")
+        hs_ = any(w in body for w in toks(home)); as__ = any(w in body for w in toks(away))
+        draw_ = "empate" in body
+        s0, s1 = T[0]["score"], T[1]["score"]
+        if draw_ and hs_ and not as__: cond = s0 >= s1
+        elif draw_ and as__ and not hs_: cond = s1 >= s0
+        elif (not draw_) and hs_ and as__: cond = s0 != s1
+        else: return None, "selección no interpretada"
+        return ("Ganó" if cond else "Perdió"), f"marcador {s0}-{s1} (doble oportunidad)"
     if r["stat"] == "btts":
         if "tarjeta" in n or p["mercado"] == "Tarjetas":
             ch = m["tot"]["yellow"][0] + m["tot"]["red"][0]; ca = m["tot"]["yellow"][1] + m["tot"]["red"][1]
