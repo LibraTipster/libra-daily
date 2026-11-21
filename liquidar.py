@@ -153,7 +153,7 @@ def parse(sel, home, away):
     if re.search(r"primer tiempo|1 er|1er|1t|primera mitad|1st half|1 tiempo|primer t", n): r["per"] = "FH"
     elif re.search(r"segundo tiempo|2 o tiempo|2o tiempo|2t|segunda mitad|2 do|2do|2 tiempo", n): r["per"] = "SH"
     else: r["per"] = "All"
-    m = re.search(r"(mas|menos)\s*(?:de\s*)?(\d+\.\d)", n)
+    m = re.search(r"(mas|menos)\s*(?:de\s*)?(\d+(?:\.\d)?)", n)
     if m:
         r["dir"] = m.group(1); r["line"] = float(m.group(2))
     else:
@@ -357,7 +357,7 @@ def eval_football(p):
     if p["mercado"] == "Doble oportunidad" or "doble oportunidad" in n:
         body = n.replace("doble oportunidad", " ")
         hs_ = any(w in body for w in toks(home)); as__ = any(w in body for w in toks(away))
-        draw_ = "empate" in body
+        draw_ = bool(re.search(r"empate|empata", body)) and "sin empate" not in body
         s0, s1 = T[0]["score"], T[1]["score"]
         if draw_ and hs_ and not as__: cond = s0 >= s1
         elif draw_ and as__ and not hs_: cond = s1 >= s0
