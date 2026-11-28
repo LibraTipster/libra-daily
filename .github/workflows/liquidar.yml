@@ -16,6 +16,8 @@ concurrency:
 jobs:
   liquidar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,3 +42,25 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           DRY: ${{ github.event.inputs.dry || '0' }}
+      - name: Cerebro (estadisticas por liga y mercado)
+        if: always()
+        continue-on-error: true
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "04" ] || [ "$H" = "11" ]; then
+            python cerebro.py
+          else
+            echo "cerebro: fuera de horario, se omite"
+          fi
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      - name: Guardar cerebro en el repo
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -d cerebro ]; then
+            git config user.name "libra-bot"
+            git config user.email "libra-bot@users.noreply.github.com"
+            git add cerebro
+            git diff --cached --quiet || (git commit -m "cerebro: actualizar estadisticas" && git push)
+          fi
