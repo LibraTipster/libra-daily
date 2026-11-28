@@ -66,7 +66,7 @@ def rt(s):
 
 # ---------------------------------------------------------------- utilidades de nombres
 _TR = str.maketrans({"ø": "o", "æ": "ae", "ð": "d", "þ": "th", "ł": "l", "đ": "d", "ß": "ss", "œ": "oe"})
-ALIAS = {"copenhagen": "kobenhavn", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
+ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "kobenhavn", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
          "man": "manchester", "utd": "united", "sporting cp": "sporting", "malmo ff": "malmo", "gothenburg": "goteborg",
          "spurs": "tottenham", "wolves": "wolverhampton", "sheffield utd": "sheffield united",
          "belgica": "belgium", "italia": "italy", "paises bajos": "netherlands", "holanda": "netherlands", "alemania": "germany",
@@ -340,17 +340,120 @@ def football_value(m, r):
     return pick(a), f"{label}{pl} {a[0]}-{a[1]}", okk
 
 
+
+# ---------------------------------------------------------------- respaldo: FotMob (cubre ligas que ESPN no tiene: Suiza, Chipre, etc.)
+_fm = {}
+FM_KEYS = {"corners": "corners", "shots": "total_shots", "sot": "ShotsOnTarget", "offsides": "Offsides", "fouls": "fouls",
+           "yellow": "yellow_cards", "red": "red_cards"}
+
+
+def fm_matches(d):
+    k = d.strftime("%Y%m%d")
+    if k not in _fm:
+        j = http(f"https://www.fotmob.com/api/data/matches?date={k}&timezone=America%2FBogota&ccode3=COL")
+        out = []
+        for l in (j or {}).get("leagues", []) or []:
+            for m in l.get("matches", []) or []:
+                out.append(m)
+        _fm[k] = out
+    return _fm[k]
+
+
+def fm_find(home, away, d, hora=""):
+    ms = []
+    for off in (0, 1, -1):
+        ms += fm_matches(d + dt.timedelta(days=off))
+    exp = None
+    mh = re.match(r"\s*(\d{1,2}):(\d{2})", hora or "")
+    if mh:
+        exp = dt.datetime.combine(d, dt.time(int(mh.group(1)), int(mh.group(2))), tzinfo=dt.timezone.utc) + dt.timedelta(hours=5)
+    best = None
+    for m in ms:
+        try:
+            hn, an = m["home"]["name"], m["away"]["name"]
+        except Exception:
+            continue
+        if exp is not None:
+            try: gap = abs((dt.datetime.fromisoformat(m["status"]["utcTime"].replace("Z", "+00:00")) - exp).total_seconds())
+            except Exception: continue
+            if gap > 3 * 3600: continue
+        s_d = min(sim(home, hn), sim(away, an)); s_s = min(sim(home, an), sim(away, hn))
+        s = max(s_d, s_s)
+        if s >= 0.5 and (best is None or s > best[0]):
+            best = (s, m, s_s > s_d)
+    return best
+
+
+def fm_stat(det, period, key):
+    try:
+        for g in det["content"]["stats"]["Periods"][period]["stats"]:
+            for s in g.get("stats", []):
+                if s.get("key") == key and isinstance(s.get("stats"), list) and len(s["stats"]) == 2:
+                    return [int(float(x)) for x in s["stats"]]
+    except Exception:
+        pass
+    return None
+
+
+def fm_build(m, swapped, det):
+    """Misma estructura que build_match, con datos de FotMob. Lado 0 = local del pick.
+    'missing' = estadísticas que FotMob no trae (no se liquida con ellas); 'ok' por mitad solo si FH+SH == total."""
+    hs, as_ = int(m["home"].get("score") or 0), int(m["away"].get("score") or 0)
+    sc = [as_, hs] if swapped else [hs, as_]
+    teams = [{"name": "", "tid": "", "st": [], "score": sc[0], "ls": []}, {"name": "", "tid": "", "st": [], "score": sc[1], "ls": []}]
+    tot, per, ok, missing = {}, {s: {"FH": [0, 0], "SH": [0, 0]} for s in FM_KEYS}, {}, set()
+    rv = (lambda x: x[::-1] if x else x) if swapped else (lambda x: x)
+    for s, key in FM_KEYS.items():
+        a = rv(fm_stat(det, "All", key))
+        if a is None:
+            if s != "red": missing.add(s)  # FotMob omite tarjetas rojas cuando no hubo
+            tot[s] = [0, 0]; ok[s] = (s == "red")
+            continue
+        tot[s] = a
+        fh, sh = rv(fm_stat(det, "FirstHalf", key)), rv(fm_stat(det, "SecondHalf", key))
+        if fh and sh and [fh[i] + sh[i] for i in range(2)] == a:
+            per[s]["FH"], per[s]["SH"] = fh, sh; ok[s] = True
+        else:
+            ok[s] = False
+    ok["goals"] = False  # goles por mitad no verificables en este respaldo (el total sí se usa)
+    return {"fin": True, "teams": teams, "tot": tot, "per": per, "ok": ok, "missing": missing, "src": "fotmob"}
+
+
+def eval_football_fm(p, home, away, d):
+    f = fm_find(home, away, d, p.get("hora", ""))
+    if not f: return None, None, "partido no encontrado (ESPN ni FotMob)"
+    _, m, swapped = f
+    st = m.get("status", {})
+    if st.get("cancelled") or (st.get("reason") or {}).get("shortKey") in ("postponed_short", "canceled_short", "cancelled_short"):
+        try: ko = dt.datetime.fromisoformat(st["utcTime"].replace("Z", "+00:00"))
+        except Exception: ko = None
+        if ko and dt.datetime.now(dt.timezone.utc) > ko + dt.timedelta(hours=3):
+            return "NULO", None, "partido aplazado/cancelado (FotMob)"
+        return None, None, "no terminado"
+    if not st.get("finished"): return None, None, "no terminado"
+    det = http(f"https://www.fotmob.com/api/data/matchDetails?matchId={m['id']}")
+    if not det: return None, None, "sin detalle FotMob"
+    return None, fm_build(m, swapped, det), ""
+
+
 def eval_football(p):
     d = dt.date.fromisoformat(p["fecha"][:10])
     if " vs " not in p["partido"]: return None, "partido sin formato"
     home, away = p["partido"].split(" vs ", 1)
     f = find_event(home, away, d, p.get("hora", ""))
-    if not f: return None, "partido no encontrado en ESPN"
-    _, ev, swapped = f
-    if not ev["competitions"][0]["status"]["type"].get("completed"): return None, "no terminado"
-    summ = detail(ev["id"])
-    if not summ: return None, "sin detalle ESPN"
-    m = build_match(ev, summ, home, away)
+    if f:
+        _, ev, swapped = f
+        stt = ev["competitions"][0]["status"]["type"]
+        if stt.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_CANCELLED"):
+            return "Nulo", "partido aplazado/cancelado (ESPN)"
+        if not stt.get("completed"): return None, "no terminado"
+        summ = detail(ev["id"])
+        if not summ: return None, "sin detalle ESPN"
+        m = build_match(ev, summ, home, away)
+    else:
+        res0, m, info0 = eval_football_fm(p, home, away, d)
+        if res0 == "NULO": return "Nulo", info0
+        if m is None: return None, info0
     r = parse(p["seleccion"], home, away)
     n = norm(p["seleccion"])
     T = m["teams"]
@@ -365,6 +468,7 @@ def eval_football(p):
         else: return None, "selección no interpretada"
         return ("Ganó" if cond else "Perdió"), f"marcador {s0}-{s1} (doble oportunidad)"
     if r["stat"] == "btts":
+        if ("tarjeta" in n or p["mercado"] == "Tarjetas") and {"yellow", "red"} & m.get("missing", set()): return None, "estadística no disponible en FotMob"
         if "tarjeta" in n or p["mercado"] == "Tarjetas":
             ch = m["tot"]["yellow"][0] + m["tot"]["red"][0]; ca = m["tot"]["yellow"][1] + m["tot"]["red"][1]
             cond = (not (ch >= 2 and ca >= 2)) if re.search(r"no reciben", n) else (ch >= 1 and ca >= 1)
@@ -373,6 +477,8 @@ def eval_football(p):
         if re.search(r"\bno\b", n) and "sí" not in p["seleccion"].lower(): cond = not cond
         return ("Ganó" if cond else "Perdió"), f"marcador {T[0]['score']}-{T[1]['score']}"
     if "line" not in r or "dir" not in r or r["stat"] == "?": return None, "selección no interpretada"
+    need = {"corners": ["corners"], "cards": ["yellow", "red"], "shots": ["shots"], "sot": ["sot"], "offsides": ["offsides"], "fouls": ["fouls"]}.get(r["stat"], [])
+    if any(x in m.get("missing", set()) for x in need): return None, "estadística no disponible en FotMob"
     v, txt_, ok = football_value(m, r)
     if v is None: return None, "selección no interpretada"
     if not ok: return None, "dato por mitad no verificable en ESPN"
