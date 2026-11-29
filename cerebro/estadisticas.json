@@ -1,44 +1,44 @@
 {
- "actualizado": "2026-11-28",
+ "actualizado": "2026-11-29",
  "total": {
-  "n": 1859,
-  "g": 1358,
-  "p": 501,
+  "n": 1870,
+  "g": 1367,
+  "p": 503,
   "tasa": 73.1,
   "prometida": 75.9,
   "brecha": -2.8,
-  "holgura_media": 1.26,
+  "holgura_media": 1.27,
   "veredicto": "OK"
  },
  "mercado_dir": {
   "Goles|Menos": {
-   "n": 384,
-   "g": 288,
+   "n": 388,
+   "g": 292,
    "p": 96,
-   "tasa": 75.0,
+   "tasa": 75.3,
    "prometida": 76.8,
-   "brecha": -1.8,
-   "holgura_media": 0.77,
+   "brecha": -1.5,
+   "holgura_media": 0.78,
    "veredicto": "OK"
   },
   "Goles|Más": {
-   "n": 358,
-   "g": 278,
-   "p": 80,
-   "tasa": 77.7,
+   "n": 362,
+   "g": 281,
+   "p": 81,
+   "tasa": 77.6,
    "prometida": 76.1,
    "brecha": 1.6,
-   "holgura_media": 1.02,
+   "holgura_media": 1.01,
    "veredicto": "OK"
   },
   "Corners|Más": {
-   "n": 253,
-   "g": 179,
-   "p": 74,
-   "tasa": 70.8,
+   "n": 255,
+   "g": 180,
+   "p": 75,
+   "tasa": 70.6,
    "prometida": 75.5,
-   "brecha": -4.8,
-   "holgura_media": 1.99,
+   "brecha": -4.9,
+   "holgura_media": 2.05,
    "veredicto": "OK"
   },
   "Corners|Menos": {
@@ -61,6 +61,16 @@
    "holgura_media": null,
    "veredicto": "TOPE"
   },
+  "Doble oportunidad|Otro": {
+   "n": 76,
+   "g": 62,
+   "p": 14,
+   "tasa": 81.6,
+   "prometida": 75.6,
+   "brecha": 6.0,
+   "holgura_media": null,
+   "veredicto": "OK"
+  },
   "Otro|Otro": {
    "n": 75,
    "g": 54,
@@ -68,16 +78,6 @@
    "tasa": 72.0,
    "prometida": 75.0,
    "brecha": -3.0,
-   "holgura_media": null,
-   "veredicto": "OK"
-  },
-  "Doble oportunidad|Otro": {
-   "n": 75,
-   "g": 61,
-   "p": 14,
-   "tasa": 81.3,
-   "prometida": 75.6,
-   "brecha": 5.8,
    "holgura_media": null,
    "veredicto": "OK"
   },
@@ -254,13 +254,13 @@
    "veredicto": "OK"
   },
   "Corners|Más|8.5": {
-   "n": 67,
-   "g": 49,
+   "n": 68,
+   "g": 50,
    "p": 18,
-   "tasa": 73.1,
+   "tasa": 73.5,
    "prometida": 75.2,
-   "brecha": -2.1,
-   "holgura_media": 2.96,
+   "brecha": -1.7,
+   "holgura_media": 3.13,
    "veredicto": "OK"
   },
   "Corners|Más|9.5": {
@@ -294,13 +294,13 @@
    "veredicto": "OK"
   },
   "Goles|Menos|3.5": {
-   "n": 72,
-   "g": 58,
+   "n": 73,
+   "g": 59,
    "p": 14,
-   "tasa": 80.6,
+   "tasa": 80.8,
    "prometida": 75.5,
-   "brecha": 5.1,
-   "holgura_media": 1.09,
+   "brecha": 5.3,
+   "holgura_media": 1.1,
    "veredicto": "OK"
   },
   "Goles|Menos|4.5": {
@@ -334,23 +334,23 @@
    "veredicto": "OK"
   },
   "Goles|Más|1.5": {
-   "n": 96,
-   "g": 77,
+   "n": 97,
+   "g": 78,
    "p": 19,
-   "tasa": 80.2,
+   "tasa": 80.4,
    "prometida": 76.4,
-   "brecha": 3.8,
-   "holgura_media": 1.22,
+   "brecha": 4.0,
+   "holgura_media": 1.2,
    "veredicto": "OK"
   },
   "Goles|Más|2.5": {
-   "n": 44,
+   "n": 45,
    "g": 33,
-   "p": 11,
-   "tasa": 75.0,
+   "p": 12,
+   "tasa": 73.3,
    "prometida": 74.4,
-   "brecha": 0.6,
-   "holgura_media": 1.46,
+   "brecha": -1.0,
+   "holgura_media": 1.34,
    "veredicto": "OK"
   },
   "Tarjetas|Menos|5.5": {
@@ -416,13 +416,13 @@
    "veredicto": "muestra chica"
   },
   "Brasileirão A|Goles|Menos": {
-   "n": 24,
-   "g": 18,
+   "n": 25,
+   "g": 19,
    "p": 6,
-   "tasa": 75.0,
+   "tasa": 76.0,
    "prometida": 76.6,
-   "brecha": -1.6,
-   "holgura_media": 0.79,
+   "brecha": -0.6,
+   "holgura_media": 0.82,
    "veredicto": "OK"
   },
   "Brasileirão A|Corners|Más": {
@@ -446,13 +446,13 @@
    "veredicto": "OK"
   },
   "Brasileirão B|Goles|Menos": {
-   "n": 13,
-   "g": 10,
+   "n": 14,
+   "g": 11,
    "p": 3,
-   "tasa": 76.9,
-   "prometida": 75.2,
-   "brecha": 1.7,
-   "holgura_media": 1.39,
+   "tasa": 78.6,
+   "prometida": 75.4,
+   "brecha": 3.1,
+   "holgura_media": 1.4,
    "veredicto": "muestra chica"
   },
   "Brasileirão B|Corners|Más": {
@@ -796,24 +796,24 @@
    "veredicto": "BLOQUEADA"
   },
   "Liga MX|Corners|Más": {
-   "n": 18,
-   "g": 15,
+   "n": 19,
+   "g": 16,
    "p": 3,
-   "tasa": 83.3,
-   "prometida": 75.6,
-   "brecha": 7.8,
-   "holgura_media": 1.86,
+   "tasa": 84.2,
+   "prometida": 75.5,
+   "brecha": 8.7,
+   "holgura_media": 2.5,
    "veredicto": "OK"
   },
   "Liga MX|Goles|Más": {
-   "n": 14,
-   "g": 11,
+   "n": 16,
+   "g": 13,
    "p": 3,
-   "tasa": 78.6,
-   "prometida": 77.4,
-   "brecha": 1.2,
-   "holgura_media": 1.5,
-   "veredicto": "muestra chica"
+   "tasa": 81.2,
+   "prometida": 77.6,
+   "brecha": 3.7,
+   "holgura_media": 1.42,
+   "veredicto": "OK"
   },
   "Liga MX|Goles|Menos": {
    "n": 8,
@@ -896,24 +896,24 @@
    "veredicto": "muestra chica"
   },
   "MLS|Goles|Menos": {
-   "n": 22,
-   "g": 16,
+   "n": 24,
+   "g": 18,
    "p": 6,
-   "tasa": 72.7,
+   "tasa": 75.0,
    "prometida": 76.9,
-   "brecha": -4.2,
-   "holgura_media": 1.32,
+   "brecha": -1.9,
+   "holgura_media": 1.39,
    "veredicto": "OK"
   },
   "MLS|Goles|Más": {
-   "n": 15,
+   "n": 16,
    "g": 11,
-   "p": 4,
-   "tasa": 73.3,
-   "prometida": 75.7,
-   "brecha": -2.4,
-   "holgura_media": 0.59,
-   "veredicto": "OK"
+   "p": 5,
+   "tasa": 68.8,
+   "prometida": 75.6,
+   "brecha": -6.8,
+   "holgura_media": 0.42,
+   "veredicto": "TOPE"
   },
   "MLS|Corners|Menos": {
    "n": 10,
@@ -926,12 +926,12 @@
    "veredicto": "muestra chica"
   },
   "MLS|Corners|Más": {
-   "n": 8,
+   "n": 9,
    "g": 7,
-   "p": 1,
-   "tasa": 87.5,
-   "prometida": 74.9,
-   "brecha": 12.6,
+   "p": 2,
+   "tasa": 77.8,
+   "prometida": 74.8,
+   "brecha": 3.0,
    "holgura_media": 3.07,
    "veredicto": "muestra chica"
   },
@@ -1158,23 +1158,33 @@
    "veredicto": "TOPE"
   },
   "Liga BetPlay": {
-   "n": 31,
-   "g": 20,
+   "n": 32,
+   "g": 21,
    "p": 11,
-   "tasa": 64.5,
-   "prometida": 76.5,
-   "brecha": -12.0,
-   "holgura_media": 0.91,
+   "tasa": 65.6,
+   "prometida": 76.4,
+   "brecha": -10.8,
+   "holgura_media": 0.89,
    "veredicto": "TOPE"
   },
   "Liga Profesional Argentina": {
-   "n": 66,
-   "g": 44,
+   "n": 67,
+   "g": 45,
    "p": 22,
-   "tasa": 66.7,
-   "prometida": 75.2,
-   "brecha": -8.5,
+   "tasa": 67.2,
+   "prometida": 75.1,
+   "brecha": -8.0,
    "holgura_media": 1.31,
+   "veredicto": "TOPE"
+  },
+  "MLS": {
+   "n": 68,
+   "g": 47,
+   "p": 21,
+   "tasa": 69.1,
+   "prometida": 75.5,
+   "brecha": -6.4,
+   "holgura_media": 1.42,
    "veredicto": "TOPE"
   },
   "WTA 250 Hong Kong (cuartos)": {
@@ -1196,16 +1206,6 @@
    "brecha": -6.6,
    "holgura_media": 1.52,
    "veredicto": "TOPE"
-  },
-  "MLS": {
-   "n": 64,
-   "g": 45,
-   "p": 19,
-   "tasa": 70.3,
-   "prometida": 75.5,
-   "brecha": -5.2,
-   "holgura_media": 1.46,
-   "veredicto": "OK"
   },
   "Conference League": {
    "n": 44,
@@ -1248,12 +1248,12 @@
    "veredicto": "OK"
   },
   "Brasileirão A": {
-   "n": 70,
-   "g": 51,
+   "n": 71,
+   "g": 52,
    "p": 19,
-   "tasa": 72.9,
-   "prometida": 75.6,
-   "brecha": -2.8,
+   "tasa": 73.2,
+   "prometida": 75.7,
+   "brecha": -2.4,
    "holgura_media": 1.26,
    "veredicto": "OK"
   },
@@ -1378,23 +1378,23 @@
    "veredicto": "OK"
   },
   "Brasileirão B": {
-   "n": 36,
-   "g": 29,
+   "n": 37,
+   "g": 30,
    "p": 7,
-   "tasa": 80.6,
-   "prometida": 75.2,
-   "brecha": 5.4,
-   "holgura_media": 0.81,
+   "tasa": 81.1,
+   "prometida": 75.3,
+   "brecha": 5.8,
+   "holgura_media": 0.83,
    "veredicto": "OK"
   },
   "Liga MX": {
-   "n": 64,
-   "g": 53,
+   "n": 67,
+   "g": 56,
    "p": 11,
-   "tasa": 82.8,
-   "prometida": 75.6,
-   "brecha": 7.2,
-   "holgura_media": 2.08,
+   "tasa": 83.6,
+   "prometida": 75.7,
+   "brecha": 7.9,
+   "holgura_media": 2.26,
    "veredicto": "OK"
   }
  }
