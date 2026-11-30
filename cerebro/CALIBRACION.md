@@ -1,6 +1,6 @@
 # Calibración real (actualizada 2026-11-29, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 1870, acierto real 73.1% con 75.9% prometido (brecha -2.8). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 1948, acierto real 73.2% con 75.9% prometido (brecha -2.7). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -13,22 +13,22 @@ Todos los picks publicados y resueltos (sin nulos): 1870, acierto real 73.1% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Goles · Menos | 388 | 292-96 | 75% | 77% | -2 | +0.8 | OK |
-| Goles · Más | 362 | 281-81 | 78% | 76% | +2 | +1.0 | OK |
-| Corners · Más | 255 | 180-75 | 71% | 76% | -5 | +2.0 | OK |
-| Corners · Menos | 178 | 122-56 | 69% | 76% | -7 | +1.7 | TOPE |
+| Goles · Menos | 408 | 308-100 | 75% | 77% | -1 | +0.8 | OK |
+| Goles · Más | 374 | 289-85 | 77% | 76% | +1 | +1.0 | OK |
+| Corners · Más | 272 | 192-80 | 71% | 76% | -5 | +2.0 | OK |
+| Corners · Menos | 195 | 134-61 | 69% | 76% | -7 | +1.7 | TOPE |
 | Goles · Otro | 89 | 57-32 | 64% | 76% | -12 |  | TOPE |
-| Doble oportunidad · Otro | 76 | 62-14 | 82% | 76% | +6 |  | OK |
+| Doble oportunidad · Otro | 83 | 68-15 | 82% | 76% | +6 |  | OK |
 | Otro · Otro | 75 | 54-21 | 72% | 75% | -3 |  | OK |
 | Total de games · Menos | 64 | 45-19 | 70% | 76% | -6 |  | OK |
 | Corners · Otro | 62 | 43-19 | 69% | 76% | -7 |  | TOPE |
-| Tiros · Más | 58 | 37-21 | 64% | 74% | -10 | +1.3 | TOPE |
+| Tiros · Más | 60 | 39-21 | 65% | 74% | -9 | +1.4 | TOPE |
 | Tiros · Menos | 46 | 35-11 | 76% | 76% | +0 | +2.2 | OK |
 | Ganador · Otro | 43 | 33-10 | 77% | 75% | +2 |  | OK |
 | Ganar un set · Otro | 39 | 30-9 | 77% | 75% | +2 |  | OK |
-| Tarjetas · Más | 29 | 24-5 | 83% | 77% | +6 | +1.2 | OK |
+| Tarjetas · Más | 31 | 26-5 | 84% | 77% | +7 | +1.2 | OK |
+| Tarjetas · Menos | 20 | 13-7 | 65% | 77% | -12 | +1.8 | BLOQUEADA |
 | Ambos anotan · Otro | 20 | 12-8 | 60% | 73% | -13 |  | BLOQUEADA |
-| Tarjetas · Menos | 19 | 12-7 | 63% | 77% | -14 | +1.8 | BLOQUEADA |
 | Tarjetas · Otro | 17 | 14-3 | 82% | 76% | +6 |  | OK |
 | Total de games · Más | 17 | 12-5 | 71% | 76% | -5 |  | OK |
 | Tiros · Otro | 17 | 10-7 | 59% | 73% | -15 |  | BLOQUEADA |
@@ -37,23 +37,23 @@ Todos los picks publicados y resueltos (sin nulos): 1870, acierto real 73.1% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Corners · Menos 10.5 | 29 | 20-9 | 69% | 74% | -5 | +0.9 | TOPE |
-| Corners · Menos 11.5 | 74 | 51-23 | 69% | 76% | -7 | +1.7 | TOPE |
-| Corners · Menos 12.5 | 46 | 31-15 | 67% | 76% | -8 | +2.2 | TOPE |
-| Corners · Más 6.5 | 17 | 12-5 | 71% | 77% | -6 | +1.6 | TOPE |
-| Corners · Más 7.5 | 91 | 69-22 | 76% | 75% | +0 | +2.4 | OK |
-| Corners · Más 8.5 | 68 | 50-18 | 74% | 75% | -2 | +3.1 | OK |
+| Corners · Menos 10.5 | 30 | 21-9 | 70% | 74% | -4 | +1.1 | OK |
+| Corners · Menos 11.5 | 80 | 55-25 | 69% | 76% | -7 | +1.8 | TOPE |
+| Corners · Menos 12.5 | 54 | 37-17 | 69% | 76% | -7 | +2.4 | TOPE |
+| Corners · Más 6.5 | 18 | 12-6 | 67% | 77% | -10 | +1.3 | BLOQUEADA |
+| Corners · Más 7.5 | 100 | 75-25 | 75% | 75% | -0 | +2.2 | OK |
+| Corners · Más 8.5 | 70 | 52-18 | 74% | 75% | -1 | +3.1 | OK |
 | Corners · Más 9.5 | 11 | 5-6 | 45% | 73% | -27 | -0.3 | muestra chica |
 | Goles · Menos 1.5 | 21 | 15-6 | 71% | 76% | -4 | +0.3 | OK |
 | Goles · Menos 2.5 | 113 | 88-25 | 78% | 77% | +1 | +0.6 | OK |
-| Goles · Menos 3.5 | 73 | 59-14 | 81% | 76% | +5 | +1.1 | OK |
-| Goles · Menos 4.5 | 87 | 66-21 | 76% | 77% | -1 | +1.0 | OK |
-| Goles · Menos 5.5 | 11 | 7-4 | 64% | 78% | -14 | +1.4 | muestra chica |
+| Goles · Menos 3.5 | 76 | 62-14 | 82% | 75% | +6 | +1.1 | OK |
+| Goles · Menos 4.5 | 92 | 70-22 | 76% | 77% | -1 | +1.0 | OK |
+| Goles · Menos 5.5 | 12 | 7-5 | 58% | 78% | -19 | +1.2 | muestra chica |
 | Goles · Más 0.5 | 165 | 134-31 | 81% | 76% | +5 | +0.9 | OK |
-| Goles · Más 1.5 | 97 | 78-19 | 80% | 76% | +4 | +1.2 | OK |
-| Goles · Más 2.5 | 45 | 33-12 | 73% | 74% | -1 | +1.3 | OK |
+| Goles · Más 1.5 | 101 | 80-21 | 79% | 77% | +3 | +1.1 | OK |
+| Goles · Más 2.5 | 46 | 34-12 | 74% | 74% | -0 | +1.3 | OK |
 | Tarjetas · Menos 5.5 | 11 | 6-5 | 55% | 77% | -22 | +1.1 | muestra chica |
-| Tarjetas · Más 2.5 | 19 | 16-3 | 84% | 77% | +7 | +1.3 | OK |
+| Tarjetas · Más 2.5 | 21 | 18-3 | 86% | 77% | +9 | +1.4 | OK |
 | Tiros · Menos 12.5 | 9 | 6-3 | 67% | 78% | -12 | +4.2 | muestra chica |
 | Tiros · Más 6.5 | 8 | 5-3 | 62% | 76% | -14 | +2.5 | muestra chica |
 | Tiros · Más 8.5 | 11 | 7-4 | 64% | 71% | -8 | +1.1 | muestra chica |
@@ -62,133 +62,135 @@ Todos los picks publicados y resueltos (sin nulos): 1870, acierto real 73.1% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Goles · Total · Más | 309 | 246-63 | 80% | 76% | +4 | +1.1 | OK |
-| Goles · Total · Menos | 307 | 237-70 | 77% | 77% | +0 | +0.8 | OK |
-| Corners · Total · Más | 191 | 137-54 | 72% | 75% | -3 | +2.3 | OK |
-| Corners · Total · Menos | 161 | 109-52 | 68% | 75% | -8 | +1.6 | TOPE |
-| Goles · Equipo · Menos | 81 | 55-26 | 68% | 77% | -9 | +0.6 | TOPE |
-| Corners · Equipo · Más | 64 | 43-21 | 67% | 77% | -10 | +1.2 | TOPE |
-| Goles · Equipo · Más | 53 | 35-18 | 66% | 76% | -10 | +0.8 | TOPE |
+| Goles · Total · Menos | 316 | 244-72 | 77% | 77% | +0 | +0.8 | OK |
+| Goles · Total · Más | 314 | 249-65 | 79% | 76% | +3 | +1.0 | OK |
+| Corners · Total · Más | 203 | 145-58 | 71% | 75% | -4 | +2.2 | OK |
+| Corners · Total · Menos | 177 | 120-57 | 68% | 75% | -8 | +1.7 | TOPE |
+| Goles · Equipo · Menos | 92 | 64-28 | 70% | 77% | -8 | +0.7 | TOPE |
+| Corners · Equipo · Más | 69 | 47-22 | 68% | 77% | -9 | +1.3 | TOPE |
+| Goles · Equipo · Más | 60 | 40-20 | 67% | 77% | -10 | +0.9 | TOPE |
 | Tiros · Total · Más | 49 | 32-17 | 65% | 73% | -8 | +1.3 | TOPE |
 | Tiros · Total · Menos | 34 | 26-8 | 76% | 76% | +1 | +2.7 | OK |
-| Tarjetas · Total · Más | 28 | 24-4 | 86% | 77% | +9 | +1.2 | OK |
-| Tarjetas · Total · Menos | 18 | 12-6 | 67% | 77% | -10 | +1.8 | BLOQUEADA |
-| Corners · Equipo · Menos | 17 | 13-4 | 76% | 78% | -2 | +1.8 | OK |
+| Tarjetas · Total · Más | 30 | 26-4 | 87% | 77% | +10 | +1.2 | OK |
+| Tarjetas · Total · Menos | 19 | 13-6 | 68% | 77% | -9 | +1.8 | TOPE |
+| Corners · Equipo · Menos | 18 | 14-4 | 78% | 78% | -0 | +1.7 | OK |
 | Tiros · Equipo · Menos | 12 | 9-3 | 75% | 76% | -1 | -1.0 | muestra chica |
-| Tiros · Equipo · Más | 9 | 5-4 | 56% | 77% | -22 | +0.8 | muestra chica |
+| Tiros · Equipo · Más | 11 | 7-4 | 64% | 77% | -13 | +1.5 | muestra chica |
 
 ## 4. Liga × mercado × dirección (n ≥ 8)
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Allsvenskan · Goles · Menos | 14 | 13-1 | 93% | 78% | +14 | +1.5 | muestra chica |
-| Brasileirão A · Goles · Menos | 25 | 19-6 | 76% | 77% | -1 | +0.8 | OK |
+| Allsvenskan · Goles · Menos | 19 | 18-1 | 95% | 79% | +16 | +1.6 | OK |
+| Brasileirão A · Goles · Menos | 28 | 20-8 | 71% | 77% | -5 | +0.7 | OK |
 | Brasileirão A · Corners · Más | 16 | 10-6 | 62% | 75% | -12 | +2.8 | BLOQUEADA |
 | Brasileirão A · Goles · Más | 16 | 13-3 | 81% | 75% | +6 | +0.4 | OK |
 | Brasileirão B · Goles · Menos | 14 | 11-3 | 79% | 75% | +3 | +1.4 | muestra chica |
 | Brasileirão B · Corners · Más | 9 | 6-3 | 67% | 74% | -8 | -0.4 | muestra chica |
+| Bundesliga · Corners · Más | 18 | 14-4 | 78% | 76% | +2 | +1.5 | OK |
 | Bundesliga · Goles · Menos | 17 | 15-2 | 88% | 77% | +11 | +0.9 | OK |
-| Bundesliga · Corners · Más | 17 | 14-3 | 82% | 76% | +6 | +1.8 | OK |
-| Bundesliga · Goles · Más | 10 | 8-2 | 80% | 76% | +4 | +1.3 | muestra chica |
+| Bundesliga · Goles · Más | 12 | 10-2 | 83% | 76% | +7 | +1.6 | muestra chica |
 | Champions League · Goles · Más | 23 | 12-11 | 52% | 76% | -24 | +0.5 | BLOQUEADA |
 | Champions League · Goles · Menos | 15 | 11-4 | 73% | 76% | -3 | +1.5 | OK |
 | Champions League · Corners · Más | 11 | 6-5 | 55% | 74% | -19 | +2.7 | muestra chica |
 | Conference League · Goles · Más | 13 | 10-3 | 77% | 76% | +1 | +0.5 | muestra chica |
 | Conference League · Corners · Más | 12 | 9-3 | 75% | 78% | -3 | +2.0 | muestra chica |
 | Conference League · Goles · Menos | 8 | 5-3 | 62% | 77% | -15 | +0.5 | muestra chica |
-| Eerste Divisie · Goles · Menos | 17 | 11-6 | 65% | 76% | -12 | +0.6 | BLOQUEADA |
+| Eerste Divisie · Goles · Menos | 18 | 12-6 | 67% | 76% | -10 | +0.7 | BLOQUEADA |
 | Eerste Divisie · Goles · Más | 17 | 13-4 | 76% | 76% | +0 | +0.9 | OK |
 | Eerste Divisie · Corners · Más | 11 | 8-3 | 73% | 77% | -4 | +4.0 | muestra chica |
 | Eerste Divisie · Goles · Otro | 11 | 8-3 | 73% | 76% | -3 |  | muestra chica |
-| Eliteserien · Goles · Más | 22 | 17-5 | 77% | 76% | +1 | +1.9 | OK |
-| Eliteserien · Corners · Menos | 9 | 8-1 | 89% | 73% | +16 | +1.4 | muestra chica |
-| Eliteserien · Corners · Más | 8 | 6-2 | 75% | 74% | +1 | +4.1 | muestra chica |
+| Eliteserien · Goles · Más | 24 | 18-6 | 75% | 76% | -1 | +1.9 | OK |
+| Eliteserien · Corners · Menos | 10 | 8-2 | 80% | 73% | +7 | +0.5 | muestra chica |
+| Eliteserien · Corners · Más | 9 | 7-2 | 78% | 74% | +3 | +4.1 | muestra chica |
+| Eredivisie · Corners · Menos | 19 | 12-7 | 63% | 75% | -12 | +2.2 | BLOQUEADA |
 | Eredivisie · Goles · Más | 17 | 11-6 | 65% | 76% | -11 | +0.9 | BLOQUEADA |
-| Eredivisie · Corners · Menos | 16 | 11-5 | 69% | 75% | -6 | +2.7 | TOPE |
-| Eredivisie · Goles · Menos | 11 | 2-9 | 18% | 77% | -59 | -0.9 | muestra chica |
-| Eredivisie · Corners · Más | 9 | 6-3 | 67% | 78% | -11 | +2.5 | muestra chica |
+| Eredivisie · Goles · Menos | 12 | 3-9 | 25% | 77% | -52 | -0.7 | muestra chica |
+| Eredivisie · Corners · Más | 11 | 8-3 | 73% | 78% | -5 | +1.9 | muestra chica |
 | Europa League · Goles · Más | 18 | 13-5 | 72% | 76% | -4 | +1.3 | OK |
 | Europa League · Goles · Menos | 13 | 10-3 | 77% | 77% | +0 | +0.8 | muestra chica |
 | Europa League · Corners · Más | 10 | 9-1 | 90% | 77% | +13 | +1.7 | muestra chica |
 | Europa League · Corners · Menos | 9 | 4-5 | 44% | 74% | -30 | +0.5 | muestra chica |
-| LaLiga · Goles · Menos | 22 | 17-5 | 77% | 75% | +2 | +0.8 | OK |
-| LaLiga · Goles · Más | 14 | 11-3 | 79% | 76% | +3 | +0.7 | muestra chica |
-| LaLiga · Corners · Más | 13 | 9-4 | 69% | 74% | -5 | +2.3 | muestra chica |
-| LaLiga · Corners · Menos | 8 | 5-3 | 62% | 75% | -12 | +0.8 | muestra chica |
-| LaLiga 2 · Goles · Más | 32 | 27-5 | 84% | 76% | +9 | +1.0 | OK |
-| LaLiga 2 · Corners · Más | 23 | 15-8 | 65% | 75% | -10 | +1.1 | BLOQUEADA |
+| LaLiga · Goles · Menos | 23 | 17-6 | 74% | 75% | -1 | +0.7 | OK |
+| LaLiga · Goles · Más | 16 | 13-3 | 81% | 77% | +5 | +0.7 | OK |
+| LaLiga · Corners · Más | 15 | 10-5 | 67% | 74% | -8 | +2.0 | BLOQUEADA |
+| LaLiga · Corners · Menos | 9 | 6-3 | 67% | 75% | -8 | +0.8 | muestra chica |
+| LaLiga 2 · Goles · Más | 33 | 27-6 | 82% | 76% | +6 | +0.9 | OK |
+| LaLiga 2 · Corners · Más | 27 | 18-9 | 67% | 76% | -9 | +0.9 | TOPE |
 | LaLiga 2 · Goles · Menos | 17 | 16-1 | 94% | 76% | +18 | +1.3 | OK |
 | LaLiga 2 · Corners · Menos | 9 | 6-3 | 67% | 76% | -9 | +0.5 | muestra chica |
-| Liga BetPlay · Goles · Menos | 20 | 12-8 | 60% | 77% | -17 | +0.4 | BLOQUEADA |
-| Liga MX · Corners · Más | 19 | 16-3 | 84% | 76% | +9 | +2.5 | OK |
+| Liga BetPlay · Goles · Menos | 21 | 13-8 | 62% | 77% | -15 | +0.5 | BLOQUEADA |
+| Liga MX · Corners · Más | 21 | 17-4 | 81% | 76% | +5 | +2.3 | OK |
 | Liga MX · Goles · Más | 16 | 13-3 | 81% | 78% | +4 | +1.4 | OK |
 | Liga MX · Goles · Menos | 8 | 8-0 | 100% | 76% | +24 | +1.5 | muestra chica |
 | Liga Profesional Argentina · Corners · Más | 13 | 10-3 | 77% | 76% | +1 | +1.7 | muestra chica |
-| Liga Profesional Argentina · Goles · Menos | 10 | 7-3 | 70% | 77% | -7 | +0.6 | muestra chica |
+| Liga Profesional Argentina · Goles · Menos | 11 | 8-3 | 73% | 77% | -4 | +0.8 | muestra chica |
 | Liga Profesional Argentina · Corners · Otro | 9 | 4-5 | 44% | 74% | -30 |  | muestra chica |
 | Liga Profesional Argentina · Goles · Otro | 8 | 4-4 | 50% | 74% | -24 |  | muestra chica |
-| Ligue 1 · Corners · Menos | 20 | 15-5 | 75% | 76% | -1 | +1.4 | OK |
-| Ligue 1 · Goles · Más | 19 | 14-5 | 74% | 76% | -3 | +0.5 | OK |
+| Ligue 1 · Corners · Menos | 22 | 16-6 | 73% | 76% | -4 | +1.6 | OK |
+| Ligue 1 · Goles · Más | 20 | 15-5 | 75% | 77% | -2 | +0.5 | OK |
 | Ligue 1 · Goles · Menos | 14 | 14-0 | 100% | 78% | +22 | +1.2 | muestra chica |
 | MLS · Goles · Menos | 24 | 18-6 | 75% | 77% | -2 | +1.4 | OK |
 | MLS · Goles · Más | 16 | 11-5 | 69% | 76% | -7 | +0.4 | TOPE |
 | MLS · Corners · Menos | 10 | 7-3 | 70% | 76% | -6 | +2.5 | muestra chica |
 | MLS · Corners · Más | 9 | 7-2 | 78% | 75% | +3 | +3.1 | muestra chica |
-| Premier League · Goles · Menos | 25 | 18-7 | 72% | 77% | -5 | +0.1 | OK |
-| Premier League · Corners · Menos | 13 | 9-4 | 69% | 76% | -7 | +1.7 | muestra chica |
-| Premier League · Corners · Más | 13 | 10-3 | 77% | 76% | +1 | +2.1 | muestra chica |
+| Premier League · Goles · Menos | 26 | 19-7 | 73% | 77% | -4 | +0.1 | OK |
+| Premier League · Corners · Menos | 16 | 12-4 | 75% | 76% | -1 | +2.2 | OK |
+| Premier League · Corners · Más | 15 | 12-3 | 80% | 76% | +4 | +2.1 | OK |
 | Premier League · Goles · Más | 10 | 8-2 | 80% | 76% | +4 | +2.7 | muestra chica |
 | Premier League · Corners · Otro | 10 | 8-2 | 80% | 77% | +3 |  | muestra chica |
 | Premier League · Tiros · Menos | 9 | 9-0 | 100% | 76% | +24 |  | muestra chica |
 | Primeira Liga · Goles · Menos | 11 | 8-3 | 73% | 74% | -2 | +1.0 | muestra chica |
+| Primeira Liga · Corners · Menos | 8 | 6-2 | 75% | 77% | -2 | +1.4 | muestra chica |
 | Selecciones UEFA · Goles · Menos | 53 | 38-15 | 72% | 77% | -5 | +0.6 | OK |
 | Selecciones UEFA · Goles · Más | 19 | 17-2 | 89% | 75% | +14 | +1.3 | OK |
 | Selecciones UEFA · Corners · Menos | 15 | 8-7 | 53% | 75% | -22 | -1.2 | BLOQUEADA |
-| Serie A · Goles · Más | 33 | 26-7 | 79% | 77% | +2 | +0.7 | OK |
-| Serie A · Corners · Más | 17 | 14-3 | 82% | 75% | +7 | +2.8 | OK |
+| Serie A · Goles · Más | 34 | 26-8 | 76% | 77% | -1 | +0.6 | OK |
+| Serie A · Corners · Más | 19 | 15-4 | 79% | 75% | +4 | +2.9 | OK |
 | Serie A · Goles · Menos | 8 | 5-3 | 62% | 78% | -15 | +0.4 | muestra chica |
 | Serie A · Tiros · Más | 8 | 4-4 | 50% | 76% | -26 | -10.5 | muestra chica |
-| Superliga Dinamarca · Goles · Menos | 10 | 10-0 | 100% | 77% | +23 | +1.6 | muestra chica |
-| Superliga Dinamarca · Goles · Más | 8 | 7-1 | 88% | 76% | +11 | +1.8 | muestra chica |
+| Superliga Dinamarca · Goles · Menos | 13 | 12-1 | 92% | 78% | +14 | +1.4 | muestra chica |
+| Superliga Dinamarca · Goles · Más | 9 | 7-2 | 78% | 76% | +2 | +1.3 | muestra chica |
+| Superliga Dinamarca · Corners · Menos | 8 | 5-3 | 62% | 76% | -14 | +3.8 | muestra chica |
+| Süper Lig · Goles · Menos | 11 | 6-5 | 55% | 78% | -23 | +0.2 | muestra chica |
+| Süper Lig · Corners · Menos | 11 | 10-1 | 91% | 75% | +16 | +4.5 | muestra chica |
 | Süper Lig · Goles · Más | 11 | 9-2 | 82% | 76% | +6 | +0.8 | muestra chica |
-| Süper Lig · Corners · Menos | 10 | 9-1 | 90% | 74% | +16 | +4.7 | muestra chica |
-| Süper Lig · Goles · Menos | 9 | 4-5 | 44% | 77% | -33 | +0.1 | muestra chica |
 
 ## 5. Probabilidad prometida vs acierto real
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
 | prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.2 | BLOQUEADA |
-| prometida 72-74.9 | 704 | 517-187 | 73% | 74% | -0 | +1.3 | OK |
-| prometida 75-77.9 | 657 | 481-176 | 73% | 76% | -3 | +1.5 | OK |
-| prometida 78-79.9 | 272 | 194-78 | 71% | 79% | -7 | +1.0 | TOPE |
-| prometida 80+ | 192 | 153-39 | 80% | 81% | -2 | +1.4 | OK |
+| prometida 72-74.9 | 725 | 531-194 | 73% | 74% | -0 | +1.3 | OK |
+| prometida 75-77.9 | 687 | 504-183 | 73% | 76% | -3 | +1.5 | OK |
+| prometida 78-79.9 | 289 | 208-81 | 72% | 79% | -7 | +1.0 | TOPE |
+| prometida 80+ | 202 | 161-41 | 80% | 81% | -2 | +1.4 | OK |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Normal | 1802 | 1333-469 | 74% | 76% | -2 | +1.3 | OK |
+| Normal | 1880 | 1392-488 | 74% | 76% | -2 | +1.3 | OK |
 | Valor | 68 | 34-34 | 50% | 67% | -17 | +0.3 | BLOQUEADA |
 
 ## 7. Últimos 30 días (mercado y dirección, n ≥ 8)
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Goles · Menos | 367 | 272-95 | 74% | 77% | -3 | +0.8 | OK |
-| Goles · Más | 311 | 238-73 | 77% | 76% | +0 | +1.0 | OK |
-| Corners · Más | 226 | 159-67 | 70% | 76% | -5 | +2.0 | OK |
-| Corners · Menos | 176 | 120-56 | 68% | 76% | -7 | +1.7 | TOPE |
+| Goles · Menos | 387 | 288-99 | 74% | 77% | -2 | +0.8 | OK |
+| Goles · Más | 323 | 246-77 | 76% | 76% | -0 | +1.0 | OK |
+| Corners · Más | 243 | 171-72 | 70% | 76% | -5 | +2.0 | OK |
+| Corners · Menos | 193 | 132-61 | 68% | 76% | -7 | +1.7 | TOPE |
 | Otro · Otro | 67 | 50-17 | 75% | 75% | -0 |  | OK |
 | Total de games · Menos | 64 | 45-19 | 70% | 76% | -6 |  | OK |
-| Tiros · Más | 58 | 37-21 | 64% | 74% | -10 | +1.3 | TOPE |
+| Tiros · Más | 60 | 39-21 | 65% | 74% | -9 | +1.4 | TOPE |
 | Goles · Otro | 50 | 32-18 | 64% | 76% | -12 |  | TOPE |
+| Doble oportunidad · Otro | 46 | 37-9 | 80% | 76% | +4 |  | OK |
 | Tiros · Menos | 44 | 34-10 | 77% | 76% | +1 | +2.2 | OK |
-| Doble oportunidad · Otro | 39 | 31-8 | 79% | 76% | +4 |  | OK |
+| Tarjetas · Más | 25 | 22-3 | 88% | 77% | +11 | +1.2 | OK |
 | Ganar un set · Otro | 24 | 17-7 | 71% | 75% | -4 |  | OK |
-| Tarjetas · Más | 23 | 20-3 | 87% | 77% | +10 | +1.2 | OK |
+| Tarjetas · Menos | 20 | 13-7 | 65% | 77% | -12 | +1.8 | BLOQUEADA |
 | Corners · Otro | 20 | 12-8 | 60% | 75% | -15 |  | BLOQUEADA |
-| Tarjetas · Menos | 19 | 12-7 | 63% | 77% | -14 | +1.8 | BLOQUEADA |
 | Ganador · Otro | 19 | 15-4 | 79% | 75% | +4 |  | OK |
 | Ambos anotan · Otro | 18 | 10-8 | 56% | 73% | -17 |  | BLOQUEADA |
 | Total de games · Más | 16 | 11-5 | 69% | 75% | -7 |  | TOPE |

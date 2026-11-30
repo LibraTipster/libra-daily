@@ -4,30 +4,30 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 
 | Liga | n | Real | Prometido | Brecha | Peor celda (mercado · dirección) | Mejor celda |
 |---|---|---|---|---|---|---|
-| Eredivisie | 71 | 58% | 76% | -18 | Goles · Menos (2-9, 18%) | Corners · Menos (11-5, 69%) |
+| Eredivisie | 77 | 58% | 76% | -18 | Goles · Menos (3-9, 25%) | Corners · Más (8-3, 73%) |
 | Champions League | 69 | 62% | 76% | -13 | Goles · Más (12-11, 52%) | Doble oportunidad · Otro (5-1, 83%) |
-| Allsvenskan | 33 | 64% | 77% | -13 | Goles · Menos (13-1, 93%) | Goles · Menos (13-1, 93%) |
-| Liga BetPlay | 32 | 66% | 76% | -11 | Goles · Menos (12-8, 60%) | Goles · Menos (12-8, 60%) |
-| Liga Profesional Argentina | 67 | 67% | 75% | -8 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
+| Liga BetPlay | 33 | 67% | 76% | -10 | Goles · Menos (13-8, 62%) | Goles · Menos (13-8, 62%) |
+| Liga Profesional Argentina | 68 | 68% | 75% | -7 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
 | MLS | 68 | 69% | 76% | -6 | Goles · Más (11-5, 69%) | Corners · Más (7-2, 78%) |
 | WTA 250 Hong Kong (cuartos) | 13 | 69% | 76% | -7 |  |  |
-| Eerste Divisie | 66 | 70% | 76% | -7 | Goles · Menos (11-6, 65%) | Goles · Más (13-4, 76%) |
+| Eerste Divisie | 67 | 70% | 76% | -6 | Goles · Menos (12-6, 67%) | Goles · Más (13-4, 76%) |
+| Serie A | 101 | 70% | 76% | -6 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (6-0, 100%) |
 | Conference League | 44 | 70% | 77% | -7 | Doble oportunidad · Otro (3-3, 50%) | Goles · Más (10-3, 77%) |
-| Serie A | 96 | 71% | 76% | -6 | Corners · Menos (2-4, 33%) | Corners · Más (14-3, 82%) |
+| Superliga Dinamarca | 41 | 71% | 76% | -5 | Corners · Más (2-4, 33%) | Goles · Menos (12-1, 92%) |
+| Allsvenskan | 42 | 71% | 77% | -5 | Goles · Más (5-2, 71%) | Goles · Menos (18-1, 95%) |
 | Europa League | 57 | 72% | 76% | -4 | Corners · Menos (4-5, 44%) | Corners · Más (9-1, 90%) |
+| Brasileirão A | 75 | 72% | 76% | -4 | Corners · Más (10-6, 62%) | Goles · Más (13-3, 81%) |
 | ATP Finals | 18 | 72% | 75% | -3 |  |  |
-| Brasileirão A | 71 | 73% | 76% | -2 | Corners · Más (10-6, 62%) | Goles · Más (13-3, 81%) |
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
 | Selecciones UEFA | 107 | 74% | 77% | -3 | Corners · Menos (8-7, 53%) | Goles · Más (17-2, 89%) |
-| Superliga Dinamarca | 35 | 74% | 76% | -1 | Corners · Más (2-4, 33%) | Goles · Menos (10-0, 100%) |
-| Primeira Liga | 36 | 75% | 76% | -1 | Corners · Menos (4-2, 67%) | Goles · Menos (8-3, 73%) |
-| LaLiga | 93 | 75% | 75% | +0 | Corners · Menos (5-3, 62%) | Goles · Más (11-3, 79%) |
-| Eliteserien | 49 | 76% | 75% | +0 | Goles · Menos (4-2, 67%) | Corners · Menos (8-1, 89%) |
-| Bundesliga | 80 | 76% | 76% | +0 | Tiros · Menos (1-5, 17%) | Goles · Menos (15-2, 88%) |
-| Süper Lig | 59 | 76% | 76% | +1 | Goles · Menos (4-5, 44%) | Doble oportunidad · Otro (7-0, 100%) |
-| Premier League | 98 | 77% | 76% | +1 | Corners · Menos (9-4, 69%) | Tiros · Menos (9-0, 100%) |
-| Ligue 1 | 90 | 77% | 77% | +0 | Goles · Otro (3-3, 50%) | Goles · Menos (14-0, 100%) |
-| LaLiga 2 | 86 | 79% | 76% | +3 | Corners · Más (15-8, 65%) | Goles · Menos (16-1, 94%) |
-| Super League Suiza | 20 | 80% | 76% | +4 | Goles · Más (4-2, 67%) | Goles · Más (4-2, 67%) |
+| Eliteserien | 54 | 74% | 75% | -1 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
+| LaLiga | 99 | 75% | 75% | -1 | Corners · Menos (6-3, 67%) | Goles · Más (13-3, 81%) |
+| Bundesliga | 86 | 76% | 76% | -0 | Tiros · Menos (1-5, 17%) | Goles · Menos (15-2, 88%) |
+| Primeira Liga | 38 | 76% | 76% | +1 | Goles · Menos (8-3, 73%) | Corners · Menos (6-2, 75%) |
+| Ligue 1 | 94 | 77% | 77% | -0 | Goles · Otro (3-3, 50%) | Goles · Menos (14-0, 100%) |
+| Süper Lig | 62 | 77% | 76% | +2 | Tiros · Más (3-3, 50%) | Doble oportunidad · Otro (7-0, 100%) |
+| LaLiga 2 | 91 | 78% | 76% | +2 | Corners · Más (18-9, 67%) | Goles · Menos (16-1, 94%) |
+| Premier League | 109 | 79% | 76% | +3 | Goles · Menos (19-7, 73%) | Doble oportunidad · Otro (6-0, 100%) |
+| Super League Suiza | 21 | 81% | 76% | +5 | Goles · Más (4-2, 67%) | Corners · Menos (6-0, 100%) |
 | Brasileirão B | 37 | 81% | 75% | +6 | Corners · Más (6-3, 67%) | Goles · Más (7-0, 100%) |
-| Liga MX | 67 | 84% | 76% | +8 | Goles · Más (13-3, 81%) | Goles · Menos (8-0, 100%) |
+| Liga MX | 69 | 83% | 76% | +7 | Corners · Más (17-4, 81%) | Goles · Menos (8-0, 100%) |
