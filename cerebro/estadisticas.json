@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-11-29",
+ "actualizado": "2026-12-01",
  "total": {
-  "n": 1948,
-  "g": 1426,
-  "p": 522,
+  "n": 1965,
+  "g": 1439,
+  "p": 526,
   "tasa": 73.2,
   "prometida": 75.9,
   "brecha": -2.7,
@@ -12,33 +12,33 @@
  },
  "mercado_dir": {
   "Goles|Menos": {
-   "n": 408,
-   "g": 308,
+   "n": 411,
+   "g": 311,
    "p": 100,
-   "tasa": 75.5,
+   "tasa": 75.7,
    "prometida": 76.8,
-   "brecha": -1.3,
-   "holgura_media": 0.8,
+   "brecha": -1.1,
+   "holgura_media": 0.81,
    "veredicto": "OK"
   },
   "Goles|Más": {
-   "n": 374,
-   "g": 289,
+   "n": 376,
+   "g": 291,
    "p": 85,
-   "tasa": 77.3,
+   "tasa": 77.4,
    "prometida": 76.1,
-   "brecha": 1.1,
-   "holgura_media": 1.01,
+   "brecha": 1.3,
+   "holgura_media": 1.0,
    "veredicto": "OK"
   },
   "Corners|Más": {
-   "n": 272,
-   "g": 192,
+   "n": 275,
+   "g": 195,
    "p": 80,
-   "tasa": 70.6,
+   "tasa": 70.9,
    "prometida": 75.6,
-   "brecha": -5.0,
-   "holgura_media": 1.97,
+   "brecha": -4.7,
+   "holgura_media": 2.0,
    "veredicto": "OK"
   },
   "Corners|Menos": {
@@ -62,22 +62,22 @@
    "veredicto": "TOPE"
   },
   "Doble oportunidad|Otro": {
-   "n": 83,
-   "g": 68,
-   "p": 15,
-   "tasa": 81.9,
+   "n": 85,
+   "g": 69,
+   "p": 16,
+   "tasa": 81.2,
    "prometida": 75.6,
-   "brecha": 6.3,
+   "brecha": 5.6,
    "holgura_media": null,
    "veredicto": "OK"
   },
   "Otro|Otro": {
-   "n": 75,
-   "g": 54,
-   "p": 21,
-   "tasa": 72.0,
+   "n": 81,
+   "g": 58,
+   "p": 23,
+   "tasa": 71.6,
    "prometida": 75.0,
-   "brecha": -3.0,
+   "brecha": -3.4,
    "holgura_media": null,
    "veredicto": "OK"
   },
@@ -142,13 +142,13 @@
    "veredicto": "OK"
   },
   "Tarjetas|Más": {
-   "n": 31,
+   "n": 32,
    "g": 26,
-   "p": 5,
-   "tasa": 83.9,
-   "prometida": 76.8,
-   "brecha": 7.1,
-   "holgura_media": 1.2,
+   "p": 6,
+   "tasa": 81.2,
+   "prometida": 76.7,
+   "brecha": 4.6,
+   "holgura_media": 1.05,
    "veredicto": "OK"
   },
   "Tarjetas|Menos": {
@@ -244,13 +244,13 @@
    "veredicto": "BLOQUEADA"
   },
   "Corners|Más|7.5": {
-   "n": 100,
-   "g": 75,
+   "n": 102,
+   "g": 77,
    "p": 25,
-   "tasa": 75.0,
-   "prometida": 75.5,
-   "brecha": -0.5,
-   "holgura_media": 2.23,
+   "tasa": 75.5,
+   "prometida": 75.4,
+   "brecha": 0.0,
+   "holgura_media": 2.3,
    "veredicto": "OK"
   },
   "Corners|Más|8.5": {
@@ -294,22 +294,22 @@
    "veredicto": "OK"
   },
   "Goles|Menos|3.5": {
-   "n": 76,
-   "g": 62,
+   "n": 78,
+   "g": 64,
    "p": 14,
-   "tasa": 81.6,
+   "tasa": 82.1,
    "prometida": 75.5,
-   "brecha": 6.1,
-   "holgura_media": 1.14,
+   "brecha": 6.5,
+   "holgura_media": 1.19,
    "veredicto": "OK"
   },
   "Goles|Menos|4.5": {
-   "n": 92,
-   "g": 70,
+   "n": 93,
+   "g": 71,
    "p": 22,
-   "tasa": 76.1,
-   "prometida": 77.4,
-   "brecha": -1.3,
+   "tasa": 76.3,
+   "prometida": 77.3,
+   "brecha": -1.0,
    "holgura_media": 0.97,
    "veredicto": "OK"
   },
@@ -334,13 +334,13 @@
    "veredicto": "OK"
   },
   "Goles|Más|1.5": {
-   "n": 101,
-   "g": 80,
+   "n": 103,
+   "g": 82,
    "p": 21,
-   "tasa": 79.2,
-   "prometida": 76.5,
-   "brecha": 2.7,
-   "holgura_media": 1.13,
+   "tasa": 79.6,
+   "prometida": 76.6,
+   "brecha": 3.1,
+   "holgura_media": 1.12,
    "veredicto": "OK"
   },
   "Goles|Más|2.5": {
@@ -364,13 +364,13 @@
    "veredicto": "muestra chica"
   },
   "Tarjetas|Más|2.5": {
-   "n": 21,
+   "n": 22,
    "g": 18,
-   "p": 3,
-   "tasa": 85.7,
-   "prometida": 77.0,
-   "brecha": 8.7,
-   "holgura_media": 1.36,
+   "p": 4,
+   "tasa": 81.8,
+   "prometida": 76.8,
+   "brecha": 5.0,
+   "holgura_media": 1.12,
    "veredicto": "OK"
   },
   "Tiros|Menos|12.5": {
@@ -426,12 +426,12 @@
    "veredicto": "OK"
   },
   "Brasileirão A|Corners|Más": {
-   "n": 16,
-   "g": 10,
+   "n": 17,
+   "g": 11,
    "p": 6,
-   "tasa": 62.5,
-   "prometida": 74.8,
-   "brecha": -12.3,
+   "tasa": 64.7,
+   "prometida": 74.9,
+   "brecha": -10.2,
    "holgura_media": 2.79,
    "veredicto": "BLOQUEADA"
   },
@@ -706,13 +706,13 @@
    "veredicto": "muestra chica"
   },
   "LaLiga|Goles|Menos": {
-   "n": 23,
-   "g": 17,
+   "n": 24,
+   "g": 18,
    "p": 6,
-   "tasa": 73.9,
-   "prometida": 75.2,
-   "brecha": -1.3,
-   "holgura_media": 0.69,
+   "tasa": 75.0,
+   "prometida": 75.3,
+   "brecha": -0.3,
+   "holgura_media": 0.85,
    "veredicto": "OK"
   },
   "LaLiga|Goles|Más": {
@@ -746,12 +746,12 @@
    "veredicto": "muestra chica"
   },
   "LaLiga 2|Goles|Más": {
-   "n": 33,
-   "g": 27,
+   "n": 34,
+   "g": 28,
    "p": 6,
-   "tasa": 81.8,
-   "prometida": 75.6,
-   "brecha": 6.2,
+   "tasa": 82.4,
+   "prometida": 75.7,
+   "brecha": 6.7,
    "holgura_media": 0.93,
    "veredicto": "OK"
   },
@@ -966,13 +966,13 @@
    "veredicto": "OK"
   },
   "Premier League|Goles|Más": {
-   "n": 10,
-   "g": 8,
+   "n": 11,
+   "g": 9,
    "p": 2,
-   "tasa": 80.0,
-   "prometida": 75.7,
-   "brecha": 4.3,
-   "holgura_media": 2.67,
+   "tasa": 81.8,
+   "prometida": 75.9,
+   "brecha": 5.9,
+   "holgura_media": 2.36,
    "veredicto": "muestra chica"
   },
   "Premier League|Corners|Otro": {
@@ -996,13 +996,13 @@
    "veredicto": "muestra chica"
   },
   "Primeira Liga|Goles|Menos": {
-   "n": 11,
-   "g": 8,
+   "n": 13,
+   "g": 10,
    "p": 3,
-   "tasa": 72.7,
-   "prometida": 74.4,
-   "brecha": -1.6,
-   "holgura_media": 1.0,
+   "tasa": 76.9,
+   "prometida": 74.6,
+   "brecha": 2.3,
+   "holgura_media": 1.05,
    "veredicto": "muestra chica"
   },
   "Primeira Liga|Corners|Menos": {
@@ -1144,6 +1144,16 @@
    "brecha": 5.8,
    "holgura_media": 0.8,
    "veredicto": "muestra chica"
+  },
+  "Süper Lig|Doble oportunidad|Otro": {
+   "n": 8,
+   "g": 7,
+   "p": 1,
+   "tasa": 87.5,
+   "prometida": 76.0,
+   "brecha": 11.5,
+   "holgura_media": null,
+   "veredicto": "muestra chica"
   }
  },
  "ligas": {
@@ -1267,16 +1277,6 @@
    "holgura_media": 1.16,
    "veredicto": "OK"
   },
-  "Brasileirão A": {
-   "n": 75,
-   "g": 54,
-   "p": 21,
-   "tasa": 72.0,
-   "prometida": 75.7,
-   "brecha": -3.7,
-   "holgura_media": 1.24,
-   "veredicto": "OK"
-  },
   "ATP Finals": {
    "n": 18,
    "g": 13,
@@ -1285,6 +1285,16 @@
    "prometida": 75.3,
    "brecha": -3.1,
    "holgura_media": null,
+   "veredicto": "OK"
+  },
+  "Brasileirão A": {
+   "n": 76,
+   "g": 55,
+   "p": 21,
+   "tasa": 72.4,
+   "prometida": 75.7,
+   "brecha": -3.4,
+   "holgura_media": 1.24,
    "veredicto": "OK"
   },
   "ATP 250 Stockholm": {
@@ -1308,23 +1318,23 @@
    "veredicto": "OK"
   },
   "Eliteserien": {
-   "n": 54,
-   "g": 40,
+   "n": 55,
+   "g": 41,
    "p": 14,
-   "tasa": 74.1,
+   "tasa": 74.5,
    "prometida": 75.3,
-   "brecha": -1.3,
+   "brecha": -0.8,
    "holgura_media": 1.76,
    "veredicto": "OK"
   },
   "LaLiga": {
-   "n": 99,
-   "g": 74,
+   "n": 100,
+   "g": 75,
    "p": 25,
-   "tasa": 74.7,
-   "prometida": 75.3,
-   "brecha": -0.6,
-   "holgura_media": 1.18,
+   "tasa": 75.0,
+   "prometida": 75.4,
+   "brecha": -0.4,
+   "holgura_media": 1.24,
    "veredicto": "OK"
   },
   "Bundesliga": {
@@ -1337,14 +1347,14 @@
    "holgura_media": 1.47,
    "veredicto": "OK"
   },
-  "Primeira Liga": {
-   "n": 38,
-   "g": 29,
-   "p": 9,
-   "tasa": 76.3,
-   "prometida": 75.8,
-   "brecha": 0.5,
-   "holgura_media": 1.26,
+  "Süper Lig": {
+   "n": 64,
+   "g": 49,
+   "p": 15,
+   "tasa": 76.6,
+   "prometida": 75.6,
+   "brecha": 1.0,
+   "holgura_media": 2.01,
    "veredicto": "OK"
   },
   "Ligue 1": {
@@ -1357,34 +1367,34 @@
    "holgura_media": 1.04,
    "veredicto": "OK"
   },
-  "Süper Lig": {
-   "n": 62,
-   "g": 48,
-   "p": 14,
-   "tasa": 77.4,
-   "prometida": 75.7,
-   "brecha": 1.8,
-   "holgura_media": 1.88,
-   "veredicto": "OK"
-  },
-  "LaLiga 2": {
-   "n": 91,
-   "g": 71,
-   "p": 20,
+  "Primeira Liga": {
+   "n": 41,
+   "g": 32,
+   "p": 9,
    "tasa": 78.0,
    "prometida": 75.8,
    "brecha": 2.3,
+   "holgura_media": 1.27,
+   "veredicto": "OK"
+  },
+  "LaLiga 2": {
+   "n": 92,
+   "g": 72,
+   "p": 20,
+   "tasa": 78.3,
+   "prometida": 75.8,
+   "brecha": 2.5,
    "holgura_media": 0.94,
    "veredicto": "OK"
   },
   "Premier League": {
-   "n": 109,
-   "g": 86,
-   "p": 23,
-   "tasa": 78.9,
+   "n": 111,
+   "g": 87,
+   "p": 24,
+   "tasa": 78.4,
    "prometida": 75.9,
-   "brecha": 3.0,
-   "holgura_media": 1.41,
+   "brecha": 2.5,
+   "holgura_media": 1.35,
    "veredicto": "OK"
   },
   "Super League Suiza": {
