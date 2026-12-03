@@ -22,12 +22,11 @@ import send_daily as sd  # reutiliza lectura de Notion, imagen y marca de la ima
 FREE_CHAT = "-1002008608519"      # canal Free LIBRATIPSTER
 PRUEBA_CHAT = "-1004487273513"    # canal de trabajo "LibraBot - Claude - Picks"
 LINK_PREMIUM = "https://www.libratipster.online/premium"
-# Planes del Premium (02/12): (nombre, precio, None). Sin precios tachados ni "promocion" (pedido de Alejandro).
-PLANES = [
-    ("1 día", "$5", None),
-    ("15 días", "$12.99", None),
-    ("1 mes", "$15", None),
-]
+# Planes del Premium (03/12, pedido de Alejandro): SOLO dos. (nombre, precio, precio anterior tachado)
+# El mes con rebaja del 50 % ($30 -> $15) y 1 dia por tiempo limitado. Ya no se muestran 15 dias ni "planes premium".
+PLAN_MES = ("1 mes", "$15", "$30")
+PLAN_DIA = ("1 día", "$5", None)
+PLANES = [PLAN_MES, PLAN_DIA]
 MAX_CARDS = 4
 # Titular e intro por dia de la semana (lunes=0) para no repetir siempre el mismo mensaje.
 VARIANTES = [
@@ -88,7 +87,9 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .plans{margin-top:12px;display:flex;gap:14px;justify-content:center}
 .pl{flex:1;border:1.5px solid rgba(80,214,150,.55);border-radius:16px;padding:9px 8px 10px;background:linear-gradient(180deg,rgba(24,170,98,.30),rgba(24,170,98,.06))}
 .pl small{display:block;font-size:18px;letter-spacing:.24em;color:#B9C8C0;text-transform:uppercase;font-weight:600}
-.pl b{display:block;font-size:46px;font-weight:800;letter-spacing:-.02em;margin-top:2px;color:#F2EEE3}
+.pl b{display:block;font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:2px;color:#F2EEE3}
+.pl b s{font-size:34px;font-weight:600;color:#8FA39A;text-decoration:line-through;text-decoration-thickness:3px;margin-right:12px}
+.pl em{display:block;font-style:normal;font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7CF0B4;margin-top:3px}
 .foot{text-align:center;font-size:19px;color:#8590A0;margin-top:10px}
 </style></head><body><div class=bg></div>
 <div class=stage>
@@ -186,10 +187,21 @@ def elegir(ganados, n=None):
     return shown
 
 
+def _descuento(precio, antes):
+    """Porcentaje de rebaja a partir de '$15' y '$30' -> 50."""
+    return round((1 - float(precio.lstrip("$")) / float(antes.lstrip("$"))) * 100)
+
+
 def planes_html():
     out = []
     for nombre, precio, antes in PLANES:
-        out.append(f"<div class=pl><small>{html.escape(nombre)}</small><b>{html.escape(precio)}</b></div>")
+        if antes:
+            tag = f"{_descuento(precio, antes)} % de descuento"
+            precio_html = f"<s>{html.escape(antes)}</s>{html.escape(precio)}"
+        else:
+            tag = "Por tiempo limitado"
+            precio_html = html.escape(precio)
+        out.append(f"<div class=pl><small>{html.escape(nombre)}</small><b>{precio_html}</b><em>{tag}</em></div>")
     return "".join(out)
 
 
@@ -228,7 +240,14 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0):
 
 
 def _planes_lineas():
-    return "\n".join(f"▫️ <b><i>{html.escape(n)} · {html.escape(p)}</i></b>" for n, p, _ in PLANES)
+    out = []
+    for n, p, antes in PLANES:
+        if antes:
+            out.append(f"▫️ <b><i>{html.escape(n)} · <s>{html.escape(antes)}</s> {html.escape(p)}</i></b> "
+                       f"<i>({_descuento(p, antes)} % de descuento, mitad de precio)</i>")
+        else:
+            out.append(f"▫️ <b><i>{html.escape(n)} · {html.escape(p)}</i></b> <i>(por tiempo limitado)</i>")
+    return "\n".join(out)
 
 
 LEGAL = "⚠️ <b><i>Apuesta con responsabilidad (+18)</i></b>"
@@ -242,7 +261,7 @@ def caption(total, target, variante=None, pend=0):
         variante = d.timetuple().tm_yday % 3
     n_txt = "1 pick" if total == 1 else f"{total} picks"
     verbo = "cayó" if total == 1 else "cayeron"
-    link = f'👉 <b><i><a href="{LINK_PREMIUM}">Entra al Premium aquí</a></i></b>'
+    link = f'👉 <b><i><a href="{LINK_PREMIUM}">Entra al Premium aquí y aprovecha las promociones</a></i></b>'
     planes = _planes_lineas()
     vivo = ""
     if pend > 0:
@@ -256,7 +275,7 @@ def caption(total, target, variante=None, pend=0):
             f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y la consigues en el Premium: todos los picks del día, "
             f"el análisis de cada uno y sus resultados, en un solo lugar.</i>\n\n"
             f"{vivo}"
-            f"💎 <b><i>Planes del Premium:</i></b>\n{planes}\n\n"
+            f"🔥 <b><i>Aprovecha las promociones del Premium:</i></b>\n{planes}\n\n"
             f"{link}\n\n{LEGAL}")
     if variante == 1:  # LO QUE TE PERDISTE: urgencia suave
         return (
@@ -265,19 +284,19 @@ def caption(total, target, variante=None, pend=0):
             f"completo, antes de que rodara el balón.</i>\n\n"
             f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y se consigue en el Premium.</i>\n\n"
             f"{vivo}"
-            f"⏳ <b><i>Elige tu plan:</i></b>\n{planes}\n\n"
+            f"⏳ <b><i>Promociones por tiempo limitado:</i></b>\n{planes}\n\n"
             f"<i>Mañana puedes ser tú quien los tenga primero.</i>\n{link}\n\n{LEGAL}")
     # variante 2 — SIN PRESION: empieza por 1 dia
-    solo = PLANES[0]
-    otros = "\n".join(planes.split("\n")[1:])
+    solo = PLAN_DIA
+    mes = planes.split("\n")[0]  # la linea del mes con su rebaja
     return (
         f"<b><i>¿Quieres ver cómo se trabaja por dentro? 🦁</i></b>\n\n"
         f"<i>Hoy {verbo} <b>{n_txt}</b> en la aplicación de Libra Picks. Entra al Premium y compruébalo tú mismo: "
         f"picks del día, análisis y resultados.</i>\n\n"
         f"📲 <b><i>La aplicación ya está lanzada.</i></b>\n\n"
         f"{vivo}"
-        f"💎 <b><i>Empieza por {html.escape(solo[0])} por solo {html.escape(solo[1])}</i></b> <i>y decide si te quedas.</i>\n"
-        f"<i>Si prefieres más tiempo, también hay:</i>\n{otros}\n\n"
+        f"💎 <b><i>Empieza por {html.escape(solo[0])} por solo {html.escape(solo[1])}</i></b> <i>por tiempo limitado y decide si te quedas.</i>\n"
+        f"<i>Si prefieres más tiempo, aprovecha la rebaja:</i>\n{mes}\n\n"
         f"{link}\n\n{LEGAL}")
 
 
