@@ -1,0 +1,41 @@
+name: Ganados del dia al Free
+
+on:
+  # El envio automatico diario (8:00 PM Lima = 01:00 UTC) queda DESACTIVADO hasta que Alejandro de el ok tras la prueba:
+  # para activarlo, quitar el # de las dos lineas siguientes.
+  # schedule:
+  #   - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: "prueba = canal de trabajo | free = canal Free | revisar = solo comprueba permisos del bot"
+        default: "prueba"
+      dry_run:
+        description: "1 = solo generar la imagen (no enviar a Telegram)"
+        default: "1"
+      target_date:
+        description: "Fecha AAAA-MM-DD (vacio = hoy en Lima)"
+        default: ""
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar navegador y fuentes
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-color-emoji
+      - name: Generar y enviar
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          DESTINO: ${{ github.event_name == 'workflow_dispatch' && inputs.destino || 'free' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
+          TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
+        run: python ganados_free.py
