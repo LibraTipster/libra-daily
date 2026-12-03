@@ -47,48 +47,49 @@ TEMPLATE = """<!doctype html><html><head><meta charset=utf8><style>@import url("
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
 .bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(700px 420px at 50% 104%,rgba(24,170,98,.26),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.16),transparent 70%),radial-gradient(700px 440px at 50% 30%,rgba(231,199,102,.12),transparent 70%)}
-.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 24px}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px}
 .top{display:flex;align-items:center;justify-content:center;gap:16px}
-.top img.l{width:50px}.top img.w{width:118px;border-radius:5px}
-.ticket{position:relative;width:900px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:22px 40px 0;box-shadow:0 26px 60px rgba(0,0,0,.55);margin-bottom:12px}
+.top img.l{width:54px}.top img.w{width:128px;border-radius:5px}
+.ticket{position:relative;width:900px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:22px 38px 0;box-shadow:0 26px 60px rgba(0,0,0,.55);margin-bottom:28px}
 .ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#B3171C,#E23A2E 45%,#E7C766)}
 .ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;background:radial-gradient(circle at 11px 17px,transparent 9px,#F4ECD8 10px) repeat-x;background-size:22px 17px}
-.th{display:flex;justify-content:space-between;font-size:16px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
+.th{display:flex;justify-content:space-between;font-size:18px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
 .th b{color:#16130B}
 .big{display:flex;align-items:baseline;gap:14px;margin-top:4px}
-.big .n{font-size:78px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
-.big .t{font-size:27px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
-.big .t i{display:block;font-style:normal;font-size:16px;letter-spacing:.2em;color:#8A5A3A;font-weight:600;margin-top:4px}
-.sep{position:relative;margin:9px -40px 2px;border-top:3px dashed #B9AD8A}
+.big .n{font-size:86px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
+.big .t{font-size:32px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+.big .t i{display:block;font-style:normal;font-size:18px;letter-spacing:.2em;color:#8A5A3A;font-weight:600;margin-top:4px}
+.sep{position:relative;margin:10px -38px 2px;border-top:3px dashed #B9AD8A}
 .sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0C0E14}
 .sep::before{left:-14px}.sep::after{right:-14px}
-.row{display:flex;align-items:center;gap:18px;padding:9px 0;border-bottom:2px dotted #BDB296;position:relative}
+.row{display:flex;align-items:center;gap:18px;padding:8px 0;border-bottom:2px dotted #BDB296;position:relative}
 .mid{flex:1;min-width:0}
-.lg{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
+.lg{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
 .lg em{font-style:normal;color:#C0261D;margin-right:6px}
-.mt{font-size:26px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
-.pk{font-size:19px;color:#4C4531;margin-top:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{font-size:34px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
+.mt.long{font-size:28px;letter-spacing:-.025em}
+.pk{font-size:25px;color:#4C4531;margin-top:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr{text-align:right;flex:none;display:flex;align-items:center;gap:18px}
-.pr b{font-size:24px;font-weight:800;color:#16130B}
-.stamp{font-size:17px;font-weight:900;letter-spacing:.16em;color:#168A5B;border:3px solid #168A5B;border-radius:8px;padding:4px 10px 4px 12px;transform:rotate(-6deg);opacity:.92}
+.pr b{font-size:32px;font-weight:800;color:#16130B}
+.stamp{font-size:22px;font-weight:900;letter-spacing:.16em;color:#168A5B;border:3px solid #168A5B;border-radius:8px;padding:4px 10px 4px 12px;transform:rotate(-6deg);opacity:.92}
 .row.small{padding:6px 0}
 .row.small .mt{font-size:22px;margin-top:1px}
 .row.small .pk{font-size:16px}
 .row.small .pr b{font-size:20px}
 .stamp.live{color:#B9770E;border:3px dashed #C98A18;font-size:12.5px;letter-spacing:.12em;padding:4px 8px;transform:rotate(-4deg)}
 .sec{margin-top:6px;font-size:13px;letter-spacing:.28em;font-weight:800;color:#B9770E;text-transform:uppercase}
-.more{margin:9px 0 6px;padding:9px 12px;background:#16130B;border-radius:9px;text-align:center;font-size:18px;font-weight:600;color:#E9DFC2;letter-spacing:.01em}
+.more{margin:8px 0 6px;padding:8px 12px;background:#16130B;border-radius:9px;text-align:center;font-size:24px;font-weight:600;color:#E9DFC2;letter-spacing:.01em}
 .more b{color:#E7C766;font-weight:800}
-.bar{margin:3px -2px 0;height:28px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
+.bar{margin:3px -2px 0;height:26px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
 .code{height:16px}
 .cta{width:912px;text-align:center}
-.cta .k{font-size:16px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
-.cta .h{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.cta .k{font-size:19px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
+.cta .h{font-size:38px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
 .plans{margin-top:12px;display:flex;gap:14px;justify-content:center}
 .pl{flex:1;border:1.5px solid rgba(80,214,150,.55);border-radius:16px;padding:9px 8px 10px;background:linear-gradient(180deg,rgba(24,170,98,.30),rgba(24,170,98,.06))}
-.pl small{display:block;font-size:15px;letter-spacing:.24em;color:#B9C8C0;text-transform:uppercase;font-weight:600}
-.pl b{display:block;font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:2px;color:#F2EEE3}
-.foot{text-align:center;font-size:15px;color:#6C7684;margin-top:10px}
+.pl small{display:block;font-size:18px;letter-spacing:.24em;color:#B9C8C0;text-transform:uppercase;font-weight:600}
+.pl b{display:block;font-size:46px;font-weight:800;letter-spacing:-.02em;margin-top:2px;color:#F2EEE3}
+.foot{text-align:center;font-size:19px;color:#8590A0;margin-top:10px}
 </style></head><body><div class=bg></div>
 <div class=stage>
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
@@ -205,7 +206,7 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0):
         cuota = f"<b>@ {x['cuota']:.2f}</b>" if x.get("cuota") else ""
         sello = "<span class='stamp live'>PENDIENTE</span>" if vivo else "<span class=stamp>GANÓ</span>"
         cls = "row small" if vivo else "row"
-        return f"""<div class="{cls}"><div class=mid><div class=lg>{marca}{top}</div><div class=mt>{html.escape(x['partido'])}</div><div class=pk>{html.escape(x['seleccion'] or '')}</div></div>
+        return f"""<div class="{cls}"><div class=mid><div class=lg>{marca}{top}</div><div class="mt{' long' if len(x['partido']) > 27 else ''}">{html.escape(x['partido'])}</div><div class=pk>{html.escape(x['seleccion'] or '')}</div></div>
 <div class=pr>{cuota}{sello}</div></div>"""
 
     rows = [fila(x) for x in shown]
@@ -245,7 +246,8 @@ def caption(total, target, variante=None, pend=0):
     planes = _planes_lineas()
     vivo = ""
     if pend > 0:
-        vivo = (f"⏳ <i>Y todavía hay <b>{pend} {'pick' if pend == 1 else 'picks'} en juego o por jugar</b> esta noche.</i>\n\n")
+        quedan = f"Todavía queda 1 pick pendiente" if pend == 1 else f"Todavía quedan {pend} picks pendientes"
+        vivo = f"⏳ <b><i>{quedan} por jugarse esta noche.</i></b> <i>Aún puede sumar más verde hoy.</i>\n\n"
     if variante == 0:  # RESULTADOS: prueba social + la app
         titulo, intro = VARIANTES[d.weekday()]
         return (
@@ -352,11 +354,10 @@ def main():
     if total < minimo:
         print("No hay picks ganados suficientes hoy: no se envia nada.")
         return
-    # con pendientes: 3 ganados + 2 pendientes en el boleto; sin pendientes: 4 ganados
-    shown = elegir(ganados, 3 if pend else MAX_CARDS)
-    pend_shown = elegir(pendientes, 2) if pend else []
+    # el boleto muestra SOLO los ganados (pedido de Alejandro); los pendientes solo se mencionan en el texto
+    shown = elegir(ganados, MAX_CARDS)
     out = os.path.join(sd.HERE, "libra_ganados.png")
-    render_cuadrada(render_html(shown, total, target, pend_shown, pend), out)
+    render_cuadrada(render_html(shown, total, target), out)
     cap = caption(total, target, None, pend)
     print("Imagen:", out, "| texto:", len(html.unescape(cap)), "caracteres")
     if os.environ.get("DRY_RUN") == "1":
