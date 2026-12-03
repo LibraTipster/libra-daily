@@ -36,9 +36,9 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 </style></head><body><div class=bg></div><div class=stage>
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
 <div class=k>Resultados de ayer · Premium</div>
-<div class=hero><div class=n>{{G}}<small>/{{T}}</small></div><div class=t>Picks ganados</div><div class=pill>{{PCT}} % de acierto</div></div>
+<div class=hero><div class=n>{{G}}<small>/{{T}}</small></div><div class=t>Tickets ganados</div><div class=pill>{{PCT}} % de acierto</div></div>
 <div class=grid>{{ROWS}}</div>
-<div class=sub>Solo <b>{{F}}</b> fallaron · <b>{{T}}</b> inversiones analizadas<br>en un solo día dentro de la aplicación</div>
+<div class=sub>Solo <b>{{F}}</b> fallaron · <b>{{T}}</b> inversiones<br>reales en un solo día</div>
 <div class=cta><div class=h>Consíguelo en el Premium</div><div class=u>libratipster.online/premium</div></div>
 <div class=foot>Apuesta con responsabilidad · +18</div>
 </div></body></html>"""
@@ -48,10 +48,10 @@ out = os.path.join(sd.HERE, "libra_resultado_ayer.png")
 g.render_cuadrada(page, out)
 LINK = g.LINK_PREMIUM
 cap = (
-    f"<b><i>🔥 AYER EN EL PREMIUM: {G} DE {T} 🔥</i></b>\n\n"
-    f"<i>Ayer cerramos con <b>{G} picks ganados de {T}</b>. Solo {F} fallaron. Eso es un <b>{PCT} % de acierto</b> en un solo día.</i>\n\n"
-    f"<i>Fueron {T} inversiones analizadas una por una, con su análisis completo antes de que rodara el balón, "
-    f"y los miembros del Premium las tuvieron todas dentro de la aplicación.</i>\n\n"
+    f"<b><i>🔥 AYER EN EL PREMIUM: {G} TICKETS GANADOS DE {T} 🔥</i></b>\n\n"
+    f"<i>Ayer cerramos con <b>{G} tickets ganados de {T} inversiones</b>. Solo {F} fallaron. Eso es un <b>{PCT} % de acierto</b> en un solo día.</i>\n\n"
+    f"<i>Fueron {T} tickets reales, apuestas ya hechas, analizadas una por una antes de que rodara el balón, "
+    f"y los miembros del Premium las tuvieron todas.</i>\n\n"
     f"📲 <b><i>La aplicación ya está lanzada.</i></b> <i>Constancia, análisis y disciplina: así se construye el verde.</i>\n\n"
     f'👉 <b><i><a href="{LINK}">Entra al Premium aquí y aprovecha las promociones</a></i></b>\n\n'
     f"⚠️ <b><i>Apuesta con responsabilidad (+18)</i></b>")
