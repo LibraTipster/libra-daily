@@ -22,11 +22,11 @@ import send_daily as sd  # reutiliza lectura de Notion, imagen y marca de la ima
 FREE_CHAT = "-1002008608519"      # canal Free LIBRATIPSTER
 PRUEBA_CHAT = "-1004487273513"    # canal de trabajo "LibraBot - Claude - Picks"
 LINK_PREMIUM = "https://www.libratipster.online/premium"
-# Planes del Premium (precios de la tienda, 02/12): (nombre, precio, precio_antes o None)
+# Planes del Premium (02/12): (nombre, precio, None). Sin precios tachados ni "promocion" (pedido de Alejandro).
 PLANES = [
     ("1 día", "$5", None),
-    ("15 días", "$11.04", "$12.99"),
-    ("1 mes", "$15", "$20"),
+    ("15 días", "$12.99", None),
+    ("1 mes", "$15", None),
 ]
 MAX_CARDS = 4
 # Titular e intro por dia de la semana (lunes=0) para no repetir siempre el mismo mensaje.
@@ -45,51 +45,52 @@ ICONOS = sd.ICONOS
 
 TEMPLATE = """<!doctype html><html><head><meta charset=utf8><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1350px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:radial-gradient(620px 460px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(620px 460px at 96% 98%,rgba(214,40,31,.14),transparent 70%),radial-gradient(760px 520px at 50% 34%,rgba(231,199,102,.13),transparent 70%)}
-.top{position:absolute;left:0;right:0;top:32px;display:flex;align-items:center;justify-content:center;gap:18px}
-.top img.l{width:60px}.top img.w{width:138px;border-radius:5px}
-.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#B3171C,#E23A2E 45%,#E7C766)}
-.ticket{position:absolute;left:110px;right:110px;top:118px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:30px 44px 0;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:19px;background:radial-gradient(circle at 12px 19px,transparent 10px,#F4ECD8 11px) repeat-x;background-size:24px 19px}
-.th{display:flex;justify-content:space-between;font-size:18px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
+body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(700px 420px at 50% 104%,rgba(24,170,98,.26),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.16),transparent 70%),radial-gradient(700px 440px at 50% 30%,rgba(231,199,102,.12),transparent 70%)}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 24px}
+.top{display:flex;align-items:center;justify-content:center;gap:16px}
+.top img.l{width:50px}.top img.w{width:118px;border-radius:5px}
+.ticket{position:relative;width:900px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:22px 40px 0;box-shadow:0 26px 60px rgba(0,0,0,.55);margin-bottom:12px}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#B3171C,#E23A2E 45%,#E7C766)}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;background:radial-gradient(circle at 11px 17px,transparent 9px,#F4ECD8 10px) repeat-x;background-size:22px 17px}
+.th{display:flex;justify-content:space-between;font-size:16px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
 .th b{color:#16130B}
-.big{display:flex;align-items:baseline;gap:16px;margin-top:6px}
-.big .n{font-size:96px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
-.big .t{font-size:30px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
-.big .t i{display:block;font-style:normal;font-size:19px;letter-spacing:.2em;color:#8A5A3A;font-weight:600;margin-top:5px}
-.sep{position:relative;margin:12px -44px 2px;border-top:3px dashed #B9AD8A}
-.sep::before,.sep::after{content:"";position:absolute;top:-17px;width:32px;height:32px;border-radius:50%;background:#0C0E14}
-.sep::before{left:-16px}.sep::after{right:-16px}
-.row{display:flex;align-items:center;gap:20px;padding:13px 0;border-bottom:2px dotted #BDB296;position:relative}
+.big{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.big .n{font-size:78px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
+.big .t{font-size:27px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+.big .t i{display:block;font-style:normal;font-size:16px;letter-spacing:.2em;color:#8A5A3A;font-weight:600;margin-top:4px}
+.sep{position:relative;margin:9px -40px 2px;border-top:3px dashed #B9AD8A}
+.sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0C0E14}
+.sep::before{left:-14px}.sep::after{right:-14px}
+.row{display:flex;align-items:center;gap:18px;padding:9px 0;border-bottom:2px dotted #BDB296;position:relative}
 .mid{flex:1;min-width:0}
-.lg{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
+.lg{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
 .lg em{font-style:normal;color:#C0261D;margin-right:6px}
-.mt{font-size:30px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
-.pk{font-size:22px;color:#4C4531;margin-top:1px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr{text-align:right;flex:none;display:flex;align-items:center;gap:20px}
-.pr b{font-size:27px;font-weight:800;color:#16130B}
-.stamp{font-size:20px;font-weight:900;letter-spacing:.16em;color:#168A5B;border:3px solid #168A5B;border-radius:8px;padding:5px 11px 5px 14px;transform:rotate(-6deg);opacity:.92}
-.row.small{padding:10px 0}
-.row.small .mt{font-size:26px;margin-top:2px}
-.row.small .pk{font-size:19px}
-.row.small .pr b{font-size:23px}
-.stamp.live{color:#B9770E;border:3px dashed #C98A18;font-size:15px;letter-spacing:.12em;padding:5px 10px;transform:rotate(-4deg)}
-.sec{margin-top:8px;font-size:15px;letter-spacing:.28em;font-weight:800;color:#B9770E;text-transform:uppercase}
-.more{margin:12px 0 8px;padding:12px 14px;background:#16130B;border-radius:9px;text-align:center;font-size:21px;font-weight:600;color:#E9DFC2;letter-spacing:.01em}
+.mt{font-size:26px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
+.pk{font-size:19px;color:#4C4531;margin-top:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{text-align:right;flex:none;display:flex;align-items:center;gap:18px}
+.pr b{font-size:24px;font-weight:800;color:#16130B}
+.stamp{font-size:17px;font-weight:900;letter-spacing:.16em;color:#168A5B;border:3px solid #168A5B;border-radius:8px;padding:4px 10px 4px 12px;transform:rotate(-6deg);opacity:.92}
+.row.small{padding:6px 0}
+.row.small .mt{font-size:22px;margin-top:1px}
+.row.small .pk{font-size:16px}
+.row.small .pr b{font-size:20px}
+.stamp.live{color:#B9770E;border:3px dashed #C98A18;font-size:12.5px;letter-spacing:.12em;padding:4px 8px;transform:rotate(-4deg)}
+.sec{margin-top:6px;font-size:13px;letter-spacing:.28em;font-weight:800;color:#B9770E;text-transform:uppercase}
+.more{margin:9px 0 6px;padding:9px 12px;background:#16130B;border-radius:9px;text-align:center;font-size:18px;font-weight:600;color:#E9DFC2;letter-spacing:.01em}
 .more b{color:#E7C766;font-weight:800}
-.bar{margin:4px -2px 0;height:38px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
-.code{height:22px}
-.cta{position:absolute;left:84px;right:84px;bottom:76px;text-align:center}
-.cta .k{font-size:18px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
-.cta .h{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
-.plans{margin-top:16px;display:flex;gap:16px;justify-content:center}
-.pl{flex:1;border:1.5px solid rgba(231,199,102,.55);border-radius:18px;padding:10px 8px 8px;background:linear-gradient(180deg,rgba(214,40,31,.14),rgba(231,199,102,.05))}
-.pl small{display:block;font-size:16px;letter-spacing:.24em;color:#A9AEBB;text-transform:uppercase;font-weight:600}
-.pl b{display:block;font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:3px;color:#F2EEE3}
-.pl s{display:block;font-size:18px;color:#737A8B;min-height:23px}
-.foot{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:16px;color:#5F6676}
+.bar{margin:3px -2px 0;height:28px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
+.code{height:16px}
+.cta{width:912px;text-align:center}
+.cta .k{font-size:16px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
+.cta .h{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.plans{margin-top:12px;display:flex;gap:14px;justify-content:center}
+.pl{flex:1;border:1.5px solid rgba(80,214,150,.55);border-radius:16px;padding:9px 8px 10px;background:linear-gradient(180deg,rgba(24,170,98,.30),rgba(24,170,98,.06))}
+.pl small{display:block;font-size:15px;letter-spacing:.24em;color:#B9C8C0;text-transform:uppercase;font-weight:600}
+.pl b{display:block;font-size:36px;font-weight:800;letter-spacing:-.02em;margin-top:2px;color:#F2EEE3}
+.foot{text-align:center;font-size:15px;color:#6C7684;margin-top:10px}
 </style></head><body><div class=bg></div>
+<div class=stage>
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
 <div class=ticket>
  <div class=th><span>Boleto del día</span><b>{{FECHA}}</b></div>
@@ -99,11 +100,23 @@ body{width:1080px;height:1350px;background:#0C0E14;font-family:'Inter','Helvetic
 {{MORE}}
  <div class=bar></div><div class=code></div>
 </div>
-<div class=cta><div class=k>La aplicación ya está lanzada</div><div class=h>Consíguela en el Premium · en promoción</div>
- <div class=plans>{{PLANES}}</div></div>
-<div class=foot>Apuesta con responsabilidad · +18 · Los picks son análisis, no garantía de resultado</div>
+<div class=cta><div class=k>La aplicación ya está lanzada</div><div class=h>Consíguela en el Premium</div>
+ <div class=plans>{{PLANES}}</div><div class=foot>Apuesta con responsabilidad · +18</div></div>
+</div>
 </body></html>
 """
+
+
+def render_cuadrada(page_html, out):
+    """1080x1080: Telegram recorta en la vista previa cualquier foto mas alta que cuadrada (se perdian el logo y los precios)."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1080})
+        pg.set_content(page_html, wait_until="networkidle")
+        pg.wait_for_timeout(800)
+        pg.screenshot(path=out)
+        b.close()
 
 
 def lima_today():
@@ -175,8 +188,7 @@ def elegir(ganados, n=None):
 def planes_html():
     out = []
     for nombre, precio, antes in PLANES:
-        s = f"<s>{html.escape(antes)}</s>" if antes else "<s></s>"
-        out.append(f"<div class=pl><small>{html.escape(nombre)}</small><b>{html.escape(precio)}</b>{s}</div>")
+        out.append(f"<div class=pl><small>{html.escape(nombre)}</small><b>{html.escape(precio)}</b></div>")
     return "".join(out)
 
 
@@ -215,24 +227,21 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0):
 
 
 def _planes_lineas():
-    lineas = []
-    for nombre, precio, antes in PLANES:
-        extra = f" <i>(antes {html.escape(antes)})</i>" if antes else ""
-        lineas.append(f"▫️ <b>{html.escape(nombre)}</b> · <b>{html.escape(precio)}</b>{extra}")
-    return "\n".join(lineas)
+    return "\n".join(f"▫️ <b><i>{html.escape(n)} · {html.escape(p)}</i></b>" for n, p, _ in PLANES)
 
 
-LEGAL = "⚠️ <i>Apuesta con responsabilidad (+18). Los picks son análisis, no garantía de resultado.</i>"
+LEGAL = "⚠️ <b><i>Apuesta con responsabilidad (+18)</i></b>"
 
 
 def caption(total, target, variante=None, pend=0):
-    """Tres textos de venta que acompañan a la imagen. variante 0, 1 o 2 (por defecto rota con el dia del año)."""
+    """Tres textos de venta que acompañan a la imagen. variante 0, 1 o 2 (por defecto rota con el dia del año).
+    Todo va en cursiva; la negrita solo en titulos y frases clave."""
     d = dt.date.fromisoformat(target)
     if variante is None:
         variante = d.timetuple().tm_yday % 3
     n_txt = "1 pick" if total == 1 else f"{total} picks"
     verbo = "cayó" if total == 1 else "cayeron"
-    link = f'👉 <b><a href="{LINK_PREMIUM}">Entra al Premium aquí</a></b>'
+    link = f'👉 <b><i><a href="{LINK_PREMIUM}">Entra al Premium aquí</a></i></b>'
     planes = _planes_lineas()
     vivo = ""
     if pend > 0:
@@ -242,32 +251,32 @@ def caption(total, target, variante=None, pend=0):
         return (
             f"<b><i>{titulo}</i></b>\n\n"
             f"<i>Hoy {verbo} <b>{n_txt}</b> dentro de la aplicación de Libra Picks 👆 {intro}</i>\n\n"
-            f"📲 <b>La aplicación ya está lanzada</b> <i>y la consigues en el Premium:</i> todos los picks del día, "
-            f"el análisis de cada uno y sus resultados, en un solo lugar.\n\n"
+            f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y la consigues en el Premium: todos los picks del día, "
+            f"el análisis de cada uno y sus resultados, en un solo lugar.</i>\n\n"
             f"{vivo}"
-            f"💎 <b>Promoción activa en el Premium:</b>\n{planes}\n\n"
+            f"💎 <b><i>Planes del Premium:</i></b>\n{planes}\n\n"
             f"{link}\n\n{LEGAL}")
     if variante == 1:  # LO QUE TE PERDISTE: urgencia suave
         return (
             f"<b><i>Esto es lo que se ganó hoy en Libra Picks 👀</i></b>\n\n"
             f"<i>{n_txt.capitalize()} en verde dentro de la app. Los miembros del Premium los tuvieron con su análisis "
             f"completo, antes de que rodara el balón.</i>\n\n"
-            f"📲 <b>La aplicación ya está lanzada</b> <i>y se consigue en el Premium.</i>\n\n"
+            f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y se consigue en el Premium.</i>\n\n"
             f"{vivo}"
-            f"⏳ <b>La promoción está activa ahora:</b>\n{planes}\n\n"
+            f"⏳ <b><i>Elige tu plan:</i></b>\n{planes}\n\n"
             f"<i>Mañana puedes ser tú quien los tenga primero.</i>\n{link}\n\n{LEGAL}")
     # variante 2 — SIN PRESION: empieza por 1 dia
     solo = PLANES[0]
+    otros = "\n".join(planes.split("\n")[1:])
     return (
         f"<b><i>¿Quieres ver cómo se trabaja por dentro? 🦁</i></b>\n\n"
         f"<i>Hoy {verbo} <b>{n_txt}</b> en la aplicación de Libra Picks. Entra al Premium y compruébalo tú mismo: "
         f"picks del día, análisis y resultados.</i>\n\n"
-        f"📲 <b>La aplicación ya está lanzada.</b>\n\n"
+        f"📲 <b><i>La aplicación ya está lanzada.</i></b>\n\n"
         f"{vivo}"
-        f"💎 <b>Empieza por {html.escape(solo[0])} por solo {html.escape(solo[1])}</b> <i>y decide si te quedas.</i>\n"
-        f"Si prefieres más tiempo, también hay:\n"
-        + "\n".join(l for l in planes.split("\n")[1:]) +
-        f"\n\n{link}\n\n{LEGAL}")
+        f"💎 <b><i>Empieza por {html.escape(solo[0])} por solo {html.escape(solo[1])}</i></b> <i>y decide si te quedas.</i>\n"
+        f"<i>Si prefieres más tiempo, también hay:</i>\n{otros}\n\n"
+        f"{link}\n\n{LEGAL}")
 
 
 def tg_call(method, fields, files=None):
@@ -347,7 +356,7 @@ def main():
     shown = elegir(ganados, 3 if pend else MAX_CARDS)
     pend_shown = elegir(pendientes, 2) if pend else []
     out = os.path.join(sd.HERE, "libra_ganados.png")
-    sd.render_png(render_html(shown, total, target, pend_shown, pend), out)
+    render_cuadrada(render_html(shown, total, target, pend_shown, pend), out)
     cap = caption(total, target, None, pend)
     print("Imagen:", out, "| texto:", len(html.unescape(cap)), "caracteres")
     if os.environ.get("DRY_RUN") == "1":
