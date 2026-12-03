@@ -2,7 +2,7 @@ name: Imagen diaria Libra
 
 on:
   schedule:
-    - cron: "30 21 * * *"   # 21:30 UTC = 16:30 hora de Lima
+    - cron: "30 1 * * *"   # 01:30 UTC = 20:30 hora de Lima (despues de las corridas de la tarde que descartan picks)
   workflow_dispatch:
     inputs:
       dry_run:
