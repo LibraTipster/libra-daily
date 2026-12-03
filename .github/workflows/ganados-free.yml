@@ -1,10 +1,9 @@
 name: Ganados del dia al Free
 
 on:
-  # El envio automatico diario (8:00 PM Lima = 01:00 UTC) queda DESACTIVADO hasta que Alejandro de el ok tras la prueba:
-  # para activarlo, quitar el # de las dos lineas siguientes.
-  # schedule:
-  #   - cron: "0 1 * * *"
+  # Envio automatico diario ACTIVADO (ok de Alejandro 02/12): 8:00 PM Lima = 01:00 UTC.
+  schedule:
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       destino:
