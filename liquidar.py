@@ -597,6 +597,49 @@ def liquidar_mis():
     log(f"Mis picks liquidados: {ok}; sin liquidar: {quedan} de {len(pages)}")
 
 
+TICKETS_DS = "fc8da454-4736-4e6e-a8a1-2b90a082fd7c"  # Tickets Libra (tickets publicados en Premium/Free por el publicador)
+
+
+def liquidar_tickets():
+    """Tickets publicados (Tickets Libra, Resultado = Pendiente): mismo motor que las propuestas (ESPN/FotMob).
+    Solo tickets simples (un partido): los combinados con ' + ' quedan para marcarse a mano.
+    El boleto diario del Free lee de aqui los tickets del Premium que ganaron. El log no lleva nombres (repo publico)."""
+    today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
+    lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
+    flt = {"and": [{"or": [{"property": "Resultado", "select": {"equals": "Pendiente"}},
+                           {"property": "Resultado", "select": {"is_empty": True}}]},
+                   {"property": "Fecha", "date": {"on_or_before": today.isoformat()}},
+                   {"property": "Fecha", "date": {"on_or_after": lo}}]}
+    pages = query_all(TICKETS_DS, flt)
+    ok, quedan = 0, 0
+    for pg in pages:
+        pr = pg["properties"]
+        titulo = txt(pr.get("Ticket"))
+        partido, _, seleccion = titulo.partition(" \u2014 ")
+        fecha = txt(pr.get("Fecha"))
+        if " + " in titulo or not seleccion or not fecha:
+            quedan += 1
+            log(f"  \u00b7 ticket pendiente: ...{pg['id'][-6:]} \u2192 combinado o formato no reconocido (se marca a mano)")
+            continue
+        p = {"id": pg["id"], "partido": partido.strip(), "seleccion": seleccion.strip(), "mercado": "", "deporte": "F\u00fatbol",
+             "fecha": fecha, "hora": ""}
+        try:
+            res, info = eval_football(p)
+        except Exception as e:
+            res, info = None, f"error: {e}"
+        if res is None:
+            quedan += 1
+            if info != "no terminado": log(f"  \u00b7 ticket pendiente: ...{pg['id'][-6:]} \u2192 {info}")
+            continue
+        log(f"  ticket {res}: ...{pg['id'][-6:]}")
+        if not DRY:
+            nota = txt(pr.get("Nota"))
+            nota = (nota + " | " if nota else "") + "Dato real: " + (info or "")
+            notion("PATCH", f"pages/{pg['id']}", {"properties": {"Resultado": {"select": {"name": res}}, "Nota": {"rich_text": rt(nota)}}})
+        ok += 1
+    log(f"Tickets liquidados: {ok}; sin liquidar: {quedan} de {len(pages)}")
+
+
 def main():
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
@@ -671,6 +714,11 @@ def main():
         liquidar_mis()
     except (RuntimeError, SystemExit) as e:
         log("AVISO: no se pudo procesar Picks Libra (¿la integración de Notion tiene acceso a esa base?) " + str(e)[:120])
+    # tickets publicados en Premium/Free (para el boleto diario del Free)
+    try:
+        liquidar_tickets()
+    except (RuntimeError, SystemExit) as e:
+        log("AVISO: no se pudo procesar Tickets Libra (¿la integración de Notion tiene acceso a esa base?) " + str(e)[:120])
     # resumen para el log de Actions
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
