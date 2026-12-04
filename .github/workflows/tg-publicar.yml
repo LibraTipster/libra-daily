@@ -152,6 +152,30 @@ jobs:
               raw = c.download_media(m, file=bytes)
               t, e = parse(cap); assert len(t) <= 1024, 'caption > 1024'
               c.send_file(to, crop_ticket(raw), caption=t, formatting_entities=e)
+          def reg(p, i):
+              import datetime as _dt
+              hoy = (_dt.datetime.utcnow() - _dt.timedelta(hours=5)).date().isoformat()
+              ev = p.get('eventos') or []
+              titulo = ' + '.join(e['partido'] + ' — ' + e['pick'] for e in ev) or 'Ticket'
+              ligas = []
+              for e in ev:
+                  if e.get('liga') and e['liga'] not in ligas: ligas.append(e['liga'])
+              canal = 'Premium' if p['canal'] == 'premium' else 'Free'
+              nota = ('Liga: ' + ', '.join(ligas) + '. ' if ligas else '') + 'Registrado automáticamente al publicarse en el ' + canal + '.'
+              try: stake = float(str(p.get('stake', '1')).replace(',', '.'))
+              except Exception: stake = 1.0
+              pr = {'Ticket': {'title': [{'text': {'content': titulo[:190]}}]},
+                    'Canal': {'select': {'name': canal}},
+                    'Fecha': {'date': {'start': hoy}},
+                    'Fuente': {'select': {'name': 'Telegram'}},
+                    'Resultado': {'select': {'name': 'Pendiente'}},
+                    'Stake (u)': {'number': stake},
+                    'Nota': {'rich_text': [{'text': {'content': nota[:1900]}}]}}
+              if p.get('cuota'):
+                  try: pr['Cuota total'] = {'number': float(str(p['cuota']).replace(',', '.'))}
+                  except Exception: pass
+              nreq('POST', 'pages', {'parent': {'database_id': '64aa9c1c-e7f0-4e6d-92bd-91c609775578'}, 'properties': pr})
+              print('registrado en Tickets Libra:', titulo)
           for i, p in enumerate(job['posts']):
               to = dst(p['canal'])
               if p['canal'] == 'free' and p['tipo'] == 'apuesta':
@@ -162,6 +186,9 @@ jobs:
               else:
                   banner(PREM, job.get('banner_premium', 6614), to); foto(to, p, prem_caption(p))
               print('publicado', i + 1, p['canal'], p['tipo'], '->', dest)
+              if dest != 'prueba':
+                  try: reg(p, i)
+                  except Exception as ex: print('aviso: no se registró en Notion:', ex)
           setv(JOB, '{}')
           c.disconnect()
           PY
