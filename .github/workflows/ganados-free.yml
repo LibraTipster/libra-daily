@@ -1,9 +1,15 @@
 name: Ganados del dia al Free
 
 on:
-  # Envio automatico diario ACTIVADO (ok de Alejandro 02/12): 8:00 PM Lima = 01:00 UTC.
+  # Envio automatico diario. GitHub a veces no ejecuta un cron (paso el 03/12 a las 8 PM Lima), asi que hay
+  # 5 intentos escalonados entre 8:07 y 10:07 PM Lima (01:07-03:07 UTC), en minutos sueltos (no en punto,
+  # que es cuando GitHub se satura). El primero que envie marca el dia y los demas no repiten.
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "7 1 * * *"
+    - cron: "37 1 * * *"
+    - cron: "7 2 * * *"
+    - cron: "37 2 * * *"
+    - cron: "7 3 * * *"
   workflow_dispatch:
     inputs:
       destino:
@@ -16,21 +22,48 @@ on:
         description: "Fecha AAAA-MM-DD (vacio = hoy en Lima)"
         default: ""
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   enviar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Comprobar si hoy ya se envio
+        id: guard
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hoy=$(TZ=America/Lima date +%F)
+          desde="${hoy}T05:00:00Z"
+          saltar=no
+          ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ganados-free.yml/runs" -f status=success -f created=">=$desde" -f per_page=50 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
+          for id in $ids; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Marcar enviado" and .conclusion=="success")] | length' 2>/dev/null) || n=0
+            if [ "$n" -gt 0 ] 2>/dev/null; then
+              saltar=si
+              echo "Hoy ya se envio (corrida $id): se omite este intento."
+              break
+            fi
+          done
+          echo "saltar=$saltar" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.saltar != 'si'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.saltar != 'si'
         with:
           python-version: "3.12"
       - name: Instalar navegador y fuentes
+        if: steps.guard.outputs.saltar != 'si'
         run: |
           pip install playwright
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
       - name: Generar y enviar
+        if: steps.guard.outputs.saltar != 'si'
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
@@ -38,3 +71,6 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
         run: python ganados_free.py
+      - name: Marcar enviado
+        if: steps.guard.outputs.saltar != 'si' && hashFiles('enviado.flag') != ''
+        run: echo "Boleto enviado al Free: $(cat enviado.flag)"
