@@ -14,7 +14,7 @@ Variables de entorno:
   SAMPLE=1       usa datos de ejemplo (no lee Notion)
   MIN_GANADOS    minimo de picks ganados para enviar (por defecto 1)
 """
-import datetime as dt, html, json, os, sys, time, urllib.request, urllib.error, uuid
+import datetime as dt, html, json, os, re, sys, time, urllib.request, urllib.error, uuid
 
 import send_daily as sd  # reutiliza lectura de Notion, imagen y marca de la imagen diaria
 
@@ -28,6 +28,7 @@ PLAN_MES = ("1 mes", "$15", "$30")
 PLAN_DIA = ("1 día", "$5", None)
 PLANES = [PLAN_MES, PLAN_DIA]
 MAX_CARDS = 4
+TICKETS_DS = "fc8da454-4736-4e6e-a8a1-2b90a082fd7c"   # Notion: Tickets Libra (combinadas e inversiones publicadas)
 # Titular e intro por dia de la semana (lunes=0) para no repetir siempre el mismo mensaje.
 VARIANTES = [
     ("🔥 ¡Arrancamos la semana en verde!", "Así se ve un lunes con Libra Picks."),
@@ -65,6 +66,7 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .mid{flex:1;min-width:0}
 .lg{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
 .lg em{font-style:normal;color:#C0261D;margin-right:6px}
+.lg u{text-decoration:none;color:#168A5B;font-weight:800}
 .mt{font-size:34px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
 .mt.long{font-size:28px;letter-spacing:-.025em}
 .pk{font-size:25px;color:#4C4531;margin-top:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -96,7 +98,7 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
 <div class=ticket>
  <div class=th><span>Boleto del día</span><b>{{FECHA}}</b></div>
- <div class=big><div class=n>{{NUM}}</div><div class=t>{{LABEL}}<i>en la aplicación Libra Picks</i></div></div>
+ <div class=big><div class=n>{{NUM}}</div><div class=t>{{LABEL}}<i>{{SUB}}</i></div></div>
  <div class=sep></div>
 {{CARDS}}
 {{MORE}}
@@ -164,6 +166,36 @@ def fetch_ganados(target):
     return ([x for x in keep if x["resultado"] == "Ganó"], [x for x in keep if x["resultado"] == "Pendiente"])
 
 
+def fetch_tickets(target):
+    """Tickets del Premium de ese dia con Resultado = Gano (tabla Tickets Libra). Si falla la lectura, no se cae el envio:
+    se avisa y se sigue solo con los picks."""
+    try:
+        token = os.environ["NOTION_TOKEN"]
+        hdr = {"Authorization": f"Bearer {token}", "Notion-Version": sd.NOTION_VERSION, "Content-Type": "application/json"}
+        body = {"page_size": 50,
+                "filter": {"and": [
+                    {"property": "Fecha", "date": {"equals": target}},
+                    {"property": "Canal", "select": {"equals": "Premium"}},
+                    {"property": "Resultado", "select": {"equals": "Ganó"}},
+                ]}}
+        r = sd.http_json(f"https://api.notion.com/v1/data_sources/{TICKETS_DS}/query", body, hdr, "POST")
+        out = []
+        for pg in r["results"]:
+            p = pg["properties"]
+            titulo = sd.prop(p, "Ticket") or ""
+            nota = sd.prop(p, "Nota") or ""
+            partido, _, seleccion = titulo.partition(" — ")
+            m = re.search(r"Liga:\s*([^.]+)", nota)
+            out.append({"partido": partido.strip(), "seleccion": seleccion.strip(), "liga": (m.group(1).strip() if m else ""),
+                        "hora": "", "deporte": "Fútbol", "seccion": "Normal", "fuego": False,
+                        "cuota": sd.prop(p, "Cuota total"), "ticket": True, "creado": pg.get("created_time")})
+        out.sort(key=lambda x: x["creado"] or "")
+        return [x for x in out if x["partido"]]
+    except Exception as e:
+        print("AVISO: no se pudieron leer los tickets del Premium:", repr(e))
+        return []
+
+
 def elegir(ganados, n=None):
     """Hasta MAX_CARDS tarjetas con variedad: primero Fuego, luego un pick por deporte, luego un pick por partido
     (siempre los de mayor cuota); si faltan, se rellena con el resto."""
@@ -205,15 +237,17 @@ def planes_html():
     return "".join(out)
 
 
-def render_html(shown, total, target, pend_shown=None, pend_total=0):
+def render_html(shown, total, target, pend_shown=None, pend_total=0, n_tickets=0):
     pend_shown = pend_shown or []
     d = dt.date.fromisoformat(target)
     fecha = f"{sd.DIAS[d.weekday()]} {d.day} {sd.MESES[d.month - 1]}"
 
     def fila(x, vivo=False):
         liga = html.escape(str(x["liga"] or "")).upper()
-        hora = sd.fmt_hora(x["hora"])
+        hora = sd.fmt_hora(x["hora"]) if x.get("hora") else ""
         top = " · ".join(s for s in (liga, hora) if s)
+        if x.get("ticket"):
+            top = "<u>TICKET PREMIUM</u>" + (" · " + top if top else "")
         marca = "<em>★</em>" if x["fuego"] else ""
         cuota = f"<b>@ {x['cuota']:.2f}</b>" if x.get("cuota") else ""
         sello = "<span class='stamp live'>PENDIENTE</span>" if vivo else "<span class=stamp>GANÓ</span>"
@@ -232,10 +266,16 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0):
         partes.append(f'<b>+ {resto}</b> {"ganado más" if resto == 1 else "ganados más"}')
     if resto_p > 0:
         partes.append(f'<b>+ {resto_p}</b> {"pendiente más" if resto_p == 1 else "pendientes más"}')
-    more = (f'<div class=more>{" · ".join(partes)} · todo dentro de la app</div>' if partes else "")
-    label = "pick ganado" if total == 1 else "picks ganados"
+    donde = "todo dentro del Premium" if n_tickets else "todo dentro de la app"
+    more = (f'<div class=more>{" · ".join(partes)} · {donde}</div>' if partes else "")
+    if n_tickets:
+        label = "ganado hoy" if total == 1 else "ganados hoy"
+        sub = "tickets del Premium y picks de la app"
+    else:
+        label = "pick ganado" if total == 1 else "picks ganados"
+        sub = "en la aplicación Libra Picks"
     return (TEMPLATE.replace("{{LION}}", sd.b64("lion.png")).replace("{{WORD}}", sd.b64("word.png"))
-            .replace("{{FECHA}}", fecha).replace("{{NUM}}", str(total)).replace("{{LABEL}}", label)
+            .replace("{{FECHA}}", fecha).replace("{{NUM}}", str(total)).replace("{{LABEL}}", label).replace("{{SUB}}", sub)
             .replace("{{CARDS}}", "\n".join(rows)).replace("{{MORE}}", more).replace("{{PLANES}}", planes_html()))
 
 
@@ -253,13 +293,23 @@ def _planes_lineas():
 LEGAL = "⚠️ <b><i>Apuesta con responsabilidad (+18)</i></b>"
 
 
-def caption(total, target, variante=None, pend=0):
+def caption(total, target, variante=None, pend=0, n_tickets=0):
     """Tres textos de venta que acompañan a la imagen. variante 0, 1 o 2 (por defecto rota con el dia del año).
     Todo va en cursiva; la negrita solo en titulos y frases clave."""
     d = dt.date.fromisoformat(target)
     if variante is None:
         variante = d.timetuple().tm_yday % 3
-    n_txt = "1 pick" if total == 1 else f"{total} picks"
+    n_picks = total - n_tickets
+    if n_tickets:
+        t_txt = "1 ticket del Premium" if n_tickets == 1 else f"{n_tickets} tickets del Premium"
+        p_txt = "" if n_picks == 0 else (" y 1 pick de la app" if n_picks == 1 else f" y {n_picks} picks de la app")
+        n_txt = t_txt + p_txt
+        en_app = ""
+        contenido = "tickets, picks del día"
+    else:
+        n_txt = "1 pick" if total == 1 else f"{total} picks"
+        en_app = " dentro de la aplicación de Libra Picks"
+        contenido = "picks del día"
     verbo = "cayó" if total == 1 else "cayeron"
     link = f'👉 <b><i><a href="{LINK_PREMIUM}">Entra al Premium aquí y aprovecha las promociones</a></i></b>'
     planes = _planes_lineas()
@@ -271,7 +321,7 @@ def caption(total, target, variante=None, pend=0):
         titulo, intro = VARIANTES[d.weekday()]
         return (
             f"<b><i>{titulo}</i></b>\n\n"
-            f"<i>Hoy {verbo} <b>{n_txt}</b> dentro de la aplicación de Libra Picks 👆 {intro}</i>\n\n"
+            f"<i>Hoy {verbo} <b>{n_txt}</b>{en_app} 👆 {intro}</i>\n\n"
             f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y la consigues en el Premium: todos los picks del día, "
             f"el análisis de cada uno y sus resultados, en un solo lugar.</i>\n\n"
             f"{vivo}"
@@ -280,7 +330,7 @@ def caption(total, target, variante=None, pend=0):
     if variante == 1:  # LO QUE TE PERDISTE: urgencia suave
         return (
             f"<b><i>Esto es lo que se ganó hoy en Libra Picks 👀</i></b>\n\n"
-            f"<i>{n_txt.capitalize()} en verde dentro de la app. Los miembros del Premium los tuvieron con su análisis "
+            f"<i>{n_txt[0].upper() + n_txt[1:]} en verde{' dentro de la app' if not n_tickets else ''}. Los miembros del Premium los tuvieron con su análisis "
             f"completo, antes de que rodara el balón.</i>\n\n"
             f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y se consigue en el Premium.</i>\n\n"
             f"{vivo}"
@@ -291,8 +341,8 @@ def caption(total, target, variante=None, pend=0):
     mes = planes.split("\n")[0]  # la linea del mes con su rebaja
     return (
         f"<b><i>¿Quieres ver cómo se trabaja por dentro? 🦁</i></b>\n\n"
-        f"<i>Hoy {verbo} <b>{n_txt}</b> en la aplicación de Libra Picks. Entra al Premium y compruébalo tú mismo: "
-        f"picks del día, análisis y resultados.</i>\n\n"
+        f"<i>Hoy {verbo} <b>{n_txt}</b>{' en la aplicación de Libra Picks' if not n_tickets else ''}. Entra al Premium y compruébalo tú mismo: "
+        f"{contenido}, análisis y resultados.</i>\n\n"
         f"📲 <b><i>La aplicación ya está lanzada.</i></b>\n\n"
         f"{vivo}"
         f"💎 <b><i>Empieza por {html.escape(solo[0])} por solo {html.escape(solo[1])}</i></b> <i>por tiempo limitado y decide si te quedas.</i>\n"
@@ -364,24 +414,31 @@ def main():
             {"partido": "Santos vs Botafogo", "seleccion": "Más de 3.5 tarjetas amarillas", "liga": "Brasileirão A", "hora": "7:30PM", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.21},
             {"partido": "Cruzeiro vs Internacional", "seleccion": "Doble oportunidad 1X", "liga": "Brasileirão A", "hora": "7:30PM", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.35},
         ] + [{"partido": f"Pend {i}", "seleccion": "x", "seccion": "Normal", "fuego": False, "deporte": "Fútbol", "liga": "x", "hora": "x", "cuota": 1.3} for i in range(3)]
+        tickets = [
+            {"partido": "Emmen vs Utrecht", "seleccion": "Ambos equipos anotan", "liga": "KNVB Beker", "hora": "", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.48, "ticket": True},
+            {"partido": "Lyngby vs Nordsjaelland", "seleccion": "Lyngby más de 0.5 goles", "liga": "Copa de Dinamarca", "hora": "", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.47, "ticket": True},
+        ] if os.environ.get("SAMPLE_TICKETS") == "1" else []
     else:
         ganados, pendientes = fetch_ganados(target)
-    total = len(ganados)
+        tickets = fetch_tickets(target)
+    n_t = len(tickets)
+    total = len(ganados) + n_t
     minimo = int(os.environ.get("MIN_GANADOS") or "1")
     pend = len(pendientes)
-    print(f"Fecha {target}: {total} picks ganados, {pend} pendientes (minimo para enviar: {minimo}).")
+    print(f"Fecha {target}: {len(ganados)} picks ganados + {n_t} tickets del Premium ganados, {pend} pendientes (minimo para enviar: {minimo}).")
     if total < minimo:
-        print("No hay picks ganados suficientes hoy: no se envia nada.")
+        print("No hay ganados suficientes hoy: no se envia nada.")
         return
-    # el boleto muestra SOLO los ganados (pedido de Alejandro); los pendientes solo se mencionan en el texto
-    shown = elegir(ganados, MAX_CARDS)
+    # el boleto muestra SOLO los ganados (pedido de Alejandro): primero los tickets del Premium y luego los picks de la app;
+    # los pendientes solo se mencionan en el texto
+    shown = tickets[:MAX_CARDS] + elegir(ganados, MAX_CARDS - min(n_t, MAX_CARDS))
     out = os.path.join(sd.HERE, "libra_ganados.png")
-    render_cuadrada(render_html(shown, total, target), out)
-    cap = caption(total, target, None, pend)
+    render_cuadrada(render_html(shown, total, target, n_tickets=n_t), out)
+    cap = caption(total, target, None, pend, n_t)
     print("Imagen:", out, "| texto:", len(html.unescape(cap)), "caracteres")
     if os.environ.get("DRY_RUN") == "1":
         for v in range(3):
-            print(f"Variante {v + 1}: {len(html.unescape(caption(total, target, v, pend)))} caracteres")
+            print(f"Variante {v + 1}: {len(html.unescape(caption(total, target, v, pend, n_t)))} caracteres")
         print("DRY_RUN: no se envia a Telegram.")
         return
     if destino not in ("prueba", "free"):
@@ -391,7 +448,7 @@ def main():
         img = f.read()
     if destino == "prueba":
         # la prueba manda los 3 textos para que se elija; el Free recibe solo uno (rotativo)
-        envios = [(f"🧪 <b>PRUEBA · texto {v + 1} de 3</b> (no se ha enviado al Free)\n\n" + caption(total, target, v, pend)) for v in range(3)]
+        envios = [(f"🧪 <b>PRUEBA · texto {v + 1} de 3</b> (no se ha enviado al Free)\n\n" + caption(total, target, v, pend, n_t)) for v in range(3)]
     else:
         envios = [cap]
     for texto in envios:
