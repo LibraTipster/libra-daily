@@ -191,8 +191,9 @@ def fetch_tickets(target):
                         "cuota": sd.prop(p, "Cuota total"), "ticket": True, "creado": pg.get("created_time")})
         out.sort(key=lambda x: x["creado"] or "")
         return [x for x in out if x["partido"]]
-    except Exception as e:
-        print("AVISO: no se pudieron leer los tickets del Premium:", repr(e))
+    except (Exception, SystemExit) as e:
+        # http_json termina con SystemExit ante un 404/401: aqui no debe tumbar el envio del dia
+        print("::warning::No se pudieron leer los tickets del Premium (se sigue solo con los picks):", repr(e))
         return []
 
 
