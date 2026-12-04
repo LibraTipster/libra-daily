@@ -73,4 +73,4 @@ jobs:
         run: python ganados_free.py
       - name: Marcar enviado
         if: steps.guard.outputs.saltar != 'si' && hashFiles('enviado.flag') != ''
-        run: echo "Boleto enviado al Free: $(cat enviado.flag)"
+        run: echo "Boleto enviado al Free - $(cat enviado.flag)"
