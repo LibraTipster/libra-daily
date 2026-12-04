@@ -458,6 +458,9 @@ def main():
         if not r.get("ok"):
             raise SystemExit(1)
         time.sleep(2)
+    if destino == "free":
+        # marca para el workflow: este dia ya se envio al Free (los horarios de respaldo lo leen y no repiten)
+        open(os.path.join(sd.HERE, "enviado.flag"), "w").write(target)
 
 
 if __name__ == "__main__":
