@@ -1,6 +1,6 @@
-# Calibración real (actualizada 2026-12-02, hora de Lima)
+# Calibración real (actualizada 2026-12-03, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 1987, acierto real 73.2% con 75.9% prometido (brecha -2.7). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 1988, acierto real 73.2% con 75.9% prometido (brecha -2.7). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -19,7 +19,7 @@ Todos los picks publicados y resueltos (sin nulos): 1987, acierto real 73.2% con
 | Corners · Menos | 195 | 134-61 | 69% | 76% | -7 | +1.7 | TOPE |
 | Doble oportunidad · Otro | 90 | 72-18 | 80% | 76% | +4 |  | OK |
 | Goles · Otro | 89 | 57-32 | 64% | 76% | -12 |  | TOPE |
-| Otro · Otro | 81 | 58-23 | 72% | 75% | -3 |  | OK |
+| Otro · Otro | 82 | 59-23 | 72% | 75% | -3 |  | OK |
 | Total de games · Menos | 64 | 45-19 | 70% | 76% | -6 |  | OK |
 | Corners · Otro | 62 | 43-19 | 69% | 76% | -7 |  | TOPE |
 | Tiros · Más | 60 | 39-21 | 65% | 74% | -9 | +1.4 | TOPE |
@@ -167,14 +167,14 @@ Todos los picks publicados y resueltos (sin nulos): 1987, acierto real 73.2% con
 | prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.2 | BLOQUEADA |
 | prometida 72-74.9 | 745 | 544-201 | 73% | 74% | -1 | +1.3 | OK |
 | prometida 75-77.9 | 701 | 514-187 | 73% | 76% | -3 | +1.5 | OK |
-| prometida 78-79.9 | 294 | 213-81 | 72% | 79% | -6 | +1.0 | TOPE |
+| prometida 78-79.9 | 295 | 214-81 | 73% | 79% | -6 | +1.0 | TOPE |
 | prometida 80+ | 202 | 161-41 | 80% | 81% | -2 | +1.4 | OK |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |
 |---|---|---|---|---|---|---|---|
-| Normal | 1919 | 1420-499 | 74% | 76% | -2 | +1.3 | OK |
+| Normal | 1920 | 1421-499 | 74% | 76% | -2 | +1.3 | OK |
 | Valor | 68 | 34-34 | 50% | 67% | -17 | +0.3 | BLOQUEADA |
 
 ## 7. Últimos 30 días (mercado y dirección, n ≥ 8)
@@ -183,18 +183,18 @@ Todos los picks publicados y resueltos (sin nulos): 1987, acierto real 73.2% con
 |---|---|---|---|---|---|---|---|
 | Goles · Menos | 385 | 289-96 | 75% | 77% | -2 | +0.8 | OK |
 | Goles · Más | 306 | 230-76 | 75% | 76% | -1 | +1.0 | OK |
-| Corners · Más | 232 | 164-68 | 71% | 76% | -5 | +2.0 | OK |
+| Corners · Más | 230 | 162-68 | 70% | 76% | -5 | +2.0 | OK |
 | Corners · Menos | 185 | 126-59 | 68% | 76% | -8 | +1.7 | TOPE |
-| Otro · Otro | 73 | 54-19 | 74% | 75% | -1 |  | OK |
+| Otro · Otro | 74 | 55-19 | 74% | 75% | -1 |  | OK |
 | Total de games · Menos | 64 | 45-19 | 70% | 76% | -6 |  | OK |
 | Doble oportunidad · Otro | 51 | 39-12 | 76% | 76% | +1 |  | OK |
 | Goles · Otro | 50 | 32-18 | 64% | 76% | -12 |  | TOPE |
-| Tiros · Más | 45 | 30-15 | 67% | 73% | -7 | +1.4 | TOPE |
+| Tiros · Más | 43 | 28-15 | 65% | 74% | -8 | +1.4 | TOPE |
 | Tiros · Menos | 30 | 23-7 | 77% | 75% | +1 | +2.2 | OK |
 | Tarjetas · Más | 27 | 20-7 | 74% | 77% | -2 | +0.9 | OK |
 | Ganar un set · Otro | 21 | 14-7 | 67% | 75% | -9 |  | TOPE |
 | Corners · Otro | 20 | 12-8 | 60% | 75% | -15 |  | BLOQUEADA |
-| Ambos anotan · Otro | 18 | 10-8 | 56% | 73% | -17 |  | BLOQUEADA |
+| Ambos anotan · Otro | 17 | 9-8 | 53% | 74% | -21 |  | BLOQUEADA |
 | Ganador · Otro | 17 | 13-4 | 76% | 75% | +2 |  | OK |
 | Total de games · Más | 16 | 11-5 | 69% | 75% | -7 |  | TOPE |
 | Tarjetas · Menos | 12 | 9-3 | 75% | 77% | -2 | +1.8 | muestra chica |

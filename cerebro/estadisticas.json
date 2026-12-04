@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-02",
+ "actualizado": "2026-12-03",
  "total": {
-  "n": 1987,
-  "g": 1454,
+  "n": 1988,
+  "g": 1455,
   "p": 533,
   "tasa": 73.2,
   "prometida": 75.9,
@@ -72,12 +72,12 @@
    "veredicto": "TOPE"
   },
   "Otro|Otro": {
-   "n": 81,
-   "g": 58,
+   "n": 82,
+   "g": 59,
    "p": 23,
-   "tasa": 71.6,
+   "tasa": 72.0,
    "prometida": 75.0,
-   "brecha": -3.4,
+   "brecha": -3.1,
    "holgura_media": null,
    "veredicto": "OK"
   },
