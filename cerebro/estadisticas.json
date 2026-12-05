@@ -1,65 +1,101 @@
 {
- "actualizado": "2026-12-04",
+ "actualizado": "2026-12-05",
  "total": {
-  "n": 1999,
-  "g": 1463,
-  "p": 536,
-  "tasa": 73.2,
+  "n": 2024,
+  "g": 1480,
+  "p": 544,
+  "tasa": 73.1,
   "prometida": 75.9,
-  "brecha": -2.7,
+  "brecha": -2.8,
   "holgura_media": 1.29,
-  "veredicto": "OK"
+  "veredicto": "OK",
+  "n_cuota": 1936,
+  "cuota_media": 1.301,
+  "equilibrio": 77.2,
+  "yield": -5.8,
+  "unidades": -110.88,
+  "dinero": "PIERDE"
  },
  "mercado_dir": {
   "Goles|Menos": {
-   "n": 417,
-   "g": 315,
-   "p": 102,
-   "tasa": 75.5,
+   "n": 422,
+   "g": 319,
+   "p": 103,
+   "tasa": 75.6,
    "prometida": 76.8,
    "brecha": -1.2,
    "holgura_media": 0.82,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 404,
+   "cuota_media": 1.295,
+   "equilibrio": 77.5,
+   "yield": -3.4,
+   "unidades": -13.68,
+   "dinero": "PIERDE"
   },
   "Goles|Más": {
-   "n": 381,
-   "g": 296,
+   "n": 384,
+   "g": 299,
    "p": 85,
-   "tasa": 77.7,
+   "tasa": 77.9,
    "prometida": 76.1,
-   "brecha": 1.6,
+   "brecha": 1.8,
    "holgura_media": 1.02,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 363,
+   "cuota_media": 1.289,
+   "equilibrio": 77.8,
+   "yield": -0.9,
+   "unidades": -3.26,
+   "dinero": "PIERDE"
   },
   "Corners|Más": {
-   "n": 281,
-   "g": 198,
-   "p": 83,
+   "n": 285,
+   "g": 201,
+   "p": 84,
    "tasa": 70.5,
    "prometida": 75.5,
-   "brecha": -5.1,
-   "holgura_media": 2.0,
-   "veredicto": "OK"
+   "brecha": -5.0,
+   "holgura_media": 2.01,
+   "veredicto": "OK",
+   "n_cuota": 278,
+   "cuota_media": 1.317,
+   "equilibrio": 76.4,
+   "yield": -7.6,
+   "unidades": -20.72,
+   "dinero": "PIERDE"
   },
   "Corners|Menos": {
-   "n": 195,
-   "g": 134,
-   "p": 61,
-   "tasa": 68.7,
+   "n": 197,
+   "g": 135,
+   "p": 62,
+   "tasa": 68.5,
    "prometida": 75.6,
-   "brecha": -6.9,
+   "brecha": -7.1,
    "holgura_media": 1.71,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 197,
+   "cuota_media": 1.311,
+   "equilibrio": 76.6,
+   "yield": -10.7,
+   "unidades": -20.74,
+   "dinero": "PIERDE"
   },
   "Doble oportunidad|Otro": {
-   "n": 92,
-   "g": 74,
-   "p": 18,
-   "tasa": 80.4,
+   "n": 98,
+   "g": 77,
+   "p": 21,
+   "tasa": 78.6,
    "prometida": 75.5,
-   "brecha": 4.9,
+   "brecha": 3.0,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 80,
+   "cuota_media": 1.282,
+   "equilibrio": 78.1,
+   "yield": 0.7,
+   "unidades": 0.54,
+   "dinero": "GANA"
   },
   "Goles|Otro": {
    "n": 89,
@@ -69,7 +105,13 @@
    "prometida": 76.0,
    "brecha": -12.0,
    "holgura_media": null,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 89,
+   "cuota_media": 1.301,
+   "equilibrio": 77.1,
+   "yield": -15.6,
+   "unidades": -13.49,
+   "dinero": "PIERDE"
   },
   "Otro|Otro": {
    "n": 83,
@@ -79,7 +121,13 @@
    "prometida": 75.0,
    "brecha": -2.7,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 78,
+   "cuota_media": 1.274,
+   "equilibrio": 78.6,
+   "yield": -7.2,
+   "unidades": -5.6,
+   "dinero": "PIERDE"
   },
   "Total de games|Menos": {
    "n": 64,
@@ -89,7 +137,13 @@
    "prometida": 76.0,
    "brecha": -5.7,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 64,
+   "cuota_media": 1.266,
+   "equilibrio": 79.1,
+   "yield": -10.8,
+   "unidades": -6.88,
+   "dinero": "PIERDE"
   },
   "Corners|Otro": {
    "n": 62,
@@ -99,7 +153,13 @@
    "prometida": 76.3,
    "brecha": -7.0,
    "holgura_media": null,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 62,
+   "cuota_media": 1.298,
+   "equilibrio": 77.3,
+   "yield": -9.5,
+   "unidades": -5.81,
+   "dinero": "PIERDE"
   },
   "Tiros|Más": {
    "n": 60,
@@ -109,17 +169,29 @@
    "prometida": 73.7,
    "brecha": -8.7,
    "holgura_media": 1.36,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 60,
+   "cuota_media": 1.388,
+   "equilibrio": 73.3,
+   "yield": -12.4,
+   "unidades": -6.53,
+   "dinero": "PIERDE"
   },
   "Tiros|Menos": {
-   "n": 48,
-   "g": 37,
-   "p": 11,
-   "tasa": 77.1,
-   "prometida": 75.8,
-   "brecha": 1.3,
-   "holgura_media": 2.23,
-   "veredicto": "OK"
+   "n": 51,
+   "g": 39,
+   "p": 12,
+   "tasa": 76.5,
+   "prometida": 75.7,
+   "brecha": 0.8,
+   "holgura_media": 2.09,
+   "veredicto": "OK",
+   "n_cuota": 51,
+   "cuota_media": 1.325,
+   "equilibrio": 76.0,
+   "yield": 1.0,
+   "unidades": 0.5,
+   "dinero": "GANA"
   },
   "Ganador|Otro": {
    "n": 43,
@@ -129,7 +201,29 @@
    "prometida": 75.2,
    "brecha": 1.6,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 34,
+   "cuota_media": 1.276,
+   "equilibrio": 78.4,
+   "yield": -2.8,
+   "unidades": -0.96,
+   "dinero": "PIERDE"
+  },
+  "Tarjetas|Más": {
+   "n": 40,
+   "g": 30,
+   "p": 10,
+   "tasa": 75.0,
+   "prometida": 76.4,
+   "brecha": -1.4,
+   "holgura_media": 0.92,
+   "veredicto": "OK",
+   "n_cuota": 35,
+   "cuota_media": 1.276,
+   "equilibrio": 78.5,
+   "yield": -4.9,
+   "unidades": -1.7,
+   "dinero": "PIERDE"
   },
   "Ganar un set|Otro": {
    "n": 39,
@@ -139,17 +233,13 @@
    "prometida": 75.2,
    "brecha": 1.7,
    "holgura_media": null,
-   "veredicto": "OK"
-  },
-  "Tarjetas|Más": {
-   "n": 38,
-   "g": 29,
-   "p": 9,
-   "tasa": 76.3,
-   "prometida": 76.3,
-   "brecha": -0.0,
-   "holgura_media": 0.92,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 36,
+   "cuota_media": 1.267,
+   "equilibrio": 79.0,
+   "yield": -5.3,
+   "unidades": -1.91,
+   "dinero": "PIERDE"
   },
   "Tarjetas|Menos": {
    "n": 20,
@@ -159,7 +249,13 @@
    "prometida": 76.8,
    "brecha": -11.8,
    "holgura_media": 1.8,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 20,
+   "cuota_media": 1.319,
+   "equilibrio": 75.9,
+   "yield": -15.1,
+   "unidades": -3.01,
+   "dinero": "muestra chica"
   },
   "Ambos anotan|Otro": {
    "n": 20,
@@ -169,7 +265,13 @@
    "prometida": 73.2,
    "brecha": -13.2,
    "holgura_media": null,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 19,
+   "cuota_media": 1.396,
+   "equilibrio": 72.6,
+   "yield": -18.9,
+   "unidades": -3.22,
+   "dinero": "muestra chica"
   },
   "Tarjetas|Otro": {
    "n": 17,
@@ -179,7 +281,13 @@
    "prometida": 76.1,
    "brecha": 6.2,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 17,
+   "cuota_media": 1.334,
+   "equilibrio": 75.6,
+   "yield": 7.2,
+   "unidades": 1.16,
+   "dinero": "muestra chica"
   },
   "Total de games|Más": {
    "n": 17,
@@ -189,7 +297,13 @@
    "prometida": 75.6,
    "brecha": -5.0,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 16,
+   "cuota_media": 1.254,
+   "equilibrio": 79.8,
+   "yield": -13.9,
+   "unidades": -2.22,
+   "dinero": "muestra chica"
   },
   "Tiros|Otro": {
    "n": 17,
@@ -199,7 +313,13 @@
    "prometida": 73.5,
    "brecha": -14.6,
    "holgura_media": null,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 17,
+   "cuota_media": 1.37,
+   "equilibrio": 73.7,
+   "yield": -21.0,
+   "unidades": -3.15,
+   "dinero": "muestra chica"
   }
  },
  "linea": {
@@ -211,7 +331,13 @@
    "prometida": 73.8,
    "brecha": -3.8,
    "holgura_media": 1.07,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 30,
+   "cuota_media": 1.379,
+   "equilibrio": 73.1,
+   "yield": -5.6,
+   "unidades": -1.57,
+   "dinero": "PIERDE"
   },
   "Corners|Menos|11.5": {
    "n": 80,
@@ -221,7 +347,13 @@
    "prometida": 75.9,
    "brecha": -7.2,
    "holgura_media": 1.77,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 80,
+   "cuota_media": 1.291,
+   "equilibrio": 77.6,
+   "yield": -11.8,
+   "unidades": -9.29,
+   "dinero": "PIERDE"
   },
   "Corners|Menos|12.5": {
    "n": 54,
@@ -231,7 +363,13 @@
    "prometida": 75.7,
    "brecha": -7.2,
    "holgura_media": 2.36,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 54,
+   "cuota_media": 1.281,
+   "equilibrio": 78.1,
+   "yield": -12.1,
+   "unidades": -6.56,
+   "dinero": "PIERDE"
   },
   "Corners|Más|6.5": {
    "n": 18,
@@ -241,27 +379,45 @@
    "prometida": 76.6,
    "brecha": -9.9,
    "holgura_media": 1.3,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 18,
+   "cuota_media": 1.242,
+   "equilibrio": 80.6,
+   "yield": -16.9,
+   "unidades": -3.04,
+   "dinero": "muestra chica"
   },
   "Corners|Más|7.5": {
-   "n": 106,
-   "g": 80,
-   "p": 26,
-   "tasa": 75.5,
+   "n": 108,
+   "g": 81,
+   "p": 27,
+   "tasa": 75.0,
    "prometida": 75.4,
-   "brecha": 0.1,
+   "brecha": -0.4,
    "holgura_media": 2.42,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 107,
+   "cuota_media": 1.284,
+   "equilibrio": 78.0,
+   "yield": -4.1,
+   "unidades": -4.39,
+   "dinero": "PIERDE"
   },
   "Corners|Más|8.5": {
-   "n": 72,
-   "g": 52,
+   "n": 74,
+   "g": 54,
    "p": 20,
-   "tasa": 72.2,
+   "tasa": 73.0,
    "prometida": 75.2,
-   "brecha": -3.0,
-   "holgura_media": 2.85,
-   "veredicto": "OK"
+   "brecha": -2.2,
+   "holgura_media": 2.86,
+   "veredicto": "OK",
+   "n_cuota": 71,
+   "cuota_media": 1.33,
+   "equilibrio": 75.5,
+   "yield": -2.1,
+   "unidades": -1.48,
+   "dinero": "PIERDE"
   },
   "Corners|Más|9.5": {
    "n": 11,
@@ -271,7 +427,13 @@
    "prometida": 72.7,
    "brecha": -27.2,
    "holgura_media": -0.28,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.447,
+   "equilibrio": 70.1,
+   "yield": -40.4,
+   "unidades": -3.23,
+   "dinero": "muestra chica"
   },
   "Goles|Menos|1.5": {
    "n": 21,
@@ -281,7 +443,13 @@
    "prometida": 75.7,
    "brecha": -4.3,
    "holgura_media": 0.28,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 21,
+   "cuota_media": 1.333,
+   "equilibrio": 75.2,
+   "yield": -4.7,
+   "unidades": -0.99,
+   "dinero": "muestra chica"
   },
   "Goles|Menos|2.5": {
    "n": 113,
@@ -291,7 +459,13 @@
    "prometida": 77.2,
    "brecha": 0.7,
    "holgura_media": 0.64,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 112,
+   "cuota_media": 1.274,
+   "equilibrio": 78.6,
+   "yield": -1.2,
+   "unidades": -1.34,
+   "dinero": "PIERDE"
   },
   "Goles|Menos|3.5": {
    "n": 81,
@@ -301,17 +475,29 @@
    "prometida": 75.5,
    "brecha": 6.0,
    "holgura_media": 1.17,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 70,
+   "cuota_media": 1.344,
+   "equilibrio": 74.9,
+   "yield": 8.1,
+   "unidades": 5.38,
+   "dinero": "GANA"
   },
   "Goles|Menos|4.5": {
-   "n": 95,
-   "g": 72,
-   "p": 23,
-   "tasa": 75.8,
-   "prometida": 77.2,
-   "brecha": -1.5,
+   "n": 100,
+   "g": 76,
+   "p": 24,
+   "tasa": 76.0,
+   "prometida": 77.1,
+   "brecha": -1.1,
    "holgura_media": 0.95,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 95,
+   "cuota_media": 1.277,
+   "equilibrio": 78.4,
+   "yield": -4.8,
+   "unidades": -4.52,
+   "dinero": "PIERDE"
   },
   "Goles|Menos|5.5": {
    "n": 13,
@@ -321,7 +507,13 @@
    "prometida": 77.3,
    "brecha": -15.8,
    "holgura_media": 1.58,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.268,
+   "equilibrio": 78.9,
+   "yield": -22.4,
+   "unidades": -2.91,
+   "dinero": "muestra chica"
   },
   "Goles|Más|0.5": {
    "n": 165,
@@ -331,27 +523,45 @@
    "prometida": 76.2,
    "brecha": 5.0,
    "holgura_media": 0.91,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 165,
+   "cuota_media": 1.276,
+   "equilibrio": 78.5,
+   "yield": 3.4,
+   "unidades": 5.53,
+   "dinero": "GANA"
   },
   "Goles|Más|1.5": {
-   "n": 106,
-   "g": 85,
+   "n": 108,
+   "g": 87,
    "p": 21,
-   "tasa": 80.2,
+   "tasa": 80.6,
    "prometida": 76.5,
-   "brecha": 3.7,
-   "holgura_media": 1.11,
-   "veredicto": "OK"
+   "brecha": 4.1,
+   "holgura_media": 1.09,
+   "veredicto": "OK",
+   "n_cuota": 94,
+   "cuota_media": 1.276,
+   "equilibrio": 78.5,
+   "yield": 0.7,
+   "unidades": 0.63,
+   "dinero": "GANA"
   },
   "Goles|Más|2.5": {
-   "n": 48,
-   "g": 36,
+   "n": 49,
+   "g": 37,
    "p": 12,
-   "tasa": 75.0,
+   "tasa": 75.5,
    "prometida": 74.4,
-   "brecha": 0.6,
+   "brecha": 1.1,
    "holgura_media": 1.5,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 43,
+   "cuota_media": 1.387,
+   "equilibrio": 72.7,
+   "yield": -1.2,
+   "unidades": -0.49,
+   "dinero": "PIERDE"
   },
   "Tarjetas|Menos|5.5": {
    "n": 11,
@@ -361,27 +571,61 @@
    "prometida": 77.0,
    "brecha": -22.4,
    "holgura_media": 1.1,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.315,
+   "equilibrio": 76.2,
+   "yield": -28.7,
+   "unidades": -3.16,
+   "dinero": "muestra chica"
   },
   "Tarjetas|Más|2.5": {
-   "n": 27,
-   "g": 21,
+   "n": 28,
+   "g": 22,
    "p": 6,
-   "tasa": 77.8,
-   "prometida": 76.4,
-   "brecha": 1.3,
+   "tasa": 78.6,
+   "prometida": 76.5,
+   "brecha": 2.1,
    "holgura_media": 1.12,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 26,
+   "cuota_media": 1.273,
+   "equilibrio": 78.7,
+   "yield": -1.3,
+   "unidades": -0.35,
+   "dinero": "muestra chica"
   },
   "Tarjetas|Más|3.5": {
+   "n": 9,
+   "g": 7,
+   "p": 2,
+   "tasa": 77.8,
+   "prometida": 75.6,
+   "brecha": 2.2,
+   "holgura_media": 0.17,
+   "veredicto": "muestra chica",
+   "n_cuota": 7,
+   "cuota_media": 1.28,
+   "equilibrio": 78.2,
+   "yield": -8.7,
+   "unidades": -0.61,
+   "dinero": "muestra chica"
+  },
+  "Tiros|Menos|10.5": {
    "n": 8,
    "g": 7,
    "p": 1,
    "tasa": 87.5,
-   "prometida": 75.4,
-   "brecha": 12.1,
-   "holgura_media": 0.17,
-   "veredicto": "muestra chica"
+   "prometida": 76.9,
+   "brecha": 10.6,
+   "holgura_media": 1.0,
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.275,
+   "equilibrio": 78.6,
+   "yield": 11.6,
+   "unidades": 0.93,
+   "dinero": "muestra chica"
   },
   "Tiros|Menos|12.5": {
    "n": 9,
@@ -391,7 +635,13 @@
    "prometida": 78.5,
    "brecha": -11.8,
    "holgura_media": 4.17,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.25,
+   "equilibrio": 80.0,
+   "yield": -17.3,
+   "unidades": -1.56,
+   "dinero": "muestra chica"
   },
   "Tiros|Más|6.5": {
    "n": 8,
@@ -401,7 +651,13 @@
    "prometida": 76.2,
    "brecha": -13.7,
    "holgura_media": 2.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.289,
+   "equilibrio": 77.6,
+   "yield": -19.5,
+   "unidades": -1.56,
+   "dinero": "muestra chica"
   },
   "Tiros|Más|8.5": {
    "n": 11,
@@ -411,7 +667,13 @@
    "prometida": 71.4,
    "brecha": -7.7,
    "holgura_media": 1.07,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.498,
+   "equilibrio": 68.2,
+   "yield": -12.4,
+   "unidades": -0.99,
+   "dinero": "muestra chica"
   }
  },
  "liga_mercado_dir": {
@@ -423,7 +685,13 @@
    "prometida": 78.5,
    "brecha": 16.2,
    "holgura_media": 1.58,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 19,
+   "cuota_media": 1.306,
+   "equilibrio": 76.8,
+   "yield": 24.2,
+   "unidades": 4.6,
+   "dinero": "muestra chica"
   },
   "Brasileirão A|Goles|Menos": {
    "n": 31,
@@ -433,7 +701,13 @@
    "prometida": 76.4,
    "brecha": -2.2,
    "holgura_media": 0.96,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 29,
+   "cuota_media": 1.301,
+   "equilibrio": 77.1,
+   "yield": -6.6,
+   "unidades": -1.89,
+   "dinero": "muestra chica"
   },
   "Brasileirão A|Goles|Más": {
    "n": 17,
@@ -443,7 +717,13 @@
    "prometida": 75.6,
    "brecha": 6.8,
    "holgura_media": 0.39,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 11,
+   "cuota_media": 1.273,
+   "equilibrio": 78.6,
+   "yield": -7.6,
+   "unidades": -0.84,
+   "dinero": "muestra chica"
   },
   "Brasileirão A|Corners|Más": {
    "n": 17,
@@ -453,7 +733,13 @@
    "prometida": 74.9,
    "brecha": -10.2,
    "holgura_media": 2.79,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 16,
+   "cuota_media": 1.319,
+   "equilibrio": 76.5,
+   "yield": -16.4,
+   "unidades": -2.54,
+   "dinero": "muestra chica"
   },
   "Brasileirão B|Goles|Menos": {
    "n": 14,
@@ -463,7 +749,13 @@
    "prometida": 75.4,
    "brecha": 3.1,
    "holgura_media": 1.4,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.28,
+   "equilibrio": 78.2,
+   "yield": 1.8,
+   "unidades": 0.18,
+   "dinero": "muestra chica"
   },
   "Brasileirão B|Corners|Más": {
    "n": 9,
@@ -473,37 +765,61 @@
    "prometida": 74.5,
    "brecha": -7.8,
    "holgura_media": -0.39,
-   "veredicto": "muestra chica"
-  },
-  "Bundesliga|Corners|Más": {
-   "n": 18,
-   "g": 14,
-   "p": 4,
-   "tasa": 77.8,
-   "prometida": 76.1,
-   "brecha": 1.7,
-   "holgura_media": 1.5,
-   "veredicto": "OK"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.383,
+   "equilibrio": 73.5,
+   "yield": -10.2,
+   "unidades": -0.82,
+   "dinero": "muestra chica"
   },
   "Bundesliga|Goles|Menos": {
-   "n": 17,
-   "g": 15,
+   "n": 19,
+   "g": 17,
    "p": 2,
-   "tasa": 88.2,
-   "prometida": 77.4,
-   "brecha": 10.9,
+   "tasa": 89.5,
+   "prometida": 77.3,
+   "brecha": 12.2,
    "holgura_media": 0.9,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.287,
+   "equilibrio": 77.8,
+   "yield": 14.3,
+   "unidades": 2.57,
+   "dinero": "muestra chica"
+  },
+  "Bundesliga|Corners|Más": {
+   "n": 19,
+   "g": 15,
+   "p": 4,
+   "tasa": 78.9,
+   "prometida": 76.1,
+   "brecha": 2.8,
+   "holgura_media": 1.5,
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.277,
+   "equilibrio": 78.5,
+   "yield": -0.4,
+   "unidades": -0.07,
+   "dinero": "muestra chica"
   },
   "Bundesliga|Goles|Más": {
-   "n": 12,
-   "g": 10,
+   "n": 13,
+   "g": 11,
    "p": 2,
-   "tasa": 83.3,
+   "tasa": 84.6,
    "prometida": 76.3,
-   "brecha": 7.0,
+   "brecha": 8.3,
    "holgura_media": 1.64,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 12,
+   "cuota_media": 1.282,
+   "equilibrio": 78.1,
+   "yield": 6.3,
+   "unidades": 0.75,
+   "dinero": "muestra chica"
   },
   "Champions League|Goles|Más": {
    "n": 23,
@@ -513,7 +829,13 @@
    "prometida": 76.0,
    "brecha": -23.9,
    "holgura_media": 0.5,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 23,
+   "cuota_media": 1.3,
+   "equilibrio": 77.1,
+   "yield": -31.9,
+   "unidades": -7.33,
+   "dinero": "muestra chica"
   },
   "Champions League|Goles|Menos": {
    "n": 15,
@@ -523,7 +845,13 @@
    "prometida": 76.3,
    "brecha": -2.9,
    "holgura_media": 1.5,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 15,
+   "cuota_media": 1.275,
+   "equilibrio": 78.5,
+   "yield": -7.7,
+   "unidades": -1.16,
+   "dinero": "muestra chica"
   },
   "Champions League|Corners|Más": {
    "n": 11,
@@ -533,7 +861,13 @@
    "prometida": 73.9,
    "brecha": -19.4,
    "holgura_media": 2.7,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.315,
+   "equilibrio": 76.3,
+   "yield": -27.5,
+   "unidades": -3.03,
+   "dinero": "muestra chica"
   },
   "Conference League|Goles|Más": {
    "n": 13,
@@ -543,7 +877,13 @@
    "prometida": 75.7,
    "brecha": 1.2,
    "holgura_media": 0.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.325,
+   "equilibrio": 76.1,
+   "yield": 3.4,
+   "unidades": 0.43,
+   "dinero": "muestra chica"
   },
   "Conference League|Corners|Más": {
    "n": 12,
@@ -553,7 +893,13 @@
    "prometida": 78.2,
    "brecha": -3.2,
    "holgura_media": 2.0,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 12,
+   "cuota_media": 1.373,
+   "equilibrio": 73.2,
+   "yield": 2.2,
+   "unidades": 0.26,
+   "dinero": "muestra chica"
   },
   "Conference League|Goles|Menos": {
    "n": 8,
@@ -563,7 +909,13 @@
    "prometida": 77.3,
    "brecha": -14.8,
    "holgura_media": 0.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.305,
+   "equilibrio": 76.9,
+   "yield": -17.1,
+   "unidades": -1.37,
+   "dinero": "muestra chica"
   },
   "Eerste Divisie|Goles|Más": {
    "n": 19,
@@ -573,7 +925,13 @@
    "prometida": 76.0,
    "brecha": 3.0,
    "holgura_media": 0.94,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.282,
+   "equilibrio": 78.1,
+   "yield": -0.2,
+   "unidades": -0.03,
+   "dinero": "muestra chica"
   },
   "Eerste Divisie|Goles|Menos": {
    "n": 18,
@@ -583,7 +941,13 @@
    "prometida": 76.3,
    "brecha": -9.6,
    "holgura_media": 0.67,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 18,
+   "cuota_media": 1.288,
+   "equilibrio": 77.8,
+   "yield": -14.8,
+   "unidades": -2.66,
+   "dinero": "muestra chica"
   },
   "Eerste Divisie|Corners|Más": {
    "n": 12,
@@ -593,7 +957,13 @@
    "prometida": 76.6,
    "brecha": -9.9,
    "holgura_media": 3.58,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 12,
+   "cuota_media": 1.287,
+   "equilibrio": 77.8,
+   "yield": -13.7,
+   "unidades": -1.64,
+   "dinero": "muestra chica"
   },
   "Eerste Divisie|Goles|Otro": {
    "n": 11,
@@ -603,7 +973,13 @@
    "prometida": 75.7,
    "brecha": -3.0,
    "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.27,
+   "equilibrio": 78.8,
+   "yield": -7.6,
+   "unidades": -0.84,
+   "dinero": "muestra chica"
   },
   "Eliteserien|Goles|Más": {
    "n": 25,
@@ -613,7 +989,13 @@
    "prometida": 76.4,
    "brecha": -0.4,
    "holgura_media": 2.07,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 25,
+   "cuota_media": 1.28,
+   "equilibrio": 78.3,
+   "yield": -3.8,
+   "unidades": -0.93,
+   "dinero": "muestra chica"
   },
   "Eliteserien|Corners|Menos": {
    "n": 10,
@@ -623,7 +1005,13 @@
    "prometida": 72.9,
    "brecha": 7.1,
    "holgura_media": 0.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.391,
+   "equilibrio": 72.7,
+   "yield": 8.6,
+   "unidades": 0.82,
+   "dinero": "muestra chica"
   },
   "Eliteserien|Corners|Más": {
    "n": 9,
@@ -633,7 +1021,13 @@
    "prometida": 74.4,
    "brecha": 3.3,
    "holgura_media": 4.07,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.339,
+   "equilibrio": 75.4,
+   "yield": 0.5,
+   "unidades": 0.05,
+   "dinero": "muestra chica"
   },
   "Eredivisie|Corners|Menos": {
    "n": 19,
@@ -643,7 +1037,13 @@
    "prometida": 75.0,
    "brecha": -11.9,
    "holgura_media": 2.25,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 19,
+   "cuota_media": 1.318,
+   "equilibrio": 76.4,
+   "yield": -17.6,
+   "unidades": -3.17,
+   "dinero": "muestra chica"
   },
   "Eredivisie|Goles|Más": {
    "n": 17,
@@ -653,7 +1053,13 @@
    "prometida": 75.6,
    "brecha": -10.9,
    "holgura_media": 0.92,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 16,
+   "cuota_media": 1.314,
+   "equilibrio": 76.4,
+   "yield": -11.5,
+   "unidades": -1.84,
+   "dinero": "muestra chica"
   },
   "Eredivisie|Goles|Menos": {
    "n": 12,
@@ -663,7 +1069,13 @@
    "prometida": 77.3,
    "brecha": -52.3,
    "holgura_media": -0.67,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 12,
+   "cuota_media": 1.28,
+   "equilibrio": 78.2,
+   "yield": -68.2,
+   "unidades": -8.18,
+   "dinero": "muestra chica"
   },
   "Eredivisie|Corners|Más": {
    "n": 11,
@@ -673,7 +1085,13 @@
    "prometida": 77.7,
    "brecha": -5.0,
    "holgura_media": 1.93,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.259,
+   "equilibrio": 79.5,
+   "yield": -8.1,
+   "unidades": -0.89,
+   "dinero": "muestra chica"
   },
   "Europa League|Goles|Más": {
    "n": 18,
@@ -683,7 +1101,13 @@
    "prometida": 76.1,
    "brecha": -3.9,
    "holgura_media": 1.27,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.262,
+   "equilibrio": 79.3,
+   "yield": -9.0,
+   "unidades": -1.62,
+   "dinero": "muestra chica"
   },
   "Europa League|Goles|Menos": {
    "n": 13,
@@ -693,7 +1117,13 @@
    "prometida": 76.9,
    "brecha": 0.0,
    "holgura_media": 0.77,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.322,
+   "equilibrio": 76.0,
+   "yield": 2.3,
+   "unidades": 0.3,
+   "dinero": "muestra chica"
   },
   "Europa League|Corners|Más": {
    "n": 10,
@@ -703,7 +1133,13 @@
    "prometida": 76.7,
    "brecha": 13.3,
    "holgura_media": 1.72,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.288,
+   "equilibrio": 77.7,
+   "yield": 15.4,
+   "unidades": 1.54,
+   "dinero": "muestra chica"
   },
   "Europa League|Corners|Menos": {
    "n": 9,
@@ -713,17 +1149,29 @@
    "prometida": 74.3,
    "brecha": -29.8,
    "holgura_media": 0.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.292,
+   "equilibrio": 77.5,
+   "yield": -42.9,
+   "unidades": -3.86,
+   "dinero": "muestra chica"
   },
   "LaLiga|Goles|Menos": {
-   "n": 25,
-   "g": 18,
+   "n": 26,
+   "g": 19,
    "p": 7,
-   "tasa": 72.0,
-   "prometida": 75.3,
-   "brecha": -3.3,
+   "tasa": 73.1,
+   "prometida": 75.2,
+   "brecha": -2.1,
    "holgura_media": 0.78,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 25,
+   "cuota_media": 1.302,
+   "equilibrio": 77.2,
+   "yield": -7.4,
+   "unidades": -1.82,
+   "dinero": "muestra chica"
   },
   "LaLiga|Corners|Más": {
    "n": 16,
@@ -733,7 +1181,13 @@
    "prometida": 74.3,
    "brecha": -5.6,
    "holgura_media": 2.72,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 15,
+   "cuota_media": 1.317,
+   "equilibrio": 76.8,
+   "yield": -11.7,
+   "unidades": -1.7,
+   "dinero": "muestra chica"
   },
   "LaLiga|Goles|Más": {
    "n": 16,
@@ -743,7 +1197,13 @@
    "prometida": 76.5,
    "brecha": 4.7,
    "holgura_media": 0.7,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 15,
+   "cuota_media": 1.273,
+   "equilibrio": 78.7,
+   "yield": 10.3,
+   "unidades": 1.55,
+   "dinero": "muestra chica"
   },
   "LaLiga|Corners|Menos": {
    "n": 9,
@@ -753,7 +1213,13 @@
    "prometida": 75.1,
    "brecha": -8.4,
    "holgura_media": 0.75,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.291,
+   "equilibrio": 77.8,
+   "yield": -12.6,
+   "unidades": -1.13,
+   "dinero": "muestra chica"
   },
   "LaLiga 2|Goles|Más": {
    "n": 34,
@@ -763,7 +1229,13 @@
    "prometida": 75.7,
    "brecha": 6.7,
    "holgura_media": 0.93,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 34,
+   "cuota_media": 1.299,
+   "equilibrio": 77.3,
+   "yield": 7.4,
+   "unidades": 2.49,
+   "dinero": "GANA"
   },
   "LaLiga 2|Corners|Más": {
    "n": 27,
@@ -773,7 +1245,13 @@
    "prometida": 75.9,
    "brecha": -9.2,
    "holgura_media": 0.88,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 27,
+   "cuota_media": 1.309,
+   "equilibrio": 76.5,
+   "yield": -11.0,
+   "unidades": -2.91,
+   "dinero": "muestra chica"
   },
   "LaLiga 2|Goles|Menos": {
    "n": 17,
@@ -783,7 +1261,13 @@
    "prometida": 76.1,
    "brecha": 18.0,
    "holgura_media": 1.29,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 17,
+   "cuota_media": 1.283,
+   "equilibrio": 78.2,
+   "yield": 19.4,
+   "unidades": 3.2,
+   "dinero": "muestra chica"
   },
   "LaLiga 2|Corners|Menos": {
    "n": 9,
@@ -793,7 +1277,13 @@
    "prometida": 75.7,
    "brecha": -9.1,
    "holgura_media": 0.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.27,
+   "equilibrio": 78.9,
+   "yield": -15.3,
+   "unidades": -1.38,
+   "dinero": "muestra chica"
   },
   "Liga BetPlay|Goles|Menos": {
    "n": 21,
@@ -803,7 +1293,13 @@
    "prometida": 76.8,
    "brecha": -14.9,
    "holgura_media": 0.5,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 21,
+   "cuota_media": 1.296,
+   "equilibrio": 77.3,
+   "yield": -20.8,
+   "unidades": -4.36,
+   "dinero": "muestra chica"
   },
   "Liga MX|Corners|Más": {
    "n": 22,
@@ -813,7 +1309,13 @@
    "prometida": 75.6,
    "brecha": 1.7,
    "holgura_media": 1.94,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 22,
+   "cuota_media": 1.335,
+   "equilibrio": 75.3,
+   "yield": 4.0,
+   "unidades": 0.85,
+   "dinero": "muestra chica"
   },
   "Liga MX|Goles|Más": {
    "n": 16,
@@ -823,7 +1325,13 @@
    "prometida": 77.6,
    "brecha": 3.7,
    "holgura_media": 1.42,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 16,
+   "cuota_media": 1.268,
+   "equilibrio": 79.0,
+   "yield": 2.8,
+   "unidades": 0.44,
+   "dinero": "muestra chica"
   },
   "Liga MX|Goles|Menos": {
    "n": 8,
@@ -833,7 +1341,13 @@
    "prometida": 76.1,
    "brecha": 23.9,
    "holgura_media": 1.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.296,
+   "equilibrio": 77.8,
+   "yield": 27.5,
+   "unidades": 2.06,
+   "dinero": "muestra chica"
   },
   "Liga Profesional Argentina|Corners|Más": {
    "n": 13,
@@ -843,7 +1357,13 @@
    "prometida": 75.6,
    "brecha": 1.3,
    "holgura_media": 1.72,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.371,
+   "equilibrio": 73.8,
+   "yield": 1.0,
+   "unidades": 0.13,
+   "dinero": "muestra chica"
   },
   "Liga Profesional Argentina|Goles|Menos": {
    "n": 11,
@@ -853,7 +1373,13 @@
    "prometida": 76.7,
    "brecha": -4.0,
    "holgura_media": 0.8,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.279,
+   "equilibrio": 78.3,
+   "yield": -9.9,
+   "unidades": -0.99,
+   "dinero": "muestra chica"
   },
   "Liga Profesional Argentina|Corners|Otro": {
    "n": 9,
@@ -863,7 +1389,13 @@
    "prometida": 74.4,
    "brecha": -29.9,
    "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.372,
+   "equilibrio": 73.3,
+   "yield": -36.6,
+   "unidades": -3.11,
+   "dinero": "muestra chica"
   },
   "Liga Profesional Argentina|Goles|Otro": {
    "n": 8,
@@ -873,7 +1405,13 @@
    "prometida": 74.0,
    "brecha": -24.0,
    "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.364,
+   "equilibrio": 73.9,
+   "yield": -26.3,
+   "unidades": -1.84,
+   "dinero": "muestra chica"
   },
   "Ligue 1|Corners|Menos": {
    "n": 22,
@@ -883,7 +1421,13 @@
    "prometida": 76.3,
    "brecha": -3.6,
    "holgura_media": 1.6,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 22,
+   "cuota_media": 1.323,
+   "equilibrio": 75.8,
+   "yield": -4.6,
+   "unidades": -0.98,
+   "dinero": "muestra chica"
   },
   "Ligue 1|Goles|Más": {
    "n": 20,
@@ -893,7 +1437,13 @@
    "prometida": 76.8,
    "brecha": -1.8,
    "holgura_media": 0.5,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 20,
+   "cuota_media": 1.267,
+   "equilibrio": 79.0,
+   "yield": -4.8,
+   "unidades": -0.96,
+   "dinero": "muestra chica"
   },
   "Ligue 1|Goles|Menos": {
    "n": 14,
@@ -903,7 +1453,13 @@
    "prometida": 77.5,
    "brecha": 22.5,
    "holgura_media": 1.17,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 14,
+   "cuota_media": 1.286,
+   "equilibrio": 77.9,
+   "yield": 28.6,
+   "unidades": 4.01,
+   "dinero": "muestra chica"
   },
   "MLS|Goles|Menos": {
    "n": 24,
@@ -913,7 +1469,13 @@
    "prometida": 76.9,
    "brecha": -1.9,
    "holgura_media": 1.39,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 24,
+   "cuota_media": 1.299,
+   "equilibrio": 77.1,
+   "yield": -2.4,
+   "unidades": -0.58,
+   "dinero": "muestra chica"
   },
   "MLS|Goles|Más": {
    "n": 16,
@@ -923,7 +1485,13 @@
    "prometida": 75.6,
    "brecha": -6.8,
    "holgura_media": 0.42,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 15,
+   "cuota_media": 1.301,
+   "equilibrio": 77.1,
+   "yield": -14.5,
+   "unidades": -2.18,
+   "dinero": "muestra chica"
   },
   "MLS|Corners|Menos": {
    "n": 10,
@@ -933,7 +1501,13 @@
    "prometida": 76.3,
    "brecha": -6.3,
    "holgura_media": 2.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.302,
+   "equilibrio": 76.8,
+   "yield": -8.9,
+   "unidades": -0.89,
+   "dinero": "muestra chica"
   },
   "MLS|Corners|Más": {
    "n": 9,
@@ -943,37 +1517,93 @@
    "prometida": 74.8,
    "brecha": 3.0,
    "holgura_media": 3.07,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.326,
+   "equilibrio": 75.6,
+   "yield": 2.0,
+   "unidades": 0.18,
+   "dinero": "muestra chica"
   },
   "Premier League|Goles|Menos": {
-   "n": 27,
+   "n": 28,
    "g": 20,
-   "p": 7,
-   "tasa": 74.1,
-   "prometida": 76.8,
-   "brecha": -2.7,
+   "p": 8,
+   "tasa": 71.4,
+   "prometida": 76.7,
+   "brecha": -5.3,
    "holgura_media": 0.1,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 27,
+   "cuota_media": 1.3,
+   "equilibrio": 77.1,
+   "yield": -7.7,
+   "unidades": -2.03,
+   "dinero": "muestra chica"
   },
   "Premier League|Corners|Más": {
-   "n": 17,
-   "g": 13,
-   "p": 4,
-   "tasa": 76.5,
-   "prometida": 75.5,
-   "brecha": 1.0,
+   "n": 19,
+   "g": 14,
+   "p": 5,
+   "tasa": 73.7,
+   "prometida": 75.3,
+   "brecha": -1.6,
    "holgura_media": 2.06,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.293,
+   "equilibrio": 77.5,
+   "yield": -6.3,
+   "unidades": -1.14,
+   "dinero": "muestra chica"
   },
   "Premier League|Corners|Menos": {
-   "n": 16,
+   "n": 17,
    "g": 12,
-   "p": 4,
-   "tasa": 75.0,
-   "prometida": 75.7,
-   "brecha": -0.7,
+   "p": 5,
+   "tasa": 70.6,
+   "prometida": 75.8,
+   "brecha": -5.2,
    "holgura_media": 2.21,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 17,
+   "cuota_media": 1.295,
+   "equilibrio": 77.4,
+   "yield": -8.2,
+   "unidades": -1.39,
+   "dinero": "muestra chica"
+  },
+  "Premier League|Tiros|Menos": {
+   "n": 12,
+   "g": 11,
+   "p": 1,
+   "tasa": 91.7,
+   "prometida": 75.5,
+   "brecha": 16.2,
+   "holgura_media": -0.5,
+   "veredicto": "muestra chica",
+   "n_cuota": 12,
+   "cuota_media": 1.28,
+   "equilibrio": 78.2,
+   "yield": 17.3,
+   "unidades": 2.07,
+   "dinero": "muestra chica"
+  },
+  "Premier League|Doble oportunidad|Otro": {
+   "n": 12,
+   "g": 9,
+   "p": 3,
+   "tasa": 75.0,
+   "prometida": 75.8,
+   "brecha": -0.8,
+   "holgura_media": null,
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.299,
+   "equilibrio": 77.1,
+   "yield": -5.8,
+   "unidades": -0.64,
+   "dinero": "muestra chica"
   },
   "Premier League|Goles|Más": {
    "n": 12,
@@ -983,27 +1613,13 @@
    "prometida": 75.7,
    "brecha": 7.7,
    "holgura_media": 2.36,
-   "veredicto": "muestra chica"
-  },
-  "Premier League|Tiros|Menos": {
-   "n": 11,
-   "g": 11,
-   "p": 0,
-   "tasa": 100.0,
-   "prometida": 75.7,
-   "brecha": 24.3,
-   "holgura_media": null,
-   "veredicto": "muestra chica"
-  },
-  "Premier League|Doble oportunidad|Otro": {
-   "n": 11,
-   "g": 9,
-   "p": 2,
-   "tasa": 81.8,
-   "prometida": 75.7,
-   "brecha": 6.1,
-   "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.269,
+   "equilibrio": 78.9,
+   "yield": 3.8,
+   "unidades": 0.42,
+   "dinero": "muestra chica"
   },
   "Premier League|Tarjetas|Más": {
    "n": 10,
@@ -1013,7 +1629,13 @@
    "prometida": 74.4,
    "brecha": -4.4,
    "holgura_media": 1.17,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.292,
+   "equilibrio": 77.6,
+   "yield": -8.2,
+   "unidades": -0.82,
+   "dinero": "muestra chica"
   },
   "Premier League|Corners|Otro": {
    "n": 10,
@@ -1023,7 +1645,13 @@
    "prometida": 76.7,
    "brecha": 3.3,
    "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 10,
+   "cuota_media": 1.255,
+   "equilibrio": 79.7,
+   "yield": 0.4,
+   "unidades": 0.04,
+   "dinero": "muestra chica"
   },
   "Primeira Liga|Goles|Menos": {
    "n": 14,
@@ -1033,7 +1661,13 @@
    "prometida": 74.5,
    "brecha": -3.0,
    "holgura_media": 0.92,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 14,
+   "cuota_media": 1.33,
+   "equilibrio": 75.7,
+   "yield": -4.1,
+   "unidades": -0.55,
+   "dinero": "muestra chica"
   },
   "Primeira Liga|Corners|Menos": {
    "n": 8,
@@ -1043,7 +1677,13 @@
    "prometida": 76.6,
    "brecha": -1.6,
    "holgura_media": 1.38,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.297,
+   "equilibrio": 77.1,
+   "yield": -3.0,
+   "unidades": -0.24,
+   "dinero": "muestra chica"
   },
   "Selecciones UEFA|Goles|Menos": {
    "n": 53,
@@ -1053,7 +1693,13 @@
    "prometida": 77.2,
    "brecha": -5.5,
    "holgura_media": 0.61,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 53,
+   "cuota_media": 1.307,
+   "equilibrio": 76.8,
+   "yield": -5.9,
+   "unidades": -3.11,
+   "dinero": "PIERDE"
   },
   "Selecciones UEFA|Goles|Más": {
    "n": 19,
@@ -1063,7 +1709,13 @@
    "prometida": 75.1,
    "brecha": 14.3,
    "holgura_media": 1.35,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 19,
+   "cuota_media": 1.324,
+   "equilibrio": 76.1,
+   "yield": 16.2,
+   "unidades": 3.01,
+   "dinero": "muestra chica"
   },
   "Selecciones UEFA|Corners|Menos": {
    "n": 15,
@@ -1073,7 +1725,13 @@
    "prometida": 75.5,
    "brecha": -22.1,
    "holgura_media": -1.25,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 15,
+   "cuota_media": 1.327,
+   "equilibrio": 75.6,
+   "yield": -30.5,
+   "unidades": -4.57,
+   "dinero": "muestra chica"
   },
   "Serie A|Goles|Más": {
    "n": 34,
@@ -1083,27 +1741,45 @@
    "prometida": 77.2,
    "brecha": -0.7,
    "holgura_media": 0.62,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 31,
+   "cuota_media": 1.285,
+   "equilibrio": 77.9,
+   "yield": -4.9,
+   "unidades": -1.52,
+   "dinero": "PIERDE"
   },
   "Serie A|Corners|Más": {
-   "n": 20,
-   "g": 16,
+   "n": 21,
+   "g": 17,
    "p": 4,
-   "tasa": 80.0,
+   "tasa": 81.0,
    "prometida": 75.1,
-   "brecha": 4.9,
-   "holgura_media": 3.03,
-   "veredicto": "OK"
+   "brecha": 5.8,
+   "holgura_media": 3.06,
+   "veredicto": "OK",
+   "n_cuota": 21,
+   "cuota_media": 1.306,
+   "equilibrio": 76.7,
+   "yield": 5.3,
+   "unidades": 1.11,
+   "dinero": "muestra chica"
   },
   "Serie A|Goles|Menos": {
-   "n": 8,
-   "g": 5,
+   "n": 9,
+   "g": 6,
    "p": 3,
-   "tasa": 62.5,
-   "prometida": 77.6,
-   "brecha": -15.1,
+   "tasa": 66.7,
+   "prometida": 77.2,
+   "brecha": -10.5,
    "holgura_media": 0.36,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.274,
+   "equilibrio": 78.6,
+   "yield": -14.7,
+   "unidades": -1.32,
+   "dinero": "muestra chica"
   },
   "Serie A|Tiros|Más": {
    "n": 8,
@@ -1113,7 +1789,13 @@
    "prometida": 75.9,
    "brecha": -25.9,
    "holgura_media": -10.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.316,
+   "equilibrio": 77.0,
+   "yield": -34.1,
+   "unidades": -2.56,
+   "dinero": "muestra chica"
   },
   "Superliga Dinamarca|Goles|Menos": {
    "n": 13,
@@ -1123,7 +1805,13 @@
    "prometida": 77.9,
    "brecha": 14.4,
    "holgura_media": 1.41,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.262,
+   "equilibrio": 79.3,
+   "yield": 16.8,
+   "unidades": 2.18,
+   "dinero": "muestra chica"
   },
   "Superliga Dinamarca|Goles|Más": {
    "n": 9,
@@ -1133,7 +1821,13 @@
    "prometida": 76.1,
    "brecha": 1.7,
    "holgura_media": 1.3,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 9,
+   "cuota_media": 1.268,
+   "equilibrio": 79.0,
+   "yield": -1.8,
+   "unidades": -0.16,
+   "dinero": "muestra chica"
   },
   "Superliga Dinamarca|Corners|Menos": {
    "n": 8,
@@ -1143,7 +1837,45 @@
    "prometida": 76.3,
    "brecha": -13.8,
    "holgura_media": 3.79,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 8,
+   "cuota_media": 1.278,
+   "equilibrio": 78.4,
+   "yield": -21.4,
+   "unidades": -1.71,
+   "dinero": "muestra chica"
+  },
+  "Süper Lig|Goles|Más": {
+   "n": 13,
+   "g": 11,
+   "p": 2,
+   "tasa": 84.6,
+   "prometida": 76.0,
+   "brecha": 8.6,
+   "holgura_media": 0.75,
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.294,
+   "equilibrio": 77.7,
+   "yield": 7.6,
+   "unidades": 0.95,
+   "dinero": "muestra chica"
+  },
+  "Süper Lig|Doble oportunidad|Otro": {
+   "n": 11,
+   "g": 8,
+   "p": 3,
+   "tasa": 72.7,
+   "prometida": 76.1,
+   "brecha": -3.4,
+   "holgura_media": null,
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.27,
+   "equilibrio": 78.8,
+   "yield": -6.8,
+   "unidades": -0.75,
+   "dinero": "muestra chica"
   },
   "Süper Lig|Goles|Menos": {
    "n": 11,
@@ -1153,7 +1885,13 @@
    "prometida": 77.6,
    "brecha": -23.0,
    "holgura_media": 0.17,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.28,
+   "equilibrio": 78.2,
+   "yield": -30.1,
+   "unidades": -3.31,
+   "dinero": "muestra chica"
   },
   "Süper Lig|Corners|Menos": {
    "n": 11,
@@ -1163,27 +1901,177 @@
    "prometida": 74.5,
    "brecha": 16.4,
    "holgura_media": 4.5,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 11,
+   "cuota_media": 1.31,
+   "equilibrio": 76.7,
+   "yield": 16.1,
+   "unidades": 1.7,
+   "dinero": "muestra chica"
+  }
+ },
+ "seccion": {
+  "Normal": {
+   "n": 1956,
+   "g": 1446,
+   "p": 510,
+   "tasa": 73.9,
+   "prometida": 76.2,
+   "brecha": -2.2,
+   "holgura_media": 1.34,
+   "veredicto": "OK",
+   "n_cuota": 1868,
+   "cuota_media": 1.288,
+   "equilibrio": 77.8,
+   "yield": -5.6,
+   "unidades": -105.23,
+   "dinero": "PIERDE"
   },
-  "Süper Lig|Goles|Más": {
-   "n": 11,
-   "g": 9,
-   "p": 2,
-   "tasa": 81.8,
-   "prometida": 76.0,
-   "brecha": 5.8,
-   "holgura_media": 0.8,
-   "veredicto": "muestra chica"
+  "Valor": {
+   "n": 68,
+   "g": 34,
+   "p": 34,
+   "tasa": 50.0,
+   "prometida": 67.5,
+   "brecha": -17.5,
+   "holgura_media": 0.27,
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 68,
+   "cuota_media": 1.667,
+   "equilibrio": 60.4,
+   "yield": -16.6,
+   "unidades": -5.65,
+   "dinero": "PIERDE"
+  }
+ },
+ "cuota": {
+  "Normal|1.22-1.29": {
+   "n": 1154,
+   "g": 863,
+   "p": 291,
+   "tasa": 74.8,
+   "prometida": 76.9,
+   "brecha": -2.1,
+   "holgura_media": 1.37,
+   "veredicto": "OK",
+   "n_cuota": 1154,
+   "cuota_media": 1.253,
+   "equilibrio": 79.8,
+   "yield": -6.4,
+   "unidades": -73.71,
+   "dinero": "PIERDE"
   },
-  "Süper Lig|Doble oportunidad|Otro": {
-   "n": 8,
+  "Normal|1.30-1.39": {
+   "n": 619,
+   "g": 441,
+   "p": 178,
+   "tasa": 71.2,
+   "prometida": 75.1,
+   "brecha": -3.9,
+   "holgura_media": 1.37,
+   "veredicto": "OK",
+   "n_cuota": 619,
+   "cuota_media": 1.33,
+   "equilibrio": 75.2,
+   "yield": -5.3,
+   "unidades": -32.59,
+   "dinero": "PIERDE"
+  },
+  "Normal|1.40-1.49": {
+   "n": 80,
+   "g": 61,
+   "p": 19,
+   "tasa": 76.2,
+   "prometida": 74.1,
+   "brecha": 2.2,
+   "holgura_media": 1.1,
+   "veredicto": "OK",
+   "n_cuota": 80,
+   "cuota_media": 1.428,
+   "equilibrio": 70.0,
+   "yield": 8.8,
+   "unidades": 7.03,
+   "dinero": "GANA"
+  },
+  "Normal|1.50-1.55": {
+   "n": 15,
+   "g": 6,
+   "p": 9,
+   "tasa": 40.0,
+   "prometida": 74.3,
+   "brecha": -34.3,
+   "holgura_media": -0.7,
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 15,
+   "cuota_media": 1.51,
+   "equilibrio": 66.2,
+   "yield": -39.7,
+   "unidades": -5.95,
+   "dinero": "muestra chica"
+  },
+  "Valor|1.50-1.55": {
+   "n": 21,
+   "g": 12,
+   "p": 9,
+   "tasa": 57.1,
+   "prometida": 72.6,
+   "brecha": -15.5,
+   "holgura_media": 2.68,
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 21,
+   "cuota_media": 1.522,
+   "equilibrio": 65.7,
+   "yield": -13.2,
+   "unidades": -1.38,
+   "dinero": "muestra chica"
+  },
+  "Valor|1.56-1.65": {
+   "n": 16,
    "g": 7,
-   "p": 1,
-   "tasa": 87.5,
-   "prometida": 76.0,
-   "brecha": 11.5,
-   "holgura_media": null,
-   "veredicto": "muestra chica"
+   "p": 9,
+   "tasa": 43.8,
+   "prometida": 70.3,
+   "brecha": -26.5,
+   "holgura_media": 0.06,
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 16,
+   "cuota_media": 1.594,
+   "equilibrio": 62.7,
+   "yield": -30.2,
+   "unidades": -2.42,
+   "dinero": "muestra chica"
+  },
+  "Valor|1.66-1.80": {
+   "n": 17,
+   "g": 7,
+   "p": 10,
+   "tasa": 41.2,
+   "prometida": 64.1,
+   "brecha": -23.0,
+   "holgura_media": -0.5,
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 17,
+   "cuota_media": 1.747,
+   "equilibrio": 57.3,
+   "yield": -27.9,
+   "unidades": -2.37,
+   "dinero": "muestra chica"
+  },
+  "Valor|1.81+": {
+   "n": 14,
+   "g": 8,
+   "p": 6,
+   "tasa": 57.1,
+   "prometida": 60.6,
+   "brecha": -3.5,
+   "holgura_media": -0.96,
+   "veredicto": "muestra chica",
+   "n_cuota": 14,
+   "cuota_media": 1.871,
+   "equilibrio": 53.5,
+   "yield": 7.4,
+   "unidades": 0.52,
+   "dinero": "muestra chica"
   }
  },
  "ligas": {
@@ -1195,7 +2083,13 @@
    "prometida": 76.0,
    "brecha": -17.5,
    "holgura_media": 1.21,
-   "veredicto": "BLOQUEADA"
+   "veredicto": "BLOQUEADA",
+   "n_cuota": 75,
+   "cuota_media": 1.301,
+   "equilibrio": 77.2,
+   "yield": -22.2,
+   "unidades": -16.32,
+   "dinero": "PIERDE"
   },
   "Champions League": {
    "n": 69,
@@ -1205,7 +2099,13 @@
    "prometida": 75.7,
    "brecha": -13.3,
    "holgura_media": 1.38,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 69,
+   "cuota_media": 1.291,
+   "equilibrio": 77.6,
+   "yield": -20.0,
+   "unidades": -13.81,
+   "dinero": "PIERDE"
   },
   "Liga BetPlay": {
    "n": 33,
@@ -1215,7 +2115,13 @@
    "prometida": 76.3,
    "brecha": -9.7,
    "holgura_media": 0.95,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 33,
+   "cuota_media": 1.293,
+   "equilibrio": 77.4,
+   "yield": -14.5,
+   "unidades": -4.79,
+   "dinero": "PIERDE"
   },
   "Liga Profesional Argentina": {
    "n": 68,
@@ -1225,7 +2131,13 @@
    "prometida": 75.1,
    "brecha": -7.5,
    "holgura_media": 1.36,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 67,
+   "cuota_media": 1.343,
+   "equilibrio": 75.1,
+   "yield": -10.0,
+   "unidades": -6.35,
+   "dinero": "PIERDE"
   },
   "MLS": {
    "n": 68,
@@ -1235,7 +2147,13 @@
    "prometida": 75.5,
    "brecha": -6.4,
    "holgura_media": 1.42,
-   "veredicto": "TOPE"
+   "veredicto": "TOPE",
+   "n_cuota": 67,
+   "cuota_media": 1.326,
+   "equilibrio": 75.8,
+   "yield": -9.2,
+   "unidades": -6.05,
+   "dinero": "PIERDE"
   },
   "WTA 250 Hong Kong (cuartos)": {
    "n": 13,
@@ -1245,7 +2163,13 @@
    "prometida": 76.3,
    "brecha": -7.1,
    "holgura_media": null,
-   "veredicto": "muestra chica"
+   "veredicto": "muestra chica",
+   "n_cuota": 13,
+   "cuota_media": 1.278,
+   "equilibrio": 78.3,
+   "yield": -12.9,
+   "unidades": -1.68,
+   "dinero": "muestra chica"
   },
   "Conference League": {
    "n": 44,
@@ -1255,17 +2179,13 @@
    "prometida": 77.3,
    "brecha": -6.8,
    "holgura_media": 1.18,
-   "veredicto": "TOPE"
-  },
-  "Serie A": {
-   "n": 102,
-   "g": 72,
-   "p": 30,
-   "tasa": 70.6,
-   "prometida": 76.4,
-   "brecha": -5.8,
-   "holgura_media": 0.8,
-   "veredicto": "OK"
+   "veredicto": "TOPE",
+   "n_cuota": 43,
+   "cuota_media": 1.346,
+   "equilibrio": 74.7,
+   "yield": -6.0,
+   "unidades": -2.54,
+   "dinero": "PIERDE"
   },
   "Superliga Dinamarca": {
    "n": 41,
@@ -1275,7 +2195,13 @@
    "prometida": 75.8,
    "brecha": -5.0,
    "holgura_media": 1.5,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 40,
+   "cuota_media": 1.305,
+   "equilibrio": 77.2,
+   "yield": -4.6,
+   "unidades": -1.78,
+   "dinero": "PIERDE"
   },
   "Eerste Divisie": {
    "n": 72,
@@ -1285,7 +2211,29 @@
    "prometida": 76.1,
    "brecha": -5.3,
    "holgura_media": 1.44,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 71,
+   "cuota_media": 1.286,
+   "equilibrio": 77.9,
+   "yield": -9.6,
+   "unidades": -6.84,
+   "dinero": "PIERDE"
+  },
+  "Serie A": {
+   "n": 104,
+   "g": 74,
+   "p": 30,
+   "tasa": 71.2,
+   "prometida": 76.3,
+   "brecha": -5.2,
+   "holgura_media": 0.85,
+   "veredicto": "OK",
+   "n_cuota": 101,
+   "cuota_media": 1.295,
+   "equilibrio": 77.5,
+   "yield": -8.6,
+   "unidades": -8.53,
+   "dinero": "PIERDE"
   },
   "Allsvenskan": {
    "n": 42,
@@ -1295,7 +2243,13 @@
    "prometida": 76.8,
    "brecha": -5.4,
    "holgura_media": 1.34,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 42,
+   "cuota_media": 1.31,
+   "equilibrio": 76.6,
+   "yield": -4.8,
+   "unidades": -1.96,
+   "dinero": "PIERDE"
   },
   "Europa League": {
    "n": 57,
@@ -1305,7 +2259,13 @@
    "prometida": 76.3,
    "brecha": -4.4,
    "holgura_media": 1.16,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 55,
+   "cuota_media": 1.288,
+   "equilibrio": 77.8,
+   "yield": -6.3,
+   "unidades": -3.48,
+   "dinero": "PIERDE"
   },
   "ATP Finals": {
    "n": 18,
@@ -1315,7 +2275,13 @@
    "prometida": 75.3,
    "brecha": -3.1,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 18,
+   "cuota_media": 1.264,
+   "equilibrio": 79.2,
+   "yield": -8.2,
+   "unidades": -1.48,
+   "dinero": "muestra chica"
   },
   "Brasileirão A": {
    "n": 81,
@@ -1325,7 +2291,13 @@
    "prometida": 75.7,
    "brecha": -2.8,
    "holgura_media": 1.28,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 69,
+   "cuota_media": 1.313,
+   "equilibrio": 76.6,
+   "yield": -10.1,
+   "unidades": -6.74,
+   "dinero": "PIERDE"
   },
   "ATP 250 Stockholm": {
    "n": 15,
@@ -1335,7 +2307,13 @@
    "prometida": 76.8,
    "brecha": -3.5,
    "holgura_media": null,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 15,
+   "cuota_media": 1.259,
+   "equilibrio": 79.5,
+   "yield": -7.7,
+   "unidades": -1.15,
+   "dinero": "muestra chica"
   },
   "Selecciones UEFA": {
    "n": 107,
@@ -1345,17 +2323,45 @@
    "prometida": 76.6,
    "brecha": -2.8,
    "holgura_media": 0.66,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 107,
+   "cuota_media": 1.307,
+   "equilibrio": 76.8,
+   "yield": -3.9,
+   "unidades": -4.19,
+   "dinero": "PIERDE"
   },
   "LaLiga": {
-   "n": 102,
-   "g": 76,
-   "p": 26,
-   "tasa": 74.5,
+   "n": 105,
+   "g": 78,
+   "p": 27,
+   "tasa": 74.3,
    "prometida": 75.3,
-   "brecha": -0.8,
+   "brecha": -1.0,
    "holgura_media": 1.36,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 98,
+   "cuota_media": 1.309,
+   "equilibrio": 77.0,
+   "yield": -4.9,
+   "unidades": -4.69,
+   "dinero": "PIERDE"
+  },
+  "Premier League": {
+   "n": 133,
+   "g": 99,
+   "p": 34,
+   "tasa": 74.4,
+   "prometida": 75.6,
+   "brecha": -1.2,
+   "holgura_media": 1.32,
+   "veredicto": "OK",
+   "n_cuota": 129,
+   "cuota_media": 1.294,
+   "equilibrio": 77.5,
+   "yield": -4.7,
+   "unidades": -5.98,
+   "dinero": "PIERDE"
   },
   "Eliteserien": {
    "n": 56,
@@ -1365,57 +2371,77 @@
    "prometida": 75.4,
    "brecha": -0.4,
    "holgura_media": 1.85,
-   "veredicto": "OK"
-  },
-  "Bundesliga": {
-   "n": 86,
-   "g": 65,
-   "p": 21,
-   "tasa": 75.6,
-   "prometida": 76.0,
-   "brecha": -0.4,
-   "holgura_media": 1.47,
-   "veredicto": "OK"
-  },
-  "Primeira Liga": {
-   "n": 42,
-   "g": 32,
-   "p": 10,
-   "tasa": 76.2,
-   "prometida": 75.7,
-   "brecha": 0.5,
-   "holgura_media": 1.21,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 56,
+   "cuota_media": 1.31,
+   "equilibrio": 76.8,
+   "yield": -3.4,
+   "unidades": -1.85,
+   "dinero": "PIERDE"
   },
   "Süper Lig": {
-   "n": 64,
-   "g": 49,
-   "p": 15,
-   "tasa": 76.6,
+   "n": 69,
+   "g": 52,
+   "p": 17,
+   "tasa": 75.4,
    "prometida": 75.6,
-   "brecha": 1.0,
-   "holgura_media": 2.01,
-   "veredicto": "OK"
+   "brecha": -0.3,
+   "holgura_media": 1.94,
+   "veredicto": "OK",
+   "n_cuota": 69,
+   "cuota_media": 1.31,
+   "equilibrio": 76.8,
+   "yield": -1.4,
+   "unidades": -0.9,
+   "dinero": "PIERDE"
   },
   "Ligue 1": {
-   "n": 94,
-   "g": 72,
+   "n": 95,
+   "g": 73,
    "p": 22,
-   "tasa": 76.6,
-   "prometida": 76.8,
-   "brecha": -0.2,
-   "holgura_media": 1.04,
-   "veredicto": "OK"
+   "tasa": 76.8,
+   "prometida": 76.7,
+   "brecha": 0.1,
+   "holgura_media": 1.09,
+   "veredicto": "OK",
+   "n_cuota": 95,
+   "cuota_media": 1.291,
+   "equilibrio": 77.6,
+   "yield": -1.2,
+   "unidades": -1.11,
+   "dinero": "PIERDE"
   },
-  "Premier League": {
-   "n": 127,
-   "g": 98,
-   "p": 29,
+  "Bundesliga": {
+   "n": 92,
+   "g": 71,
+   "p": 21,
    "tasa": 77.2,
+   "prometida": 75.9,
+   "brecha": 1.2,
+   "holgura_media": 1.47,
+   "veredicto": "OK",
+   "n_cuota": 89,
+   "cuota_media": 1.305,
+   "equilibrio": 77.1,
+   "yield": -0.5,
+   "unidades": -0.44,
+   "dinero": "PIERDE"
+  },
+  "Primeira Liga": {
+   "n": 44,
+   "g": 34,
+   "p": 10,
+   "tasa": 77.3,
    "prometida": 75.7,
-   "brecha": 1.5,
-   "holgura_media": 1.35,
-   "veredicto": "OK"
+   "brecha": 1.6,
+   "holgura_media": 1.21,
+   "veredicto": "OK",
+   "n_cuota": 44,
+   "cuota_media": 1.307,
+   "equilibrio": 76.9,
+   "yield": 0.1,
+   "unidades": 0.06,
+   "dinero": "GANA"
   },
   "LaLiga 2": {
    "n": 92,
@@ -1425,7 +2451,13 @@
    "prometida": 75.8,
    "brecha": 2.5,
    "holgura_media": 0.94,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 90,
+   "cuota_media": 1.301,
+   "equilibrio": 77.2,
+   "yield": 2.7,
+   "unidades": 2.39,
+   "dinero": "GANA"
   },
   "Super League Suiza": {
    "n": 21,
@@ -1435,7 +2467,13 @@
    "prometida": 75.7,
    "brecha": 5.3,
    "holgura_media": 2.5,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 21,
+   "cuota_media": 1.305,
+   "equilibrio": 76.9,
+   "yield": 6.0,
+   "unidades": 1.2,
+   "dinero": "muestra chica"
   },
   "Brasileirão B": {
    "n": 37,
@@ -1445,7 +2483,13 @@
    "prometida": 75.3,
    "brecha": 5.8,
    "holgura_media": 0.83,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 32,
+   "cuota_media": 1.32,
+   "equilibrio": 76.2,
+   "yield": 6.6,
+   "unidades": 2.04,
+   "dinero": "GANA"
   },
   "Liga MX": {
    "n": 70,
@@ -1455,7 +2499,13 @@
    "prometida": 75.7,
    "brecha": 5.7,
    "holgura_media": 2.05,
-   "veredicto": "OK"
+   "veredicto": "OK",
+   "n_cuota": 70,
+   "cuota_media": 1.324,
+   "equilibrio": 76.1,
+   "yield": 6.7,
+   "unidades": 4.42,
+   "dinero": "GANA"
   }
  }
 }
