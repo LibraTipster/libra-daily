@@ -94,6 +94,7 @@ def perfil_liga(ps):
     return {
         "pj": n, "goles": media(goles),
         "mas15": pct(sum(1 for g in goles if g >= 2), n), "mas25": pct(sum(1 for g in goles if g >= 3), n),
+        "mas35": pct(sum(1 for g in goles if g >= 4), n), "mas45": pct(sum(1 for g in goles if g >= 5), n),
         "ambos": pct(sum(1 for p in ps if p["g"][0] > 0 and p["g"][1] > 0), n),
         "t1_mas05": pct(sum(1 for x in g1 if x), n),
         "t2_mas05": pct(sum(1 for p, x in zip(ps, g1) if x is not None and p["g"][0] + p["g"][1] - x > 0), n),
