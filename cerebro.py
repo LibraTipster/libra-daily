@@ -92,19 +92,48 @@ def wilson_low(w, n, z=1.28):
     return (c - a) / d
 
 
+STAKE = {"Normal": 1.0, "Valor": 0.5}   # unidades por pick según la sección (reglas de Notion)
+MIN_N_DINERO = 30                        # muestra mínima con cuota para decir si una celda gana o pierde dinero
+
+
+def cuota_ok(c):
+    """cuota decimal plausible de Betano/1xBet; lo demás (vacío, 0, typo) no entra al cálculo de dinero"""
+    return c if isinstance(c, (int, float)) and 1.01 <= c <= 20 else None
+
+
 class Cell:
-    __slots__ = ("g", "p", "prob", "np", "marg", "mn")
+    __slots__ = ("g", "p", "prob", "np", "marg", "mn", "nc", "ret", "imp", "sumc", "uds", "stk")
 
     def __init__(self):
-        self.g = self.p = self.np = self.mn = 0
-        self.prob = 0.0
-        self.marg = 0.0
+        self.g = self.p = self.np = self.mn = self.nc = 0
+        self.prob = self.marg = self.ret = self.imp = self.sumc = self.uds = self.stk = 0.0
 
-    def add(self, win, prob, slack):
+    def add(self, win, prob, slack, cuota=None, stake=1.0):
         if win: self.g += 1
         else: self.p += 1
         if prob is not None: self.prob += prob; self.np += 1
         if slack is not None: self.marg += slack; self.mn += 1
+        if cuota is not None:
+            gan = (cuota - 1) if win else -1.0     # resultado por unidad apostada
+            self.nc += 1; self.ret += gan; self.imp += 1 / cuota; self.sumc += cuota
+            self.uds += gan * stake; self.stk += stake
+
+    @property
+    def yld(self):
+        """yield (ROI) en % sobre lo apostado: ganancia neta / stake total"""
+        return 100 * self.uds / self.stk if self.stk else None
+
+    @property
+    def equilibrio(self):
+        """acierto mínimo para no perder con estas cuotas (media de 1/cuota, en %)"""
+        return 100 * self.imp / self.nc if self.nc else None
+
+    @property
+    def cuota_media(self): return self.sumc / self.nc if self.nc else None
+
+    def dinero(self):
+        if self.nc < MIN_N_DINERO: return "muestra chica"
+        return "GANA" if self.yld > 0 else "PIERDE"
 
     @property
     def n(self): return self.g + self.p
@@ -134,7 +163,10 @@ class Cell:
     def d(self):
         return {"n": self.n, "g": self.g, "p": self.p, "tasa": round(self.rate, 1), "prometida": None if self.promised is None else round(self.promised, 1),
                 "brecha": None if self.gap is None else round(self.gap, 1), "holgura_media": None if self.slack is None else round(self.slack, 2),
-                "veredicto": self.veredicto()}
+                "veredicto": self.veredicto(),
+                "n_cuota": self.nc, "cuota_media": None if self.cuota_media is None else round(self.cuota_media, 3),
+                "equilibrio": None if self.equilibrio is None else round(self.equilibrio, 1),
+                "yield": None if self.yld is None else round(self.yld, 1), "unidades": round(self.uds, 2), "dinero": self.dinero()}
 
 
 def cargar():
@@ -152,16 +184,17 @@ def cargar():
         if m and d_ in ("Más", "Menos"):
             v, ln = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
             slack = (v - ln) if d_ == "Más" else (ln - v)   # >0: el dato quedó del lado correcto; el valor es cuánto sobró
+        sec = val(p.get("Sección")) or "Normal"
         rows.append({"liga": liga_norm(val(p.get("Liga"))), "merc": val(p.get("Mercado")) or "Otro", "sel": sel, "dir": d_, "linea": linea(sel),
                      "alc": alcance(sel, val(p.get("Partido"))), "win": win, "prob": val(p.get("Prob. estimada (%)")),
-                     "sec": val(p.get("Sección")) or "Normal", "fecha": (val(p.get("Fecha")) or "")[:10], "slack": slack,
-                     "dep": val(p.get("Deporte")) or ""})
+                     "sec": sec, "fecha": (val(p.get("Fecha")) or "")[:10], "slack": slack,
+                     "dep": val(p.get("Deporte")) or "", "cuota": cuota_ok(val(p.get("Cuota casa"))), "stake": STAKE.get(sec, 1.0)})
     return rows
 
 
 def agrupa(rows, keyf):
     c = collections.defaultdict(Cell)
-    for r in rows: c[keyf(r)].add(r["win"], r["prob"], r["slack"])
+    for r in rows: c[keyf(r)].add(r["win"], r["prob"], r["slack"], r.get("cuota"), r.get("stake", 1.0))
     return c
 
 
@@ -169,10 +202,14 @@ def fila(k, c, ncols=1):
     pr = "" if c.promised is None else f"{c.promised:.0f}%"
     gp = "" if c.gap is None else f"{c.gap:+.0f}"
     sl = "" if c.slack is None else f"{c.slack:+.1f}"
-    return f"| {k} | {c.n} | {c.g}-{c.p} | {c.rate:.0f}% | {pr} | {gp} | {sl} | {c.veredicto()} |"
+    cu = "" if c.cuota_media is None else f"{c.cuota_media:.2f}"
+    eq = "" if c.equilibrio is None else f"{c.equilibrio:.0f}%"
+    yl = "" if c.yld is None else f"{c.yld:+.1f}% ({c.uds:+.1f}u)"
+    return f"| {k} | {c.n} | {c.g}-{c.p} | {c.rate:.0f}% | {pr} | {gp} | {sl} | {c.veredicto()} | {cu} | {eq} | {yl} | {c.dinero()} |"
 
 
-HEAD = "| Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto |\n|---|---|---|---|---|---|---|---|"
+HEAD = ("| Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|")
 
 
 def escribe(nombre, texto):
@@ -194,6 +231,7 @@ def main():
     L = [f"# Calibración real (actualizada {hoy.isoformat()}, hora de Lima)",
          "",
          f"Todos los picks publicados y resueltos (sin nulos): {tot.n}, acierto real {tot.rate:.1f}% con {tot.promised:.1f}% prometido (brecha {tot.gap:+.1f}). "
+         + (f"Dinero ({tot.nc} con cuota): cuota media {tot.cuota_media:.2f}, equilibrio {tot.equilibrio:.1f}%, yield {tot.yld:+.1f}% ({tot.uds:+.1f} u). " if tot.nc else "") +
          "Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).",
          "",
          f"## Cómo se usa (obligatorio para las tareas de análisis)",
@@ -247,6 +285,21 @@ def main():
         if k in cp and cp[k].n: L.append(fila(f"prometida {k}", cp[k]))
     cs = agrupa(rows, lambda r: r["sec"])
     L += ["", "## 6. Sección", "", HEAD] + [fila(k, cs[k]) for k in sorted(cs)]
+    stat["seccion"] = {k: cs[k].d() for k in sorted(cs)}
+
+    # dinero por rango de cuota y sección (equilibrio = 1/cuota: lo mínimo que hay que acertar para no perder)
+    def rango(r):
+        c = r.get("cuota")
+        if c is None: return None
+        for tope, et in ((1.30, "1.22-1.29"), (1.40, "1.30-1.39"), (1.50, "1.40-1.49"), (1.56, "1.50-1.55"), (1.66, "1.56-1.65"), (1.81, "1.66-1.80")):
+            if c < tope: return et
+        return "1.81+"
+    cc = agrupa([r for r in rows if rango(r)], lambda r: (r["sec"], rango(r)))
+    L += ["", "## 6b. Dinero por rango de cuota (yield = ganancia neta / lo apostado; Normal 1u, Valor 0.5u)", "",
+          f"Una celda GANA o PIERDE solo con {MIN_N_DINERO}+ picks con cuota. Si el acierto real no supera el equilibrio, la celda pierde dinero aunque acierte mucho.", "", HEAD]
+    stat["cuota"] = {}
+    for k in sorted(cc):
+        L.append(fila(f"{k[0]} · cuota {k[1]}", cc[k])); stat["cuota"][f"{k[0]}|{k[1]}"] = cc[k].d()
     crc = agrupa(rec, lambda r: (r["merc"], r["dir"]))
     L += ["", f"## 7. Últimos {DAYS_RECENT} días (mercado y dirección, n ≥ 8)", "", HEAD]
     for k in sorted(crc, key=lambda k: -crc[k].n):
