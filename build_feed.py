@@ -76,17 +76,17 @@ def compuerta(rows):
 
 
 def precio(rows):
-    """Freno mecánico de cuota (05/12/2026, decisión de Alejandro, Notion 01 §00.H punto 18): un pick PENDIENTE de
-    Normal no se publica con cuota de la casa menor a 1.23. NO se oculta por falta de ventaja de precio: los picks de
-    alta probabilidad sin ventaja (1.23-1.55) se publican y se eligen para combinadas; el filtro de calidad lo hacen
-    las reglas de Notion y el Crítico (la compuerta). Lo ya liquidado no se toca (el historial se muestra completo)."""
+    """Freno mecánico de cuota (05/12/2026, decisión de Alejandro, Notion 01 §00.H puntos 18 y 20): un pick PENDIENTE de
+    Normal no se publica con cuota de la casa menor a 1.22. NO se oculta por falta de ventaja de precio: los picks de
+    alta probabilidad sin ventaja (Normal 1.22-1.39) se publican y se eligen para combinadas; el filtro de calidad lo
+    hacen las reglas de Notion y el Crítico (la compuerta). Valor es 1.40-2.00 calibrada. Lo ya liquidado no se toca."""
     out = []
     for r in rows:
         if r.get("Resultado") not in (None, "", "Pendiente"):
             out.append(r)
             continue
         casa = r.get("Cuota casa")
-        if casa and r.get("Sección") != "Valor" and casa < 1.23 - 1e-9:
+        if casa and r.get("Sección") != "Valor" and casa < 1.22 - 1e-9:
             continue
         out.append(r)
     return out
