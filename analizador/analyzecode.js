@@ -11,7 +11,12 @@ async function(libraQ, d){
      7) Línea P1T: chequeo mecánico de la PRUEBA 1T (Notion 01 §00.H). 8) window.__ficha: ficha del partido
      (JSON corto) que la tarea copia en la columna "Ficha" de Propuestas Claude para la app.
      v3.1 (05/12/2026, decisión de Alejandro): Normal desde 1.23; línea "A" = alta probabilidad sin ventaja de precio:
-     modelo ≥ 80, mercado sin margen ≥ 70, historial ≥ 80 % con n ≥ 8 y cada equipo ≥ 66 % (4 de 6), sin racha ni tendencia en contra. */
+     modelo ≥ 80, mercado sin margen ≥ 70, historial ≥ 80 % con n ≥ 8 y cada equipo ≥ 66 % (4 de 6), sin racha ni tendencia en contra.
+     v3.2 (05/12/2026, decisión de Alejandro): dos secciones por cuota, cada una con su lógica.
+     Normal 1.22-1.39 = alta probabilidad: c ≥ 72, sin racha y sin ir contra la liga; pasa por precio (c ≥ 100/cuota + 2) o como "A".
+     Valor 1.40-2.00 = calibrada: c − 3 ≥ 100/cuota + 2 (no prometer 3 puntos de más), historial ≥ equilibrio.
+     Contra la liga (historial completo, informe del 05/12): Menos de goles en liga goleadora salvo Bundesliga, córners
+     a menos de 1.30 (252 picks, 69 %) y córners Menos en Eredivisie o selecciones no pasan. lg = tasa de la liga (informativa). */
   if(typeof d==='string') d=JSON.parse(d);
   const J = await (await fetch('https://libra-stats.alejandrobq30.workers.dev/ls/matchup?'+libraQ+'&nocache='+Date.now())).json();
   if(!J.found) return 'LIBRA NO FOUND '+JSON.stringify(J).slice(0,250);
@@ -42,7 +47,20 @@ async function(libraQ, d){
   const xh=G.esperados.local, xa=G.esperados.visita, xt=G.esperados.total, s1=G.primerTiempo.reparto1T;
   const gm=(sc,per,line)=>{let m; if(per==='F') m={T:xt,L:xh,V:xa}[sc]; else if(per==='1') m=G.primerTiempo.esperados1T[SE[sc]]; else m={T:xt,L:xh,V:xa}[sc]*(1-s1); return {p:overNB(m,1,line),der:per==='2'};};
   const cand=[];
-  /* tr = {a:[aciertos local, n local], b:[aciertos visita, n visita], last3opp: true si los 3 últimos de ambos equipos cayeron del lado contrario} */
+  /* tasa de la liga (temporada) del lado elegido, solo totales del partido */
+  const qL=(label,lt,side)=>{ if(!LG||!LG.perfil) return null; const P=LG.perfil, L=parseFloat(lt); let q=null;
+    if(label==='Goles'){ q=P['mas'+String(L).replace('.','')]; if(q==null&&P.goles) q=overNB(P.goles,1,L)*100; }
+    else if(label==='Goles 1T'&&L===0.5) q=P.t1_mas05;
+    else if(label==='Córners'){const t=(P.corners_mas||{})[lt]; q=t!=null?t:(P.corners?overNB(P.corners,Math.max(1.05,(P.corners_sd||0)**2/P.corners),L)*100:null);}
+    else if(label==='Tarjetas'){const t=(P.tarjetas_mas||{})[lt]; q=t!=null?t:(P.tarjetas?overNB(P.tarjetas,1.3,L)*100:null);}
+    else if(label==='Ambos anotan') q=P.ambos;
+    return q==null?null:(side==='Más'||side==='Sí')?q:100-q; };
+  /* dirección contra la liga (historial 05/12): Menos de goles en liga goleadora salvo Bundesliga (25-19 sin ella) y córners Menos en Eredivisie/selecciones */
+  const LN=((J.liga&&J.liga.Cnm)||'')+' '+((J.liga&&J.liga.Snm)||'');
+  const GOL=(LG&&LG.cd!=='D1'&&LG.perfil&&LG.perfil.goles>=3.3)||/netherlands|switzerland|norway/i.test(LN);
+  const contra=(label,side,pr)=>{ if(/Córners/.test(label)){ if(pr<1.30) return 'cor<1.30'; if(side==='Menos'&&/netherlands|nations league|qualif/i.test(LN)) return 'corMenosLiga'; }
+    if(/[Gg]oles/.test(label)&&side==='Menos'&&GOL) return 'MenosLigaGol'; return null; };
+  /* tr ={a:[aciertos local, n local], b:[aciertos visita, n visita], last3opp: true si los 3 últimos de ambos equipos cayeron del lado contrario} */
   const consider=(label,lineTxt,side,pr,mp,fair,hk,hn,der,one,tr)=>{
     if(mp==null||!isFinite(mp)) return;
     const gap=Math.abs(mp-(fair==null?1/pr:fair))*100;
@@ -51,16 +69,17 @@ async function(libraQ, d){
     const hp=hn?hk/hn*100:null;
     const hs=hn?(hk+4*mp)/(hn+4)*100:null;
     const eff=Math.min(cons, hs==null?999:hs-2, 78);
-    const be=100/pr;
-    const propia=hp==null?null:Math.min(mp*100,hp)-2;
-    const ven=propia==null?null:propia/100*pr-1;
-    const flags=[];
+    const be=100/pr, lq=qL(label,lineTxt,side);
+    const flags=[]; const ct=contra(label,side,pr); if(ct) flags.push(ct);
     if(tr){ for(const [nm,x] of [['L',tr.a],['V',tr.b]]) if(x&&x[1]>=5&&(x[1]-x[0])/x[1]>=0.6) flags.push('racha'+nm+'-'+x[0]+'/'+x[1]); if(tr.last3opp) flags.push('tend'); }
-    const c={label,lineTxt,side,pr,mp:mp*100,fair:fair==null?null:fair*100,cons,eff,be,gap,hk,hn,hp,propia,ven,der,one,tr,vc:eff/100*pr-1};
-    if(pr>=1.23&&pr<=1.55){const w=flags.slice(); if(eff<72) w.push('c<72'); if(eff<be+2) w.push('precio'); if(one&&gap>15) w.push('gap>15'); c.N=w.length?w.join(','):'OK';
-      /* v3.1 Alta probabilidad: si solo falla el precio, pasa como AP cuando todo apunta a que se da */
-      if(c.N==='precio'){const sd=[tr&&tr.a,tr&&tr.b].filter(x=>x&&x[1]>=5); if(mp*100>=80&&(fair==null?mp*100>=82:fair*100>=70)&&hn>=8&&hp>=80&&sd.length&&sd.every(x=>x[0]/x[1]>=0.66)&&!(tr&&tr.last3opp)) c.N='AP';}}
-    if(pr>=1.50&&pr<=1.65){const w=flags.slice(); if(propia==null) w.push('sinhist'); else {if(propia<58) w.push('propia<58'); if(ven<0.08) w.push('ven<8'); if(Math.abs(mp*100-hp)>10) w.push('m/h>10');} if(gap>15) w.push('gap>15'); c.V=w.length?w.join(','):'OK';}
+    const c={label,lineTxt,side,pr,mp:mp*100,fair:fair==null?null:fair*100,cons,eff,be,gap,hk,hn,hp,lq,der,one,tr,vc:eff/100*pr-1};
+    /* sección Normal 1.22-1.39: alta probabilidad, la liga no puede ir en contra */
+    if(pr>=1.22&&pr<1.40){const w=flags.slice(); if(eff<72) w.push('c<72'); if(one&&gap>15) w.push('gap>15');
+      if(w.length){ if(eff<be+2) w.push('precio'); c.N=w.join(','); }
+      else if(eff>=be+2) c.N='OK';
+      else {const sd=[tr&&tr.a,tr&&tr.b].filter(x=>x&&x[1]>=5); c.N=(mp*100>=80&&(fair==null?mp*100>=82:fair*100>=70)&&hn>=8&&hp>=80&&sd.length&&sd.every(x=>x[0]/x[1]>=0.66)&&!(tr&&tr.last3opp))?'AP':'precio';}}
+    /* sección Valor 1.40-2.00: calibrada, c − 3 ≥ 100/cuota + 2 */
+    if(pr>=1.40&&pr<=2.00){const w=flags.slice(); if(eff-3<be+2) w.push('cal'); if(hp==null) w.push('sinhist'); else if(hp<be) w.push('h<eq'); if(gap>15) w.push('gap>15'); c.V=w.length?w.join(','):'OK';}
     cand.push(c);
   };
   const items=body=>{const out=[]; const r=/(\d+(?:\.\d+)?)\s+o([\d.]+)(?:\s+u([\d.]+))?/g; let m; while((m=r.exec(body))){out.push([parseFloat(m[1]),parseFloat(m[2]),m[3]?parseFloat(m[3]):null]);} return out;};
@@ -110,15 +129,12 @@ async function(libraQ, d){
   const f=(x,d=1)=>x==null?'-':x.toFixed(d);
   const fl=c=>(c.der?' DER':'')+(c.one?' 1S':'')+(c.hn?'':' SH')+(c.label==='Tarjetas'&&c.side==='Más'&&!ARB?' ARB?':'');
   const rs=c=>c.tr?' r'+(c.tr.a?c.tr.a[0]+'/'+c.tr.a[1]:'-')+'·'+(c.tr.b?c.tr.b[0]+'/'+c.tr.b[1]:'-'):'';
-  const ln=c=>`${c.label} ${c.side} ${c.lineTxt} @${c.pr} | m${f(c.mp)} f${f(c.fair)} c${f(c.eff)} min${f(c.be+2)} gap${f(c.gap,0)} | h${c.hn?c.hk+'/'+c.hn:'-'}${rs(c)} | ${c.vc>=0?'+':''}${f(c.vc*100,0)}% cmin${f(1.03/(Math.max(c.eff,1)/100),2)} ref${c.fair?f(10000/c.fair,2):'-'}${fl(c)}`;
-  const lv=c=>`${c.label} ${c.side} ${c.lineTxt} @${c.pr} | m${f(c.mp)} f${f(c.fair)} h${c.hn?c.hk+'/'+c.hn:'-'}(${f(c.hp,0)})${rs(c)} propia${f(c.propia)} ven${f(c.ven*100,1)}% cmin${f(108/c.propia,2)} ref${c.fair?f(10000/c.fair,2):'-'}${fl(c)}`;
-  const best={}; for(const c of cand) if(c.N==='OK'){const k=c.label+'|'+c.side; if(!best[k]||c.vc>best[k].c.vc) best[k]={c,alts:[]}; }
-  for(const c of cand) if(c.N==='OK'){const b=best[c.label+'|'+c.side]; if(b.c!==c) b.alts.push(c.lineTxt+'@'+c.pr);}
-  const N=Object.values(best).sort((a,b)=>b.c.eff-a.c.eff).map(b=>'N '+ln(b.c)+(b.alts.length?' alts:'+b.alts.join(','):''));
-  const V=cand.filter(c=>c.V==='OK').sort((a,b)=>b.ven-a.ven).map(c=>'V '+lv(c));
-  const ba2={}; for(const c of cand) if(c.N==='AP'){const k=c.label+'|'+c.side; if(!ba2[k]||c.hp>ba2[k].hp) ba2[k]=c;}
-  const A=Object.values(ba2).sort((a,b)=>b.hp-a.hp||b.mp-a.mp).slice(0,6).map(c=>'A '+ln(c));
-  const near=cand.filter(c=>(c.N&&c.N!=='OK'&&c.N!=='AP'&&c.eff>=66)||(c.V&&c.V!=='OK'&&c.propia!=null&&c.propia>=54&&c.ven>=0.03)).sort((a,b)=>b.eff-a.eff).slice(0,9).map(c=>'x '+(c.N&&c.N!=='OK'?c.N:c.V)+' '+ln(c));
+  const ln=c=>`${c.label} ${c.side} ${c.lineTxt} @${c.pr} | m${f(c.mp)} f${f(c.fair)} c${f(c.eff)} min${f(c.be+2)} gap${f(c.gap,0)} | h${c.hn?c.hk+'/'+c.hn:'-'}${rs(c)} lg${f(c.lq,0)} | ${c.vc>=0?'+':''}${f(c.vc*100,0)}% cmin${f(1.03/(Math.max(c.eff,1)/100),2)} ref${c.fair?f(100/c.fair,2):'-'}${fl(c)}`;
+  const top=(fl2,sc)=>{const b={}; for(const c of cand) if(fl2(c)){const k=c.label+'|'+c.side; if(!b[k]||sc(c)>sc(b[k].c)) b[k]={c,alts:[]};} for(const c of cand) if(fl2(c)){const x=b[c.label+'|'+c.side]; if(x.c!==c) x.alts.push(c.lineTxt+'@'+c.pr);} return Object.values(b).sort((p,q)=>sc(q.c)-sc(p.c));};
+  const N=top(c=>c.N==='OK',c=>c.eff).map(b=>'N '+ln(b.c)+(b.alts.length?' alts:'+b.alts.join(','):''));
+  const A=top(c=>c.N==='AP',c=>c.hp+c.mp/1000).slice(0,6).map(b=>'A '+ln(b.c));
+  const V=top(c=>c.V==='OK',c=>c.eff-3-c.be).map(b=>'V '+ln(b.c)+(b.alts.length?' alts:'+b.alts.join(','):''));
+  const near=cand.filter(c=>(c.N&&c.N!=='OK'&&c.N!=='AP'&&c.eff>=66)||(c.V&&c.V!=='OK'&&c.eff>=60&&c.eff-3>=c.be)).sort((a,b)=>b.eff-a.eff).slice(0,9).map(c=>'x '+(c.N&&c.N!=='OK'?c.N:c.V)+' '+ln(c));
   /* PRUEBA 1T (Notion 01 §00.H): solo Eredivisie, Eerste Divisie y Eliteserien */
   const P1T=(()=>{ if(!/eredivisie|eerste|keuken|eliteserien/i.test((J.liga&&J.liga.Snm)||'')) return null; const c=cand.find(x=>x.label==='Goles 1T'&&x.side==='Más'&&x.lineTxt==='0.5'); if(!c) return 'P1T sin cuota de 1T Más 0.5';
     const need=100/c.pr+3, w=[]; if(c.pr<1.30||c.pr>1.55) w.push('cuota');
@@ -130,6 +146,6 @@ async function(libraQ, d){
   const fx=(R,k)=>R.slice(0,k).map(r=>[r.f,r.v,r.r,r.g.join('-'),r.cards.join('-'),r.cor.join('-'),r.fal.join('-'),r.shots.join('-')]);
   const mkF=k=>JSON.stringify({v:1,lg:LG?LG.nombre:((J.liga&&J.liga.Snm)||''),act:S&&S.actualizado||null,L:{n:J.local.team,u:fx(RH,k),s:sm(EH&&EH.C)},V:{n:J.visita.team,u:fx(RA,k),s:sm(EA&&EA.F)},arb:ARB?{n:ARB.n,t:ARB.tarjetas,pj:ARB.pj,m45:(ARB.tarjetas_mas||{})['4.5']}:(window.__arb?{n:String(window.__arb)}:null),lgp:LG?{t:LG.perfil.tarjetas,c:LG.perfil.corners,t1:LG.perfil.t1_mas05,g:LG.perfil.goles}:null});
   let FI=mkF(6); if(FI.length>1900) FI=mkF(5); if(FI.length>1900) FI=mkF(4); window.__ficha=FI;
-  const hdr=`v3 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | temporada ${LG?LG.cd+' '+EH.nom+'(casa n'+EH.C.pj+')/'+EA.nom+'(fuera n'+EA.F.pj+')':'sin datos'} | árbitro ${ARB?ARB.n+' '+ARB.tarjetas+'/p n'+ARB.pj:(window.__arb?String(window.__arb)+' sin historial':'desconocido')} | ficha ${FI.length} car. en window.__ficha | c=efectiva min=100/cuota+2 r=lado elegido local·visita A=alta probabilidad sin ventaja de precio`;
+  const hdr=`v3 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | temporada ${LG?LG.cd+' '+EH.nom+'(casa n'+EH.C.pj+')/'+EA.nom+'(fuera n'+EA.F.pj+')':'sin datos'} | árbitro ${ARB?ARB.n+' '+ARB.tarjetas+'/p n'+ARB.pj:(window.__arb?String(window.__arb)+' sin historial':'desconocido')} | ficha ${FI.length} car. en window.__ficha | v3.2 N/A=Normal 1.22-1.39 (A=alta probabilidad sin ventaja de precio) V=Valor 1.40-2.00 calibrada (c-3 ≥ min) | c=efectiva min=100/cuota+2 r=lado elegido local·visita lg=tasa de la liga del lado elegido`;
   return [hdr,...N,...A,...V,...(P1T?[P1T]:[]),...near].join('\n');
 }
