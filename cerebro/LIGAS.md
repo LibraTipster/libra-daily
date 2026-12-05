@@ -1,4 +1,4 @@
-# Perfil por liga (actualizado 2026-12-03)
+# Perfil por liga (actualizado 2026-12-04)
 
 Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuidado piden). n = picks resueltos (sin nulos).
 
@@ -10,23 +10,23 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Liga Profesional Argentina | 68 | 68% | 75% | -7 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
 | MLS | 68 | 69% | 76% | -6 | Goles · Más (11-5, 69%) | Corners · Más (7-2, 78%) |
 | WTA 250 Hong Kong (cuartos) | 13 | 69% | 76% | -7 |  |  |
-| Eerste Divisie | 67 | 70% | 76% | -6 | Goles · Menos (12-6, 67%) | Goles · Más (13-4, 76%) |
-| Serie A | 101 | 70% | 76% | -6 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (6-0, 100%) |
 | Conference League | 44 | 70% | 77% | -7 | Doble oportunidad · Otro (3-3, 50%) | Goles · Más (10-3, 77%) |
+| Serie A | 102 | 71% | 76% | -6 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (6-0, 100%) |
 | Superliga Dinamarca | 41 | 71% | 76% | -5 | Corners · Más (2-4, 33%) | Goles · Menos (12-1, 92%) |
+| Eerste Divisie | 72 | 71% | 76% | -5 | Corners · Más (8-4, 67%) | Goles · Más (15-4, 79%) |
 | Allsvenskan | 42 | 71% | 77% | -5 | Goles · Más (5-2, 71%) | Goles · Menos (18-1, 95%) |
 | Europa League | 57 | 72% | 76% | -4 | Corners · Menos (4-5, 44%) | Corners · Más (9-1, 90%) |
 | ATP Finals | 18 | 72% | 75% | -3 |  |  |
 | Brasileirão A | 81 | 73% | 76% | -3 | Corners · Más (11-6, 65%) | Goles · Más (14-3, 82%) |
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
 | Selecciones UEFA | 107 | 74% | 77% | -3 | Corners · Menos (8-7, 53%) | Goles · Más (17-2, 89%) |
-| Eliteserien | 55 | 75% | 75% | -1 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
-| LaLiga | 100 | 75% | 75% | -0 | Corners · Menos (6-3, 67%) | Goles · Más (13-3, 81%) |
+| LaLiga | 102 | 75% | 75% | -1 | Corners · Menos (6-3, 67%) | Goles · Más (13-3, 81%) |
+| Eliteserien | 56 | 75% | 75% | -0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
 | Bundesliga | 86 | 76% | 76% | -0 | Tiros · Menos (1-5, 17%) | Goles · Menos (15-2, 88%) |
+| Primeira Liga | 42 | 76% | 76% | +0 | Goles · Menos (10-4, 71%) | Corners · Menos (6-2, 75%) |
 | Süper Lig | 64 | 77% | 76% | +1 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Ligue 1 | 94 | 77% | 77% | -0 | Goles · Otro (3-3, 50%) | Goles · Menos (14-0, 100%) |
 | Premier League | 127 | 77% | 76% | +1 | Tarjetas · Más (7-3, 70%) | Tiros · Menos (11-0, 100%) |
-| Primeira Liga | 41 | 78% | 76% | +2 | Corners · Menos (6-2, 75%) | Goles · Menos (10-3, 77%) |
 | LaLiga 2 | 92 | 78% | 76% | +2 | Corners · Más (18-9, 67%) | Goles · Menos (16-1, 94%) |
 | Super League Suiza | 21 | 81% | 76% | +5 | Goles · Más (4-2, 67%) | Corners · Menos (6-0, 100%) |
 | Brasileirão B | 37 | 81% | 75% | +6 | Corners · Más (6-3, 67%) | Goles · Más (7-0, 100%) |
