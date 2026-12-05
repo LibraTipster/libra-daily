@@ -9,7 +9,9 @@ async function(libraQ, d){
      (GitHub stats/equipos.json, football-data) y la media de la liga: m = (6·Worker + n·temporada + 4·liga)/(10+n);
      con árbitro conocido (window.__arb = nombre, pj ≥ 5) las tarjetas totales pesan 35 % el árbitro.
      7) Línea P1T: chequeo mecánico de la PRUEBA 1T (Notion 01 §00.H). 8) window.__ficha: ficha del partido
-     (JSON corto) que la tarea copia en la columna "Ficha" de Propuestas Claude para la app. */
+     (JSON corto) que la tarea copia en la columna "Ficha" de Propuestas Claude para la app.
+     v3.1 (05/12/2026, decisión de Alejandro): Normal desde 1.23; línea "A" = alta probabilidad sin ventaja de precio:
+     modelo ≥ 80, mercado sin margen ≥ 70, historial ≥ 80 % con n ≥ 8 y cada equipo ≥ 66 % (4 de 6), sin racha ni tendencia en contra. */
   if(typeof d==='string') d=JSON.parse(d);
   const J = await (await fetch('https://libra-stats.alejandrobq30.workers.dev/ls/matchup?'+libraQ+'&nocache='+Date.now())).json();
   if(!J.found) return 'LIBRA NO FOUND '+JSON.stringify(J).slice(0,250);
@@ -55,7 +57,9 @@ async function(libraQ, d){
     const flags=[];
     if(tr){ for(const [nm,x] of [['L',tr.a],['V',tr.b]]) if(x&&x[1]>=5&&(x[1]-x[0])/x[1]>=0.6) flags.push('racha'+nm+'-'+x[0]+'/'+x[1]); if(tr.last3opp) flags.push('tend'); }
     const c={label,lineTxt,side,pr,mp:mp*100,fair:fair==null?null:fair*100,cons,eff,be,gap,hk,hn,hp,propia,ven,der,one,tr,vc:eff/100*pr-1};
-    if(pr>=1.22&&pr<=1.55){const w=flags.slice(); if(eff<72) w.push('c<72'); if(eff<be+2) w.push('precio'); if(one&&gap>15) w.push('gap>15'); c.N=w.length?w.join(','):'OK';}
+    if(pr>=1.23&&pr<=1.55){const w=flags.slice(); if(eff<72) w.push('c<72'); if(eff<be+2) w.push('precio'); if(one&&gap>15) w.push('gap>15'); c.N=w.length?w.join(','):'OK';
+      /* v3.1 Alta probabilidad: si solo falla el precio, pasa como AP cuando todo apunta a que se da */
+      if(c.N==='precio'){const sd=[tr&&tr.a,tr&&tr.b].filter(x=>x&&x[1]>=5); if(mp*100>=80&&(fair==null?mp*100>=82:fair*100>=70)&&hn>=8&&hp>=80&&sd.length&&sd.every(x=>x[0]/x[1]>=0.66)&&!(tr&&tr.last3opp)) c.N='AP';}}
     if(pr>=1.50&&pr<=1.65){const w=flags.slice(); if(propia==null) w.push('sinhist'); else {if(propia<58) w.push('propia<58'); if(ven<0.08) w.push('ven<8'); if(Math.abs(mp*100-hp)>10) w.push('m/h>10');} if(gap>15) w.push('gap>15'); c.V=w.length?w.join(','):'OK';}
     cand.push(c);
   };
@@ -112,7 +116,9 @@ async function(libraQ, d){
   for(const c of cand) if(c.N==='OK'){const b=best[c.label+'|'+c.side]; if(b.c!==c) b.alts.push(c.lineTxt+'@'+c.pr);}
   const N=Object.values(best).sort((a,b)=>b.c.eff-a.c.eff).map(b=>'N '+ln(b.c)+(b.alts.length?' alts:'+b.alts.join(','):''));
   const V=cand.filter(c=>c.V==='OK').sort((a,b)=>b.ven-a.ven).map(c=>'V '+lv(c));
-  const near=cand.filter(c=>(c.N&&c.N!=='OK'&&c.eff>=66)||(c.V&&c.V!=='OK'&&c.propia!=null&&c.propia>=54&&c.ven>=0.03)).sort((a,b)=>b.eff-a.eff).slice(0,9).map(c=>'x '+(c.N&&c.N!=='OK'?c.N:c.V)+' '+ln(c));
+  const ba2={}; for(const c of cand) if(c.N==='AP'){const k=c.label+'|'+c.side; if(!ba2[k]||c.hp>ba2[k].hp) ba2[k]=c;}
+  const A=Object.values(ba2).sort((a,b)=>b.hp-a.hp||b.mp-a.mp).slice(0,6).map(c=>'A '+ln(c));
+  const near=cand.filter(c=>(c.N&&c.N!=='OK'&&c.N!=='AP'&&c.eff>=66)||(c.V&&c.V!=='OK'&&c.propia!=null&&c.propia>=54&&c.ven>=0.03)).sort((a,b)=>b.eff-a.eff).slice(0,9).map(c=>'x '+(c.N&&c.N!=='OK'?c.N:c.V)+' '+ln(c));
   /* PRUEBA 1T (Notion 01 §00.H): solo Eredivisie, Eerste Divisie y Eliteserien */
   const P1T=(()=>{ if(!/eredivisie|eerste|keuken|eliteserien/i.test((J.liga&&J.liga.Snm)||'')) return null; const c=cand.find(x=>x.label==='Goles 1T'&&x.side==='Más'&&x.lineTxt==='0.5'); if(!c) return 'P1T sin cuota de 1T Más 0.5';
     const need=100/c.pr+3, w=[]; if(c.pr<1.30||c.pr>1.55) w.push('cuota');
@@ -124,6 +130,6 @@ async function(libraQ, d){
   const fx=(R,k)=>R.slice(0,k).map(r=>[r.f,r.v,r.r,r.g.join('-'),r.cards.join('-'),r.cor.join('-'),r.fal.join('-'),r.shots.join('-')]);
   const mkF=k=>JSON.stringify({v:1,lg:LG?LG.nombre:((J.liga&&J.liga.Snm)||''),act:S&&S.actualizado||null,L:{n:J.local.team,u:fx(RH,k),s:sm(EH&&EH.C)},V:{n:J.visita.team,u:fx(RA,k),s:sm(EA&&EA.F)},arb:ARB?{n:ARB.n,t:ARB.tarjetas,pj:ARB.pj,m45:(ARB.tarjetas_mas||{})['4.5']}:(window.__arb?{n:String(window.__arb)}:null),lgp:LG?{t:LG.perfil.tarjetas,c:LG.perfil.corners,t1:LG.perfil.t1_mas05,g:LG.perfil.goles}:null});
   let FI=mkF(6); if(FI.length>1900) FI=mkF(5); if(FI.length>1900) FI=mkF(4); window.__ficha=FI;
-  const hdr=`v3 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | temporada ${LG?LG.cd+' '+EH.nom+'(casa n'+EH.C.pj+')/'+EA.nom+'(fuera n'+EA.F.pj+')':'sin datos'} | árbitro ${ARB?ARB.n+' '+ARB.tarjetas+'/p n'+ARB.pj:(window.__arb?String(window.__arb)+' sin historial':'desconocido')} | ficha ${FI.length} car. en window.__ficha | c=efectiva min=100/cuota+2 r=lado elegido local·visita`;
-  return [hdr,...N,...V,...(P1T?[P1T]:[]),...near].join('\n');
+  const hdr=`v3 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | temporada ${LG?LG.cd+' '+EH.nom+'(casa n'+EH.C.pj+')/'+EA.nom+'(fuera n'+EA.F.pj+')':'sin datos'} | árbitro ${ARB?ARB.n+' '+ARB.tarjetas+'/p n'+ARB.pj:(window.__arb?String(window.__arb)+' sin historial':'desconocido')} | ficha ${FI.length} car. en window.__ficha | c=efectiva min=100/cuota+2 r=lado elegido local·visita A=alta probabilidad sin ventaja de precio`;
+  return [hdr,...N,...A,...V,...(P1T?[P1T]:[]),...near].join('\n');
 }
