@@ -75,6 +75,25 @@ def compuerta(rows):
     return out
 
 
+def precio(rows):
+    """Freno mecánico de precio (Notion 01 §00.G punto 9 y §00.H punto 7, 05/12/2026): un pick PENDIENTE no se publica
+    si la cuota de la casa está por debajo de su propia cuota mínima o si, en Normal, la probabilidad no llega a
+    100/cuota + 2. En la sonda del 01-05/12, 17 de 19 pérdidas rompían esto. Lo ya liquidado no se toca (el historial
+    se muestra completo)."""
+    out = []
+    for r in rows:
+        if r.get("Resultado") not in (None, "", "Pendiente"):
+            out.append(r)
+            continue
+        casa, minima, prob = r.get("Cuota casa"), r.get("Cuota mínima"), r.get("Prob. estimada (%)")
+        if casa and minima and casa < minima - 1e-9:
+            continue
+        if casa and prob and r.get("Sección") != "Valor" and prob < 100.0 / casa + 2:
+            continue
+        out.append(r)
+    return out
+
+
 def max4(rows):
     """Regla de la casa: como máximo 4 picks Normal por partido (los de mayor probabilidad). Valor no se toca."""
     keep, per = [], {}
@@ -102,7 +121,7 @@ def fetch_props():
         r = api(f"data_sources/{PROPUESTAS_DS}/query", body, token)
         rows += [flat(p) for p in r["results"]]
         if not r.get("has_more"):
-            return max4(compuerta(rows))
+            return max4(precio(compuerta(rows)))
         cur = r["next_cursor"]
 
 
