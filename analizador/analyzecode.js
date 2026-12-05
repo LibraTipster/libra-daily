@@ -4,22 +4,38 @@ async function(libraQ, d){
      2) Racha: en totales se cuenta, en los últimos partidos de CADA equipo, cuántos cayeron del lado elegido. Si un equipo cae del lado contrario en 4 o más de 6 ("racha"), o los 3 últimos de los dos equipos caen todos del lado contrario ("tend"), el pick no pasa.
      3) Probabilidad efectiva c = mín(conservadora, historial suavizado − 2, 78). El historial suavizado es (aciertos + 4·modelo)/(n + 4).
      4) Precio: Normal solo pasa si c ≥ 100/cuota + 2 (Notion 01 §00.G punto 9).
-     5) Valor: cuota 1.50-1.65 (Notion 01 §00.G punto 10). */
+     5) Valor: cuota 1.50-1.65 (Notion 01 §00.G punto 10).
+     v3 (05/12/2026): 6) córners y tarjetas mezclan el Worker (6 partidos) con la temporada completa en casa/fuera
+     (GitHub stats/equipos.json, football-data) y la media de la liga: m = (6·Worker + n·temporada + 4·liga)/(10+n);
+     con árbitro conocido (window.__arb = nombre, pj ≥ 5) las tarjetas totales pesan 35 % el árbitro.
+     7) Línea P1T: chequeo mecánico de la PRUEBA 1T (Notion 01 §00.H). 8) window.__ficha: ficha del partido
+     (JSON corto) que la tarea copia en la columna "Ficha" de Propuestas Claude para la app. */
   if(typeof d==='string') d=JSON.parse(d);
   const J = await (await fetch('https://libra-stats.alejandrobq30.workers.dev/ls/matchup?'+libraQ+'&nocache='+Date.now())).json();
   if(!J.found) return 'LIBRA NO FOUND '+JSON.stringify(J).slice(0,250);
   const parts=d.head.split(' | '); const bh=parts[parts.length-2], ba=parts[parts.length-1];
   const mod=J.modelo, G=mod.goles, MM=mod.mercados;
   const re=/^(\d\d\/\d\d) ([LV]) vs (.+?) (\d+)-(\d+) \| rem (\d+)-(\d+) \| arco (\d+)-(\d+) \| cor (\d+)-(\d+) \| falt (\d+)-(\d+) \| ama (\d+)-(\d+) \| roj (\d+)-(\d+) \| fdj (\d+)-(\d+)$/;
-  const parse=arr=>(arr||[]).map(s=>{const m=re.exec(s); if(!m) return null; const n=m.slice(4).map(Number); return {v:m[2],g:[n[0],n[1]],shots:[n[2],n[3]],sot:[n[4],n[5]],cor:[n[6],n[7]],fal:[n[8],n[9]],ama:[n[10],n[11]],roj:[n[12],n[13]],fdj:[n[14],n[15]],cards:[n[10]+2*n[12],n[11]+2*n[13]]}}).filter(Boolean);
+  const parse=arr=>(arr||[]).map(s=>{const m=re.exec(s); if(!m) return null; const n=m.slice(4).map(Number); return {f:m[1],v:m[2],r:m[3],g:[n[0],n[1]],shots:[n[2],n[3]],sot:[n[4],n[5]],cor:[n[6],n[7]],fal:[n[8],n[9]],ama:[n[10],n[11]],roj:[n[12],n[13]],fdj:[n[14],n[15]],cards:[n[10]+2*n[12],n[11]+2*n[13]]}}).filter(Boolean);
   const RH=parse(J.local.partidos), RA=parse(J.visita.partidos);
+  /* temporada completa (football-data vía GitHub), caché 6 h en window */
+  let S=null; try{ const w=window.__LSE; if(w&&Date.now()-w.t<216e5) S=w.d; else { S=await (await fetch('https://raw.githubusercontent.com/LibraTipster/libra-daily/main/stats/equipos.json?'+Date.now())).json(); window.__LSE={t:Date.now(),d:S}; } }catch(e){ S=null; }
+  const AL={'manchester united':'man united','manchester city':'man city','nottingham forest':'nottm forest','newcastle united':'newcastle','tottenham hotspur':'tottenham','brighton hove albion':'brighton','athletic club':'ath bilbao','athletic bilbao':'ath bilbao','atletico madrid':'ath madrid','atletico de madrid':'ath madrid','real betis':'betis','celta vigo':'celta','rayo vallecano':'vallecano','espanyol':'espanol','real sociedad':'sociedad','deportivo la coruna':'la coruna','racing santander':'santander','bayern munchen':'bayern munich','borussia dortmund':'dortmund','eintracht frankfurt':'ein frankfurt','koln':'fc koln','borussia monchengladbach':'mgladbach','monchengladbach':'mgladbach','bayer leverkusen':'leverkusen','hamburger':'hamburg','paris saint germain':'paris sg','psg':'paris sg','olympique marseille':'marseille','olympique lyonnais':'lyon','olympique lyon':'lyon','fortuna sittard':'for sittard','nec':'nijmegen','nec nijmegen':'nijmegen','psv':'psv eindhoven','ado den haag':'den haag','pec zwolle':'zwolle','sporting':'sp lisbon','sporting cp':'sp lisbon','sporting lisbon':'sp lisbon','braga':'sp braga','sc braga':'sp braga','vitoria guimaraes':'guimaraes','inter milan':'inter','internazionale':'inter','sporting gijon':'sp gijon','basaksehir':'buyuksehyr','istanbul basaksehir':'buyuksehyr','goztepe':'goztep'};
+  const nz=s=>{let x=String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[&'.]/g,'').replace(/-/g,' '); x=x.split(/\s+/).filter(t=>t&&!/^(fc|sc|cf|ac|afc|sv|vfb|vfl|tsg|cd|ud|rcd|sd|rc|as|ss|us|ogc|club|de|1|04)$/.test(t)).join(' '); return AL[x]||x;};
+  const pick=(eqs,name)=>{const t=nz(name); let best=null,bs=0; for(const k of Object.keys(eqs)){const u=nz(k); let s=0; if(u===t) s=3; else if(u.includes(t)||t.includes(u)) s=2; else {const a=t.split(' ').filter(w=>w.length>=4), b=new Set(u.split(' ')); if(a.some(w=>b.has(w))) s=1;} if(s>bs){bs=s;best=k;}} return best;};
+  let LG=null, EH=null, EA=null; if(S&&S.ligas) for(const [cd,lg] of Object.entries(S.ligas)){const h=pick(lg.equipos,J.local.team), a=pick(lg.equipos,J.visita.team); if(h&&a&&h!==a){LG=Object.assign({cd},lg); EH=lg.equipos[h]; EA=lg.equipos[a]; EH.nom=h; EA.nom=a; break;}}
+  const ARB=(()=>{const n=window.__arb; if(!LG||!n) return null; const k=pick(LG.arbitros||{},n); const x=k&&LG.arbitros[k]; return x&&x.pj>=5?Object.assign({n:k},x):null;})();
+  /* media de temporada cruzada: lo que hace el local en casa con lo que concede el visitante fuera, y al revés */
+  const sea=(ms,sc)=>{ if(!EH||!EA) return null; const k=ms==='corners'?'cor':ms==='tarjetasBetano'?'tarj':null; if(!k) return null; const H=EH.C, A=EA.F; if(!H||!A||H[k+'_f']==null||A[k+'_c']==null) return null;
+    const eL=(H[k+'_f']+A[k+'_c'])/2, eV=(A[k+'_f']+H[k+'_c'])/2, lg=(LG.perfil||{})[ms==='corners'?'corners':'tarjetas'];
+    const e={T:eL+eV,L:eL,V:eV}[sc]; return {e,n:Math.min(H.pj,A.pj),lg:lg==null?null:(sc==='T'?lg:lg/2)}; };
   /* valores por equipo, en orden del más reciente al más antiguo: [local[], visita[]] */
   const hv2=(key,k)=>{const f=r=>r[key][0]+r[key][1]; if(k==='T') return [RH.map(f),RA.map(f)]; if(k==='L') return [RH.map(r=>r[key][0]),[]]; return [[],RA.map(r=>r[key][0])];};
   const overNB=(m,disp,line)=>{const k=Math.floor(line); let cdf=0; if(!disp||disp<=1.001){let p=Math.exp(-m); cdf=p; for(let i=1;i<=k;i++){p*=m/i; cdf+=p;}} else {const pp=1/disp, r=m/(disp-1); let p=Math.pow(pp,r); cdf=p; for(let i=0;i<k;i++){p*=(i+r)/(i+1)*(1-pp); cdf+=p;}} return 1-cdf;};
   const SN={T:'Total',L:'Local',V:'Visita'}, SE={T:'total',L:'local',V:'visita'};
   const DISP={corners:{T:1.35,L:1.4,V:1.4},tarjetasBetano:{T:1.3,L:1.3,V:1.3},remates:{T:1.2,L:1.25,V:1.25},rematesAPuerta:{T:1.2,L:1.25,V:1.25},faltas:{T:1.15,L:1.2,V:1.2},fuerasDeJuego:{T:1.3,L:1.35,V:1.35}};
   const mkt=(ms,sc,line)=>{const x=MM[ms]; if(!x) return {p:null,der:true}; const e=x.esperado&&x.esperado[SE[sc]]; const dg=x.dispersion&&x.dispersion[SE[sc]]; const fl=(DISP[ms]||{})[sc]||1;
-    if(e!=null) return {p:overNB(e,Math.max(dg||1,fl),line),der:false};
+    if(e!=null){ let m=e; const s=sea(ms,sc); if(s){ m=(6*e+s.n*s.e+(s.lg==null?0:4*s.lg))/(6+s.n+(s.lg==null?0:4)); } if(ms==='tarjetasBetano'&&sc==='T'&&ARB) m=0.65*m+0.35*ARB.tarjetas; return {p:overNB(m,Math.max(dg||1,fl),line),der:false,m}; }
     const lad=x['masDe'+SN[sc]]; const k=String(line); if(lad&&lad[k]!==undefined) return {p:lad[k],der:false}; return {p:null,der:true};};
   const xh=G.esperados.local, xa=G.esperados.visita, xt=G.esperados.total, s1=G.primerTiempo.reparto1T;
   const gm=(sc,per,line)=>{let m; if(per==='F') m={T:xt,L:xh,V:xa}[sc]; else if(per==='1') m=G.primerTiempo.esperados1T[SE[sc]]; else m={T:xt,L:xh,V:xa}[sc]*(1-s1); return {p:overNB(m,1,line),der:per==='2'};};
@@ -88,7 +104,7 @@ async function(libraQ, d){
     }
   }
   const f=(x,d=1)=>x==null?'-':x.toFixed(d);
-  const fl=c=>(c.der?' DER':'')+(c.one?' 1S':'')+(c.hn?'':' SH');
+  const fl=c=>(c.der?' DER':'')+(c.one?' 1S':'')+(c.hn?'':' SH')+(c.label==='Tarjetas'&&c.side==='Más'&&!ARB?' ARB?':'');
   const rs=c=>c.tr?' r'+(c.tr.a?c.tr.a[0]+'/'+c.tr.a[1]:'-')+'·'+(c.tr.b?c.tr.b[0]+'/'+c.tr.b[1]:'-'):'';
   const ln=c=>`${c.label} ${c.side} ${c.lineTxt} @${c.pr} | m${f(c.mp)} f${f(c.fair)} c${f(c.eff)} min${f(c.be+2)} gap${f(c.gap,0)} | h${c.hn?c.hk+'/'+c.hn:'-'}${rs(c)} | ${c.vc>=0?'+':''}${f(c.vc*100,0)}% cmin${f(1.03/(Math.max(c.eff,1)/100),2)} ref${c.fair?f(10000/c.fair,2):'-'}${fl(c)}`;
   const lv=c=>`${c.label} ${c.side} ${c.lineTxt} @${c.pr} | m${f(c.mp)} f${f(c.fair)} h${c.hn?c.hk+'/'+c.hn:'-'}(${f(c.hp,0)})${rs(c)} propia${f(c.propia)} ven${f(c.ven*100,1)}% cmin${f(108/c.propia,2)} ref${c.fair?f(10000/c.fair,2):'-'}${fl(c)}`;
@@ -97,6 +113,17 @@ async function(libraQ, d){
   const N=Object.values(best).sort((a,b)=>b.c.eff-a.c.eff).map(b=>'N '+ln(b.c)+(b.alts.length?' alts:'+b.alts.join(','):''));
   const V=cand.filter(c=>c.V==='OK').sort((a,b)=>b.ven-a.ven).map(c=>'V '+lv(c));
   const near=cand.filter(c=>(c.N&&c.N!=='OK'&&c.eff>=66)||(c.V&&c.V!=='OK'&&c.propia!=null&&c.propia>=54&&c.ven>=0.03)).sort((a,b)=>b.eff-a.eff).slice(0,9).map(c=>'x '+(c.N&&c.N!=='OK'?c.N:c.V)+' '+ln(c));
-  const hdr=`v2 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | c=efectiva min=100/cuota+2 r=lado elegido local·visita`;
-  return [hdr,...N,...V,...near].join('\n');
+  /* PRUEBA 1T (Notion 01 §00.H): solo Eredivisie, Eerste Divisie y Eliteserien */
+  const P1T=(()=>{ if(!/eredivisie|eerste|keuken|eliteserien/i.test((J.liga&&J.liga.Snm)||'')) return null; const c=cand.find(x=>x.label==='Goles 1T'&&x.side==='Más'&&x.lineTxt==='0.5'); if(!c) return 'P1T sin cuota de 1T Más 0.5';
+    const need=100/c.pr+3, w=[]; if(c.pr<1.30||c.pr>1.55) w.push('cuota');
+    if(!LG) w.push('sin datos de equipo: tasas de FootyStats a mano'); else { const lr=LG.perfil.t1_mas05, h=EH.C, a=EA.F; if(lr<need) w.push('liga'+lr); if(h.pj<6||a.pj<6) w.push('pj<6'); if(h.t1_mas05<need) w.push('local'+h.t1_mas05); if(a.t1_mas05<need) w.push('visita'+a.t1_mas05);
+      const z=u=>u.slice(0,5).filter(x=>x[4]===0).length; if(z(EH.ultimos)>=3) w.push('rachaL'); if(z(EA.ultimos)>=3) w.push('rachaV'); }
+    return `P1T ${w.length?w.join(','):'OK'} @${c.pr} min${f(need)} | liga ${LG?LG.perfil.t1_mas05:'-'} | local en casa ${EH?EH.C.t1_mas05+' (n'+EH.C.pj+')':'-'} | visita fuera ${EA?EA.F.t1_mas05+' (n'+EA.F.pj+')':'-'}`; })();
+  /* ficha del partido para la app (columna "Ficha"): últimos 6 de cada equipo + temporada en casa/fuera + árbitro + liga */
+  const sm=x=>x?{pj:x.pj,tf:x.tarj_f,tc:x.tarj_c,cf:x.cor_f,cc:x.cor_c,ff:x.fal_f,fc:x.fal_c,t1:x.t1_mas05,gf:x.gf,gc:x.gc}:null;
+  const fx=(R,k)=>R.slice(0,k).map(r=>[r.f,r.v,r.r,r.g.join('-'),r.cards.join('-'),r.cor.join('-'),r.fal.join('-'),r.shots.join('-')]);
+  const mkF=k=>JSON.stringify({v:1,lg:LG?LG.nombre:((J.liga&&J.liga.Snm)||''),act:S&&S.actualizado||null,L:{n:J.local.team,u:fx(RH,k),s:sm(EH&&EH.C)},V:{n:J.visita.team,u:fx(RA,k),s:sm(EA&&EA.F)},arb:ARB?{n:ARB.n,t:ARB.tarjetas,pj:ARB.pj,m45:(ARB.tarjetas_mas||{})['4.5']}:(window.__arb?{n:String(window.__arb)}:null),lgp:LG?{t:LG.perfil.tarjetas,c:LG.perfil.corners,t1:LG.perfil.t1_mas05,g:LG.perfil.goles}:null});
+  let FI=mkF(6); if(FI.length>1900) FI=mkF(5); if(FI.length>1900) FI=mkF(4); window.__ficha=FI;
+  const hdr=`v3 | ${J.partido} | ${J.evento.inicioLima} | xG ${xh}-${xa} 1X2 ${G.p1}/${G.pX}/${G.p2} | L ${J.local.forma} ppp${J.local.puntosPorPartido} desc${J.local.diasDescanso} | V ${J.visita.forma} ppp${J.visita.puntosPorPartido} desc${J.visita.diasDescanso} | hist ${RH.length}/${RA.length} | mk ${JSON.stringify(cnt)} | temporada ${LG?LG.cd+' '+EH.nom+'(casa n'+EH.C.pj+')/'+EA.nom+'(fuera n'+EA.F.pj+')':'sin datos'} | árbitro ${ARB?ARB.n+' '+ARB.tarjetas+'/p n'+ARB.pj:(window.__arb?String(window.__arb)+' sin historial':'desconocido')} | ficha ${FI.length} car. en window.__ficha | c=efectiva min=100/cuota+2 r=lado elegido local·visita`;
+  return [hdr,...N,...V,...(P1T?[P1T]:[]),...near].join('\n');
 }
