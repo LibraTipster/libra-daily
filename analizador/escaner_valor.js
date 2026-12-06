@@ -11,7 +11,12 @@
        (desde betano.pe no se puede pedir por CORS). EV = cuota Betano × prob. justa − 1.
    Uso (pestaña de betano.pe, javascript_tool):
      eval(localStorage.getItem('cytcode')); eval(localStorage.getItem('escanercode'));
-     window.__esc=(function(){
+     window.__esc=null; window.__escanear({desde:'AAAA-MM-DD', dias:2}).then(x=>{window.__esc=x}); 'started'
+     Se lee window.__esc (texto) unos 60–120 s después; window.__escJ trae la lista.
+   No escribe nada. Cada candidato sigue el ciclo normal (FICHA, bajas, árbitro, Crítico) antes de ser fila.
+   Banderas: "SOSPECHOSO" si la ventaja pasa de +10 (el mercado suele saber algo: derbi, árbitro, bajas);
+   "muestra chica" si un equipo tiene menos de 4 partidos en su condición (se exige +3 más). */
+(function(){
 const LIGAS = {
   E0:'/sport/futbol/inglaterra/premier-league/1/', E1:'/sport/futbol/inglaterra/championship/2/',
   SP1:'/sport/futbol/espana/laliga/5/', SP2:'/sport/futbol/espana/segunda-division/10000/',
