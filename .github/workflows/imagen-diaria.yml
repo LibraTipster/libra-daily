@@ -2,7 +2,11 @@ name: Imagen diaria Libra
 
 on:
   schedule:
-    - cron: "30 1 * * *"   # 01:30 UTC = 20:30 hora de Lima (despues de las corridas de la tarde que descartan picks)
+    # 01:30 UTC = 20:30 hora de Lima (despues de las corridas de la tarde que descartan picks).
+    # Dos intentos de respaldo porque GitHub a veces retrasa o pierde una corrida programada.
+    - cron: "30 1 * * *"
+    - cron: "47 2 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -12,21 +16,55 @@ on:
         description: "Fecha AAAA-MM-DD (vacío = mañana en Lima)"
         default: ""
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   enviar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Comprobar horario y si ya se envio
+        id: guard
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # La imagen es de los picks de MAÑANA: solo se envia de 8 PM a 11:59 PM Lima (01:00-04:59 UTC).
+          # Una corrida retrasada por GitHub (madrugada o dia) NO debe publicarla.
+          hora=$(TZ=America/Lima date +%H); hora=$((10#$hora))
+          saltar=no
+          if [ "$hora" -lt 20 ]; then
+            echo "Fuera de horario (${hora} h Lima): se omite este intento."
+            saltar=si
+          else
+            desde="$(date -u +%F)T01:00:00Z"
+            ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/imagen-diaria.yml/runs" -f status=success -f event=schedule -f created=">=$desde" -f per_page=20 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
+            for id in $ids; do
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Generar y enviar" and .conclusion=="success")] | length' 2>/dev/null) || n=0
+              if [ "$n" -gt 0 ] 2>/dev/null; then
+                saltar=si
+                echo "Hoy ya se envio (corrida $id): se omite este intento."
+                break
+              fi
+            done
+          fi
+          echo "saltar=$saltar" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.saltar != 'si'
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.saltar != 'si'
         with:
           python-version: "3.12"
       - name: Instalar navegador y fuentes
+        if: steps.guard.outputs.saltar != 'si'
         run: |
           pip install playwright
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
       - name: Generar y enviar
+        if: steps.guard.outputs.saltar != 'si'
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
@@ -36,7 +74,7 @@ jobs:
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
         run: python send_daily.py
       - name: Guardar la imagen
-        if: always()
+        if: always() && steps.guard.outputs.saltar != 'si'
         uses: actions/upload-artifact@v4
         with:
           name: libra_diaria
