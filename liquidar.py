@@ -643,8 +643,12 @@ def liquidar_tickets():
 def main():
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
+    # 06/12/2026: tambien se liquidan las filas de la pestana Pruebas (Descartada con Argumento "PRUEBA..." o "SOMBRA..."),
+    # para que cada modelo en prueba tenga su record real. Las de Basquet las liquida la tarea NBA sombra.
     flt = {"and": [{"property": "Resultado", "select": {"equals": "Pendiente"}},
-                   {"property": "Decisión", "select": {"does_not_equal": "Descartada"}},
+                   {"or": [{"property": "Decisión", "select": {"does_not_equal": "Descartada"}},
+                           {"property": "Argumento", "rich_text": {"starts_with": "PRUEBA"}},
+                           {"property": "Argumento", "rich_text": {"starts_with": "SOMBRA"}}]},
                    {"property": "Fecha", "date": {"on_or_before": today.isoformat()}},
                    {"property": "Fecha", "date": {"on_or_after": lo}}]}
     pages = query_all(PROP_DS, flt)
