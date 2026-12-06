@@ -26,6 +26,9 @@ on:
       target_date:
         description: "Fecha AAAA-MM-DD (vacio = hoy en Lima)"
         default: ""
+      hora_exacta:
+        description: "HH:MM Lima. Vacio = enviar de inmediato. Con hora, espera hasta esa hora exacta antes de enviar"
+        default: ""
 
 permissions:
   actions: read
@@ -76,6 +79,21 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
+      - name: Esperar la hora exacta
+        if: github.event_name == 'workflow_dispatch' && inputs.hora_exacta != ''
+        env:
+          HORA: ${{ inputs.hora_exacta }}
+        run: |
+          # Todo ya esta instalado y listo: se espera hasta la hora exacta (Lima) y recien ahi se genera y envia.
+          objetivo=$(TZ=America/Lima date -d "today ${HORA}" +%s)
+          ahora=$(date +%s)
+          espera=$((objetivo - ahora))
+          if [ "$espera" -gt 0 ] && [ "$espera" -lt 1800 ]; then
+            echo "Esperando ${espera} s hasta las ${HORA} (Lima)"
+            sleep "$espera"
+          else
+            echo "Sin espera (faltan ${espera} s)"
+          fi
       - name: Generar y enviar
         if: steps.guard.outputs.saltar != 'si'
         env:
