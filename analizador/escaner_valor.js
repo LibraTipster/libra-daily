@@ -13,6 +13,7 @@
      eval(localStorage.getItem('cytcode')); eval(localStorage.getItem('escanercode'));
      window.__esc=null; window.__escanear({desde:'AAAA-MM-DD', dias:2}).then(x=>{window.__esc=x}); 'started'
      Se lee window.__esc (texto) unos 60–120 s después; window.__escJ trae la lista.
+   Solo propone las celdas que sí del punto 33 de Notion 01 (CELDAS, abajo); las demás salen en AVISOS como "FUERA DE CELDA".
    No escribe nada. Cada candidato sigue el ciclo normal (FICHA, bajas, árbitro, Crítico) antes de ser fila.
    Banderas: "SOSPECHOSO" si la ventaja pasa de +10 (el mercado suele saber algo: derbi, árbitro, bajas);
    "muestra chica" si un equipo tiene menos de 4 partidos en su condición (se exige +3 más). */
@@ -43,11 +44,15 @@ function mediana(ls, code){ // línea donde el mercado está más cerca de 50/50
   let best=null; for (const L in by){ const x=by[L]; if (x.o&&x.u){ const po=(1/x.o)/(1/x.o+1/x.u); if(!best||Math.abs(po-0.5)<Math.abs(best.po/100-0.5)) best={L:+L,po:100*po}; } }
   return best;
 }
+// Celdas que sí del punto 33 de Notion 01 (06/12): fuera de ellas el candidato se lista aparte y no se propone.
+const CELDAS = {'TC|Más':['B1','E1','N1','E0'], 'TC|Menos':['SC0','I1','T1','SP1'], 'HC|Más':'*', 'AC|Más':['E1','P1'], 'Y|Más':['SP2','SP1'], 'Y|Menos':['D2','F1','I1']};
+const LINEAS_CELDA = {'HC|Más':[2.5,3.5], 'AC|Más':[1.5,2.5]};
+const celdaOk = (cel, lg, m, d, L) => { const k=m+'|'+d, v=cel[k]; if(!v || (v!=='*' && !v.includes(lg))) return false; const ls=LINEAS_CELDA[k]; return !ls || ls.includes(+L); };
 window.__escanear = async function(o){
-  o = Object.assign({dias:2, min:1.22, max:2.10, ventajaCYT:3, evMin:0.01, ligas:Object.keys(LIGAS)}, o||{});
+  o = Object.assign({dias:2, min:1.22, max:2.10, ventajaCYT:3, evMin:0.01, ligas:Object.keys(LIGAS), celdas:CELDAS}, o||{});
   if (typeof window.__cyt !== 'function') return 'FALTA CYT: eval(localStorage.getItem("cytcode")) primero';
   const [Y,M,D] = o.desde.split('-').map(Number); const t0=Date.UTC(Y,M-1,D,5,0,0), t1=t0+o.dias*86400000;
-  const filas=[], cand=[], log=[], sesgo={TC:[],Y:[]}; let nEv=0;
+  const filas=[], cand=[], fuera=[], log=[], sesgo={TC:[],Y:[]}; let nEv=0;
   const lee = txt => { const r={}; txt.split('\n').slice(1).forEach(row=>{ const m=row.match(/^(TC|HC|AC|Y) (Más|Menos) ([\d.]+)(?: @([\d.]+))?: P ([\d.]+).*P_aj ([\d.]+)/); if(m) r[m[1]+'|'+m[2]+'|'+m[3]+'|'+(m[4]||'')]={p:+m[5],paj:+m[6]}; }); return r; };
   for (const lg of o.ligas){
     let evs=[];
@@ -103,14 +108,16 @@ window.__escanear = async function(o){
       const x=f.r[l.m+'|'+l.d+'|'+l.L+'|'+l.c]; if(!x) continue;
       const s = sz[l.m==='Y'?'Y':'TC']; const paj = x.paj + (l.d==='Más' ? -s : s);
       const ven=paj-100/l.c, exig=o.ventajaCYT+(f.chica?3:0)+(l.c>=1.40?1:0);
-      if (ven>=exig) cand.push(Object.assign({}, f.base, {tipo:'CYT', mercado:l.m+' '+l.d+' '+l.L, cuota:l.c, prob:+paj.toFixed(1), ventaja:+ven.toFixed(1), seccion:l.c>=1.40?'Valor':'Normal',
+      if (ven>=exig) (celdaOk(o.celdas, f.base.lg, l.m, l.d, l.L) ? cand : fuera).push(Object.assign({}, f.base, {tipo:'CYT', mercado:l.m+' '+l.d+' '+l.L, cuota:l.c, prob:+paj.toFixed(1), ventaja:+ven.toFixed(1), seccion:l.c>=1.40?'Valor':'Normal',
         nota:[f.chica?'muestra chica':'', s?('sesgo '+(l.m==='Y'?'Y':'TC')+' '+s.toFixed(1)+' descontado'):'', ven>10?'SOSPECHOSO: revisar árbitro, derbi y bajas':''].filter(Boolean).join('; ')}));
     }
   }
   cand.sort((a,b)=>b.ventaja-a.ventaja);
-  window.__escJ=cand; window.__escLog=log;
+  fuera.sort((a,b)=>b.ventaja-a.ventaja);
+  window.__escJ=cand; window.__escFuera=fuera; window.__escLog=log;
+  if (fuera.length) log.unshift('FUERA DE CELDA p33, no se proponen ('+fuera.length+'): '+fuera.map(c=>c.partido+' '+c.mercado+' @'+c.cuota+' +'+c.ventaja).join(', '));
   const avg=v=>v.length?(v.reduce((s,x)=>s+x,0)/v.length).toFixed(1):'s/d';
-  const head='ESCANER v1.1 | '+o.desde+' +'+o.dias+'d | partidos '+nEv+' | candidatos '+cand.length+' | sesgo CYT: córners '+avg(sesgo.TC)+' (n '+sesgo.TC.length+'), tarjetas '+avg(sesgo.Y)+' (n '+sesgo.Y.length+') | Pinnacle '+((window.__pin||[]).length)+' partidos';
+  const head='ESCANER v1.1 (celdas p33) | '+o.desde+' +'+o.dias+'d | partidos '+nEv+' | candidatos '+cand.length+' | fuera de celda '+fuera.length+' | sesgo CYT: córners '+avg(sesgo.TC)+' (n '+sesgo.TC.length+'), tarjetas '+avg(sesgo.Y)+' (n '+sesgo.Y.length+') | Pinnacle '+((window.__pin||[]).length)+' partidos';
   return [head].concat(cand.map(c=>[c.fecha,c.lg,c.partido,c.tipo,c.mercado,'@'+c.cuota,'P '+c.prob,(c.tipo==='CYT'?'ventaja +'+c.ventaja+' pts':'EV +'+c.ventaja+' %'),c.seccion,c.nota].join(' | '))).concat(log.length?['AVISOS ('+log.length+'): '+log.slice(0,12).join(' ; ')]:[]).join('\n');
 };
 })();
