@@ -22,6 +22,7 @@ OUT = os.environ.get("OUT", os.path.join(os.path.dirname(os.path.abspath(__file_
 LIGAS = {
     "E0": "Premier League", "SP1": "LaLiga", "SP2": "LaLiga 2", "D1": "Bundesliga", "I1": "Serie A",
     "F1": "Ligue 1", "N1": "Eredivisie", "P1": "Primeira Liga", "T1": "Super Lig",
+    "E1": "Championship", "D2": "2. Bundesliga", "SC0": "Premiership Escocia", "B1": "Pro League Bélgica", "G1": "Super League Grecia",
 }
 URL = "https://www.football-data.co.uk/mmz4281/{t}/{c}.csv"
 ULTIMOS = 10
