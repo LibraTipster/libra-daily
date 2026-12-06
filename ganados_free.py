@@ -401,7 +401,11 @@ def main():
     if destino == "revisar":
         revisar()
         return
-    target = os.environ.get("TARGET_DATE") or lima_today().isoformat()
+    # Dia del boleto = (ahora en Lima - 12 h): un intento tardio de madrugada (GitHub retrasa los cron)
+    # sigue enviando el boleto del dia anterior y no el de "hoy" vacio.
+    from datetime import datetime, timedelta, timezone
+    _ahora_lima = datetime.now(timezone.utc) - timedelta(hours=5)
+    target = os.environ.get("TARGET_DATE") or (_ahora_lima - timedelta(hours=12)).date().isoformat()
     if os.environ.get("SAMPLE") == "1":
         ganados = [
             {"partido": "Roma vs Lazio", "seleccion": "Menos de 3.5 goles", "liga": "Serie A", "hora": "11:00AM", "deporte": "Fútbol", "seccion": "Normal", "fuego": True, "cuota": 1.25},
