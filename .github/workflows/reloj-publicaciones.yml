@@ -1,0 +1,55 @@
+name: Reloj de publicaciones (hora exacta)
+
+# GitHub no garantiza la hora de los cron: pueden salir horas tarde. Este "reloj" arranca por la tarde
+# (14:13-19:43 Lima), se queda esperando y, unos minutos antes de la hora exacta, lanza el workflow
+# correspondiente con la hora exacta (ese workflow prepara todo y envia en el segundo indicado):
+#   - Ganados del dia al Free: 20:00 Lima
+#   - Imagen diaria del Premium: 20:30 Lima
+# Si ningun arranque de la tarde llega, quedan los intentos de respaldo de cada workflow (con su filtro de horario).
+on:
+  schedule:
+    - cron: "13,43 19-23 * * *"
+    - cron: "13 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: reloj-publicaciones
+  cancel-in-progress: false
+
+jobs:
+  reloj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Esperar la hora y lanzar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ADELANTO=240   # segundos antes de la hora exacta: tiempo que tarda el workflow en instalarse
+          lanzar() {
+            hora="$1"; archivo="$2"; shift 2
+            objetivo=$(TZ=America/Lima date -d "today ${hora}" +%s)
+            ahora=$(date +%s)
+            falta=$((objetivo - ahora))
+            if [ "$falta" -le 30 ]; then
+              echo "${hora} Lima: ya paso o falta muy poco (${falta} s); lo cubren los respaldos."
+              return 0
+            fi
+            if [ "$falta" -gt 20000 ]; then
+              echo "${hora} Lima: falta demasiado (${falta} s); lo cubren los respaldos."
+              return 0
+            fi
+            espera=$((falta - ADELANTO))
+            if [ "$espera" -gt 0 ]; then
+              echo "Esperando ${espera} s para lanzar ${archivo} (hora exacta ${hora} Lima)"
+              sleep "$espera"
+            fi
+            echo "Lanzando ${archivo} con hora exacta ${hora} Lima"
+            gh workflow run "$archivo" --repo "$GITHUB_REPOSITORY" "$@" -f hora_exacta="${hora}"
+          }
+          lanzar "20:00" ganados-free.yml -f destino=free -f dry_run=0
+          lanzar "20:30" imagen-diaria.yml -f dry_run=0
