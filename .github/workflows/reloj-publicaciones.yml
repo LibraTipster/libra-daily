@@ -1,7 +1,7 @@
 name: Reloj de publicaciones (hora exacta)
 
 # GitHub no garantiza la hora de los cron: pueden salir horas tarde. Este "reloj" arranca por la tarde
-# (14:13-19:43 Lima), se queda esperando y, unos minutos antes de la hora exacta, lanza el workflow
+# (14:13-19:13 Lima), se queda esperando y, unos minutos antes de la hora exacta, lanza el workflow
 # correspondiente con la hora exacta (ese workflow prepara todo y envia en el segundo indicado):
 #   - Ganados del dia al Free: 20:00 Lima
 #   - Imagen diaria del Premium: 20:30 Lima
@@ -16,10 +16,6 @@ permissions:
   actions: write
   contents: read
 
-concurrency:
-  group: reloj-publicaciones
-  cancel-in-progress: false
-
 jobs:
   reloj:
     runs-on: ubuntu-latest
@@ -29,6 +25,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Un solo reloj a la vez: si ya hay otro en espera, este termina (evita envios duplicados)
+          otros=$(gh run list --workflow reloj-publicaciones.yml --repo "$GITHUB_REPOSITORY" --status in_progress --json databaseId --jq ".[].databaseId" | grep -vx "$GITHUB_RUN_ID" | wc -l)
+          if [ "$otros" -gt 0 ]; then
+            echo "Ya hay otro reloj activo; este termina."
+            exit 0
+          fi
           ADELANTO=240   # segundos antes de la hora exacta: tiempo que tarda el workflow en instalarse
           lanzar() {
             hora="$1"; archivo="$2"; shift 2
