@@ -2,7 +2,7 @@ name: Ganados del dia al Free
 
 on:
   # Envio automatico diario. GitHub a veces no ejecuta un cron (paso el 03/12 a las 8 PM Lima), asi que hay
-  # 5 intentos escalonados entre 8:07 y 10:07 PM Lima (01:07-03:07 UTC), en minutos sueltos (no en punto,
+  # 10 intentos escalonados entre 8:07 PM y 6:47 AM Lima (01:07-11:47 UTC), en minutos sueltos (no en punto,
   # que es cuando GitHub se satura). El primero que envie marca el dia y los demas no repiten.
   schedule:
     - cron: "7 1 * * *"
@@ -10,6 +10,11 @@ on:
     - cron: "7 2 * * *"
     - cron: "37 2 * * *"
     - cron: "7 3 * * *"
+    - cron: "23 4 * * *"
+    - cron: "41 5 * * *"
+    - cron: "13 7 * * *"
+    - cron: "29 9 * * *"
+    - cron: "47 11 * * *"
   workflow_dispatch:
     inputs:
       destino:
@@ -37,8 +42,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          hoy=$(TZ=America/Lima date +%F)
-          desde="${hoy}T05:00:00Z"
+          # dia del boleto = (ahora Lima - 12 h); la ventana empieza a las 12:00 Lima de ese dia (17:00Z)
+          hoy=$(date -u -d '-17 hours' +%F)
+          desde="${hoy}T17:00:00Z"
           saltar=no
           ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ganados-free.yml/runs" -f status=success -f created=">=$desde" -f per_page=50 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
           for id in $ids; do
