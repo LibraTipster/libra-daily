@@ -2,7 +2,7 @@ name: Ganados del dia al Free
 
 on:
   # Envio automatico diario. GitHub a veces no ejecuta un cron (paso el 03/12 a las 8 PM Lima), asi que hay
-  # 10 intentos escalonados entre 8:07 PM y 6:47 AM Lima (01:07-11:47 UTC), en minutos sueltos (no en punto,
+  # 10 intentos escalonados entre 8:07 PM y 6:47 AM Lima (01:07-11:47 UTC); solo envia de 8 PM a 5:59 AM Lima, en minutos sueltos (no en punto,
   # que es cuando GitHub se satura). El primero que envie marca el dia y los demas no repiten.
   schedule:
     - cron: "7 1 * * *"
@@ -42,6 +42,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Solo se envia de 8 PM a 5:59 AM Lima. GitHub a veces retrasa horas una corrida programada;
+          # una corrida que llega de dia (6 AM-7:59 PM) NO debe publicar un boleto a medias.
+          hora=$(TZ=America/Lima date +%H); hora=$((10#$hora))
+          if [ "$hora" -ge 6 ] && [ "$hora" -lt 20 ]; then
+            echo "Fuera de horario (${hora} h Lima): se omite este intento."
+            echo "saltar=si" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # dia del boleto = (ahora Lima - 12 h); la ventana empieza a las 12:00 Lima de ese dia (17:00Z)
           hoy=$(date -u -d '-17 hours' +%F)
           desde="${hoy}T17:00:00Z"
