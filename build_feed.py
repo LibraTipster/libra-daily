@@ -61,9 +61,9 @@ def compuerta(rows):
     for r in rows:
         ver = r.pop("Veredicto crítico", None)
         creado = r.pop("_creado", None)
-        if ver == "Rechazado":
+        if ver in ("Rechazado", "Aprobado con reserva"):  # 05/12 noche (Notion 01 §00.H punto 31): solo "Aprobado" se publica
             continue
-        r["Crítico"] = ver if ver in ("Aprobado", "Aprobado con reserva") else ""
+        r["Crítico"] = ver if ver == "Aprobado" else ""
         if not ver:
             try:
                 edad = (ahora - dt.datetime.fromisoformat(creado.replace("Z", "+00:00"))).total_seconds() / 3600
