@@ -617,16 +617,30 @@ def liquidar_tickets():
         titulo = txt(pr.get("Ticket"))
         partido, _, seleccion = titulo.partition(" \u2014 ")
         fecha = txt(pr.get("Fecha"))
-        if " + " in titulo or not seleccion or not fecha:
+        if not fecha or not titulo:
             quedan += 1
-            log(f"  \u00b7 ticket pendiente: ...{pg['id'][-6:]} \u2192 combinado o formato no reconocido (se marca a mano)")
             continue
-        p = {"id": pg["id"], "partido": partido.strip(), "seleccion": seleccion.strip(), "mercado": "", "deporte": "F\u00fatbol",
-             "fecha": fecha, "hora": ""}
-        try:
-            res, info = eval_football(p)
-        except Exception as e:
-            res, info = None, f"error: {e}"
+        # cada pata del ticket (simple o combinado con ' + ') se liquida con el mismo motor; el combinado pierde si una pata pierde
+        # y gana si todas ganan (patas Nulo se descartan). Si alguna pata no se puede verificar (p. ej. e-sports) queda a mano.
+        resultados, infos = [], []
+        for leg in [x for x in titulo.split(" + ") if x.strip()]:
+            lp, _, ls = leg.partition(" \u2014 ")
+            if not ls:
+                resultados.append(None); infos.append("formato no reconocido"); continue
+            p = {"id": pg["id"], "partido": lp.strip(), "seleccion": ls.strip(), "mercado": "", "deporte": "F\u00fatbol",
+                 "fecha": fecha, "hora": ""}
+            try:
+                r_, i_ = eval_football(p)
+            except Exception as e:
+                r_, i_ = None, f"error: {e}"
+            resultados.append(r_); infos.append(i_ or "")
+        if "Perdi\u00f3" in resultados:
+            res = "Perdi\u00f3"
+        elif resultados and all(r_ in ("Gan\u00f3", "Nulo") for r_ in resultados):
+            res = "Nulo" if all(r_ == "Nulo" for r_ in resultados) else "Gan\u00f3"
+        else:
+            res = None
+        info = " + ".join(i_ for i_ in infos if i_)[:1500]
         if res is None:
             quedan += 1
             if info != "no terminado": log(f"  \u00b7 ticket pendiente: ...{pg['id'][-6:]} \u2192 {info}")
