@@ -53,5 +53,7 @@ jobs:
             echo "Lanzando ${archivo} con hora exacta ${hora} Lima"
             gh workflow run "$archivo" --repo "$GITHUB_REPOSITORY" "$@" -f hora_exacta="${hora}"
           }
+          # liquida los tickets del dia justo antes del boleto (los combinados ya se liquidan solos)
+          gh workflow run liquidar.yml --repo "$GITHUB_REPOSITORY" || true
           lanzar "20:00" ganados-free.yml -f destino=free -f dry_run=0
           lanzar "20:30" imagen-diaria.yml -f dry_run=0
