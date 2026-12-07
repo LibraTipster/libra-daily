@@ -37,7 +37,7 @@ permissions:
 jobs:
   enviar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 230
     steps:
       - name: Comprobar si hoy ya se envio
         id: guard
@@ -102,6 +102,8 @@ jobs:
           DESTINO: ${{ github.event_name == 'workflow_dispatch' && inputs.destino || 'free' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
+          # con hora exacta (lo lanza el reloj) espera a que se liquiden los tickets del Premium antes de enviar
+          ESPERAR_MIN: ${{ (github.event_name == 'workflow_dispatch' && inputs.hora_exacta != '') && '170' || '0' }}
         run: python ganados_free.py
       - name: Marcar enviado
         if: steps.guard.outputs.saltar != 'si' && hashFiles('enviado.flag') != ''
