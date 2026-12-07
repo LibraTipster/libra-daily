@@ -225,18 +225,24 @@ def fetch_tickets(target):
 
 
 def fetch_tipster(target):
-    """Picks propios de Alejandro (categoria Tipster de la app = Picks Libra, Origen = Mío): (ganados, perdidos, pendientes)."""
+    """Picks propios de Alejandro (categoria Tipster de la app = Picks Libra, Origen = Mío):
+    (lista de ganados para las tarjetas, n_perdidos, n_pendientes)."""
     body = {"page_size": 100,
             "filter": {"and": [
                 {"property": "Fecha", "date": {"equals": target}},
                 {"property": "Origen", "select": {"equals": "Mío"}},
             ]}}
-    g = pe = pd = 0
+    g, pe, pd = [], 0, 0
     while True:
         r = sd.http_json(f"https://api.notion.com/v1/data_sources/{MIS_DS}/query", body, _nhdr(), "POST")
         for pg in r["results"]:
-            res = sd.prop(pg["properties"], "Resultado") or "Pendiente"
-            if res == "Ganó": g += 1
+            pp = pg["properties"]
+            res = sd.prop(pp, "Resultado") or "Pendiente"
+            if res == "Ganó":
+                if sd.prop(pp, "Partido") and sd.prop(pp, "Selección"):
+                    g.append({"partido": sd.prop(pp, "Partido"), "seleccion": sd.prop(pp, "Selección"), "liga": sd.prop(pp, "Liga") or "",
+                              "hora": "", "deporte": sd.prop(pp, "Deporte") or "Fútbol", "seccion": "Normal", "fuego": False,
+                              "cuota": sd.prop(pp, "Cuota")})
             elif res == "Perdió": pe += 1
             elif res == "Pendiente": pd += 1
         if not r.get("has_more"):
@@ -498,27 +504,29 @@ def main():
             {"partido": "Emmen vs Utrecht", "seleccion": "Ambos equipos anotan", "liga": "KNVB Beker", "hora": "", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.48, "ticket": True},
             {"partido": "Lyngby vs Nordsjaelland", "seleccion": "Lyngby más de 0.5 goles", "liga": "Copa de Dinamarca", "hora": "", "deporte": "Fútbol", "seccion": "Normal", "fuego": False, "cuota": 1.47, "ticket": True},
         ] if os.environ.get("SAMPLE_TICKETS") == "1" else []
-        tipg, tipp, tippend = 4, 1, 0
+        tipg, tipp, tippend = [], 1, 0
         t_perd, t_nul, t_pend = (1 if tickets else 0), 0, []
     else:
         ganados, pendientes = fetch_ganados(target)
         tipg, tipp, tippend = fetch_tipster(target)
         tickets, t_perd, t_nul, t_pend = esperar_tickets(target)
+    ganados = ganados + tipg   # picks ganados de la app = sistema (Propuestas) + categoria Tipster
+    if t_pend and destino == "free":
+        # tickets del Premium aun sin liquidar tras la espera: no se afirma ningun conteo de tickets (saldria con menos
+        # ganados de los reales). El boleto sale solo con los picks y se avisa en el canal de trabajo.
+        print(f"::warning::{len(t_pend)} tickets del Premium sin liquidar: el boleto sale solo con picks.")
+        if os.environ.get("DRY_RUN") != "1":
+            lista = "\n".join("• " + x["partido"][:90] for x in t_pend[:12])
+            tg_call("sendMessage", {"chat_id": PRUEBA_CHAT, "text": f"⚠️ El boleto del Free salió solo con picks: faltaban {len(t_pend)} tickets del Premium por liquidar (Tickets Libra).\n{lista}"})
+        tickets, t_perd = [], 0
     n_t = len(tickets)
     t_total = n_t + t_perd
-    n_picks_app = len(ganados) + tipg
+    n_picks_app = len(ganados)
     total = n_picks_app + n_t
     minimo = int(os.environ.get("MIN_GANADOS") or "1")
     pend = len(pendientes) + tippend
-    print(f"Fecha {target}: {len(ganados)} picks del sistema + {tipg} Tipster ganados, {n_t} de {t_total} tickets del Premium ganados "
+    print(f"Fecha {target}: {len(ganados)} picks ganados (sistema + Tipster), {n_t} de {t_total} tickets del Premium ganados "
           f"({len(t_pend)} sin liquidar), {pend} picks pendientes (minimo para enviar: {minimo}).")
-    if t_pend and destino == "free":
-        # nunca se publica un boleto con tickets del Premium sin liquidar: saldria con menos ganados de los reales
-        print("::warning::Hay tickets del Premium sin liquidar: no se envia. Un intento posterior lo reintenta.")
-        if os.environ.get("DRY_RUN") != "1":
-            lista = "\n".join("• " + x["partido"][:90] for x in t_pend[:12])
-            tg_call("sendMessage", {"chat_id": PRUEBA_CHAT, "text": f"⏸ No envié el boleto del Free: faltan {len(t_pend)} tickets del Premium por liquidar (Tickets Libra).\n{lista}"})
-        return
     if total < minimo:
         print("No hay ganados suficientes hoy: no se envia nada.")
         return
