@@ -704,7 +704,7 @@ const VIEW_PROPS = 'view://3f1f13b8-700e-81b4-bba4-000c1f92e7bd', VIEW_PICKS = '
 /* Panel de acierto de tickets: APAGADO (06/12). La base Tickets Libra está incompleta (el bot no convierte el Inbox de Telegram
    en tickets desde el 05/11) y mostraría cifras falsas. Encender solo cuando la base esté completa y verificada con Alejandro. */
 const TK_PUBLIC = false;
-const LION = window.__LION, WORD = window.__WORD, STATS = null;
+const LION = window.__LION, WORD = window.__WORD, STATS = window.__STATS || null;
 const SPORTS = ['Fútbol', 'Tenis', 'E-sports', 'Básquet'];
 const DAYS_BACK = 2, DAYS_FWD = 3, OPINION_AT = '12:30 AM';
 /* Revisiones del Crítico Libra (hora Lima, desde 07/12): un pick se publica cuando lo aprueba. Si cambia el horario de la tarea 3, cambiar aquí. */
@@ -998,7 +998,7 @@ function score(r){
 }
 
 /* ---------- estado ---------- */
-const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['para-mi', 'Para mí'], ['mis-picks', 'Tipster'], ['capital', 'Capital']];
+const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['para-mi', 'Para mí'], ['mis-picks', 'Tipster'], ['capital', 'Capital'], ['rendimiento', 'Rendimiento'], ['pruebas', 'Pruebas']];
 /* en la barra de abajo del celular caben 7 secciones solo con nombres cortos */
 const TAB_SHORT = { combinadas: 'Combinar', rendimiento: 'Acierto' };
 const TAB_ALIAS = { valor: 'picks', tipster: 'mis-picks' };
@@ -1199,7 +1199,7 @@ async function loadPru(force){
 function pruStatus(rows, s){
   const done = rows.filter(function(r){ return /Gan|Perd/.test(r.res); }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   const l10 = done.slice(0, 10).filter(function(r){ return /Perd/.test(r.res); }).length;
-  if(s.done >= PRU_N) return s.rate != null && s.be != null && s.rate >= s.be + 2 ? ['ok', 'Lista para graduar (falta tu OK)'] : ['no', 'No supera el equilibrio + 2'];
+  if(s.done >= PRU_N) return s.rate != null && s.be != null && s.rate >= s.be + 2 ? ['ok', 'Lista para graduar'] : ['no', 'No supera el equilibrio + 2'];
   if(l10 >= 4) return ['no', 'Revisar: ' + l10 + ' fallos en los primeros 10'];
   return [s.done ? 'rv' : 'wt', 'Midiendo · ' + s.done + ' de ' + PRU_N];
 }
@@ -1220,13 +1220,13 @@ function vPru(){
   if(state.pruBusy && !state.pru.length) return head + '<div class="skel"></div><div class="skel"></div>';
   const err = state.pruErr ? '<div class="note err">' + esc(errMsg(state.pruErr)) + '</div>' : '';
   const all = state.pru;
-  if(!all.length) return head + err + '<div class="empty"><b>Aún no hay picks en prueba.</b><br>Desde el 07/12 la corrida de Betano escribe aquí las tendencias de 1.22–1.29, las de 1.56–2.00 y los mercados en prueba; la tarea NBA escribe sus picks sombra a las 11:10.</div>';
+  if(!all.length) return head + err + '<div class="empty"><b>Aún no hay picks en prueba.</b><br>Aquí aparecen los modelos que se miden con resultado real antes de publicarse.</div>';
   const by = {};
   all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); });
   const models = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length || a.localeCompare(b, 'es'); });
   if(state.pMod !== 'all' && !by[state.pMod]) state.pMod = 'all';
   const tot = tkStats(all);
-  let html = head + err + '<p class="note">Cada modelo se mide hasta ' + PRU_N + ' picks resueltos. Pasa a publicarse solo si acierta al menos 2 puntos por encima del equilibrio y tú das el OK. Con 4 fallos en los primeros 10 se revisa qué factor falló.</p>' +
+  let html = head + err + '<p class="note">Cada modelo se mide hasta ' + PRU_N + ' picks resueltos. Pasa a publicarse solo si acierta al menos 2 puntos por encima del equilibrio y se aprueba. Con 4 fallos en los primeros 10 se revisa qué factor falló.</p>' +
     '<dl class="kpis k3"><div><dt>Picks en prueba</dt><dd class="n">' + tot.n + '<small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</small></dd></div>' +
     '<div><dt>Resueltos</dt><dd class="n">' + tot.done + '<small>' + tot.w + ' G · ' + tot.l + ' P</small></dd></div>' +
     '<div><dt>Pendientes</dt><dd class="n">' + tot.pend + '</dd></div></dl>';
@@ -1266,7 +1266,7 @@ function vPru(){
         const hr = r.h.min === 99999 ? (r.hour || '') : r.h.label + ' ' + r.h.ap;
         return '<details class="pq"><summary><span class="pq-ic">' + mkIcon(r.market, r.sport, r.sel) + '</span><span class="pq-t"><b>' + esc(r.sel) + '</b><small>' + (hr ? '<span class="pq-hr">' + esc(hr) + '</span> · ' : '') + esc(r.match) + ' · ' + esc(r.lg === 'Champions League' || !r.league ? r.lg : r.league) + '</small><small class="pq-m">' + esc(r.model) + '</small></span>' +
           '<span class="pq-o">' + (r.odds ? '@' + f2(r.odds) : '—') + '<span class="tag ' + c + '">' + esc(r.res) + '</span></span></summary>' +
-          '<div class="pq-b">' + (r.porque ? '<p>' + esc(r.porque) + '</p>' : '') + (r.arg ? '<p class="pq-a">' + esc(r.arg) + '</p>' : '') + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">Abrir en Notion</a>' : '') + '</div></details>';
+          '<div class="pq-b">' + (r.porque ? '<p>' + esc(r.porque) + '</p>' : '') + (r.arg ? '<p class="pq-a">' + esc(r.arg) + '</p>' : '') + '' + '</div></details>';
       }).join('');
   });
   html += (list.length > 200 ? '<p class="sub">Se muestran 200 de ' + list.length + '.</p>' : '') + '</section>';
@@ -1994,7 +1994,7 @@ function vCov(){
   if(state.covBusy && !state.cov.length) return '<div class="skel"></div><div class="skel"></div>';
   const err = state.covErr ? '<div class="note err">' + esc(errMsg(state.covErr)) + '</div>' : '';
   const rows = state.cov.filter(function(r){ return r.date === state.day; }).sort(function(a, b){ return (b.prio || 0) - (a.prio || 0) || a.liga.localeCompare(b.liga, 'es'); });
-  if(!rows.length) return err + '<div class="empty"><b>Sin registro de cobertura para este día.</b><br>La tarea de Betano deja una fila por liga de tu lista fija con cuántos partidos vio, cuántos revisó y por qué no salió pick.</div>';
+  if(!rows.length) return err + '<div class="empty"><b>Sin registro de cobertura para este día.</b><br>Aquí se ve, por liga, cuántos partidos se revisaron y por qué no salió pick.</div>';
   return err + '<div class="card" style="margin-top:12px">' + rows.map(function(r){
     const c = r.st === 'Revisada' ? 'ok' : r.st === 'Parcial' ? 'rv' : r.st === 'Sin partidos' ? 'wt' : 'no';
     return '<div class="cov"><b>' + LGF.html(r.liga, r.sport) + ' ' + esc(r.liga) + '</b><span class="tag ' + c + '">' + esc(r.st) + '</span><small>' + (r.prio != null ? 'prioridad ' + r.prio + ' · ' : '') + (r.n != null ? r.n + ' en Betano' : '') + (r.seen != null ? ' · ' + r.seen + ' revisados' : '') + ' · ' + (r.nor || 0) + ' normales · ' + (r.val || 0) + ' Valor' + (r.why ? '<br>' + esc(r.why) : '') + '</small></div>';
@@ -2015,7 +2015,7 @@ function render(){
   const side = selOn ? '<div class="scrim on" data-act="close" aria-hidden="true"></div><aside class="side on" aria-label="Ficha del pick">' + det + '</aside>' : '';
   const keep = app.querySelector('.side') ? app.querySelector('.side').scrollTop : 0;
   app.innerHTML = vSideNav() + '<div class="main-col">' + vTop() + '<main class="page"><div class="wrap"><div class="layout' + (selOn ? ' det-on' : '') + '"><div class="content">' + body +
-    '<footer class="foot"><p>Probabilidad conservadora de Libra (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
+    '<footer class="foot"><p>Probabilidad conservadora de Libra (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
   const sd = app.querySelector('.side'); if(sd && keep) sd.scrollTop = keep;
   document.body.classList.toggle('lock', selOn && !wide());
   if(fid){ const el = app.querySelector('[data-fid="' + fid.replace(/"/g, '') + '"]'); if(el && !el.disabled){ try{ el.focus({ preventScroll: true }); if(el.tagName === 'INPUT'){ const L = el.value.length; el.setSelectionRange(L, L); } }catch(e){} } }
@@ -2130,14 +2130,16 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     return JSON.parse(new TextDecoder().decode(pt));
   }
   /* build_feed.py publica el veredicto en "Crítico"; la app lo lee como "Veredicto crítico".
-     Vistas: Propuestas (props), Picks Libra (picks del Tipster) y Opiniones (ops). */
-  function rows(d){ return { props: (d.props || []).map(function(r){ var o = Object.assign({}, r); o['Veredicto crítico'] = r['Crítico'] || ''; return o; }), picks: d.picks || [], ops: d.ops || [] }; }
+     Vistas: Propuestas (props), Picks Libra (picks del Tipster), Opiniones (ops), Pruebas (pru) y Cobertura (cov);
+     las estadísticas de acierto (stats) van a window.__STATS antes de arrancar la app. */
+  function rows(d){ if(d.stats) window.__STATS = d.stats; return { props: (d.props || []).map(function(r){ var o = Object.assign({}, r); o['Veredicto crítico'] = r['Crítico'] || ''; return o; }), picks: d.picks || [], ops: d.ops || [], pru: d.pru || [], cov: d.cov || [] }; }
   async function load(fresh){
     if(!fresh && cache && Date.now() - at < 20000) return cache;
     await fetchBlob(); cache = rows(await open(pass)); at = Date.now();
     return cache;
   }
-  var VIEWS = { '3f1f13b8-700e-81b4-bba4-000c1f92e7bd': 'props', '3f1f13b8-700e-81d4-b0f6-000c2624e420': 'picks', '3f5f13b8-700e-814d-bb33-000c84721eab': 'ops' };
+  var VIEWS = { '3f1f13b8-700e-81b4-bba4-000c1f92e7bd': 'props', '3f1f13b8-700e-81d4-b0f6-000c2624e420': 'picks', '3f5f13b8-700e-814d-bb33-000c84721eab': 'ops',
+    '42ef13b8-700e-81fb-94d1-000ce25b7bcc': 'pru', '1589e71e-d858-42d6-9aca-37b3e8a54abb': 'cov' };
   window.__mcp = { callTool: async function(server, tool, args, opts){
     var v = String((args && args.data && args.data.view_url) || '').replace('view://', ''), k = VIEWS[v];
     return { payload: { results: k ? (await load(opts && opts.cache === false))[k] : [], has_more: false } };
