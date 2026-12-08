@@ -689,6 +689,31 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .gate button:disabled{opacity:.7;cursor:wait}
 .gate .err{min-height:20px;color:var(--neg);font-size:13.5px}
 .gate .err:empty{display:none}
+/* sin "Para mí": 6 pestañas abajo en el teléfono */
+.tabs-bot{grid-template-columns:repeat(6,1fr)}
+/* guía de la app */
+.ibtn.tour-btn{font:700 19px/1 var(--num);color:var(--gold2)}
+.ns-sync .tour-btn{margin-left:auto}
+.tour{position:fixed;inset:0;z-index:200}
+.tour.free{background:rgba(3,4,6,.74)}
+.tour-ring{position:fixed;border-radius:14px;box-shadow:0 0 0 2px var(--gold),0 0 0 200vmax rgba(3,4,6,.74);pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.tour.free .tour-ring{display:none}
+.tour-card{position:fixed;background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:16px 16px 12px;box-shadow:var(--sh);transition:top .25s ease,left .25s ease}
+.tour-n{margin:0;font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.tour-card h2{margin:4px 0 6px;font:700 23px/1.1 var(--num);letter-spacing:.02em;color:var(--tx)}
+.tour-d{margin:0;color:var(--mu);font-size:14.5px;line-height:1.5}
+.tour-d b{color:var(--tx);font-weight:600}
+.tour-b{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tour-b span{flex:1}
+.tour-b button{height:40px;border-radius:11px;padding:0 16px;font-weight:600;font-size:14px}
+.tour-b button[hidden]{display:none}
+.tour-b .tour-skip{color:var(--mu);padding:0 4px}
+.tour-b .tour-skip:hover{color:var(--tx)}
+.tour-b .tour-prev{border:1px solid var(--line2);background:var(--s2);color:var(--tx)}
+.tour-b .tour-next{background:var(--gold);color:var(--ink)}
+.tour-b .tour-next:hover{background:var(--gold2)}
+.tour-b button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tour-ring,.tour-card{transition:none}}
 </style>
 </head>
 <body>
@@ -998,10 +1023,10 @@ function score(r){
 }
 
 /* ---------- estado ---------- */
-const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['para-mi', 'Para mí'], ['mis-picks', 'Tipster'], ['capital', 'Capital'], ['rendimiento', 'Rendimiento'], ['pruebas', 'Pruebas']];
+const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['mis-picks', 'Tipster'], ['capital', 'Capital'], ['rendimiento', 'Rendimiento'], ['pruebas', 'Pruebas']];
 /* en la barra de abajo del celular caben 7 secciones solo con nombres cortos */
 const TAB_SHORT = { combinadas: 'Combinar', rendimiento: 'Acierto' };
-const TAB_ALIAS = { valor: 'picks', tipster: 'mis-picks' };
+const TAB_ALIAS = { valor: 'picks', tipster: 'mis-picks', 'para-mi': 'picks' };
 function hashTab(){ let h = location.hash.replace('#', ''); h = TAB_ALIAS[h] || h; return TABS.some(function(t){ return t[0] === h; }) ? h : null; }
 const state = {
   tab: hashTab() || TAB_ALIAS[store('tab')] || store('tab') || 'picks', sec: /^#valor/.test(location.hash) ? 'valor' : 'normal', fam: 'all', fVal: false,
@@ -1418,7 +1443,7 @@ function vSideNav(){
   }
   return '<aside class="nav-side" aria-label="Navegación"><div class="ns-brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster"><small>Libra Picks</small></div></div>' +
     '<p class="ns-cap">Secciones</p>' + vTabs('tabs-side') +
-    '<div class="ns-foot">' + slip + '<div class="ns-sync"><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="ns-refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><span>' + esc(cap1(stampText())) + '</span></div></div></aside>';
+    '<div class="ns-foot">' + slip + '<div class="ns-sync"><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="ns-refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><span>' + esc(cap1(stampText())) + '</span><button type="button" class="ibtn tour-btn" data-tour="1" data-fid="ns-tour" aria-label="Guía: qué es cada sección" title="Guía">?</button></div></div></aside>';
 }
 function stampText(){
   const busy = state.loading || state.mineBusy > 0 || state.covBusy > 0;
@@ -1428,7 +1453,7 @@ function stampText(){
 function vTop(){
   const busy = state.loading || state.mineBusy > 0;
   return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster"><small>Libra Picks · ' + esc(stampText()) + '</small></div></div>' +
-    vTabs('tabs-top') + '<button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button></div></header>';
+    vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button></div></header>';
 }
 function vDays(countFn){
   const t = todayLima();
@@ -1523,8 +1548,7 @@ function pickRow(p, withMatch){
     '<small><span class="pbar" style="--w:' + Math.max(0, Math.min(100, p.prob || 0)) + '%"></span><span class="n pv">' + pc(p.prob, 1) + '</span>' + esc(p.market || '') + '</small></span>' +
     '<span class="px"><span class="odds n' + (p.odds == null ? ' na' : '') + '">' + f2(p.odds) + '</span>' + evPill(p) + '</span></button>' +
     (statLines(p, 2) || meta.length ? '<div class="pk-f">' + statLines(p, 2) + (meta.length ? '<div class="pk-t">' + meta.join('') + '</div>' : '') + (rsv && p.critNote ? '<p class="pk-rn">' + esc(p.critNote) + '</p>' : '') + '</div>' : '') +
-    '<div class="pk-a"><button type="button" class="sbtn' + (inSlip ? ' on' : '') + '" data-act="slip" data-val="' + p.id + '" data-fid="s-' + p.id + '" aria-pressed="' + inSlip + '" aria-label="' + (inSlip ? 'Quitar del boleto' : 'Añadir al boleto') + '">' + svgI(inSlip ? 'check' : 'plus', 2.2) + '</button>' +
-    '<button type="button" class="fav" data-act="fav" data-val="' + p.id + '" data-fid="f-' + p.id + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Quitar de Para mí' : 'Guardar en Para mí') + '">' + svgI('star', 1.8).replace('fill="none"', '') + '</button></div></div>';
+    '<div class="pk-a"><button type="button" class="sbtn' + (inSlip ? ' on' : '') + '" data-act="slip" data-val="' + p.id + '" data-fid="s-' + p.id + '" aria-pressed="' + inSlip + '" aria-label="' + (inSlip ? 'Quitar del boleto' : 'Añadir al boleto') + '">' + svgI(inSlip ? 'check' : 'plus', 2.2) + '</button>' + '</div></div>';
 }
 /* agenda: partidos agrupados por hora, en orden. La hora va una sola vez por franja (riel a la izquierda en pantallas anchas,
    cabecera en el teléfono) y las tarjetas de esa franja van juntas, así la lista se lee de arriba abajo y nunca en zigzag */
@@ -1704,8 +1728,7 @@ function vDetail(){
   return '<div class="det">' + hero(r.match, chips) + '<div class="dbody">' + tabs +
     '<h3 class="psel">' + esc(r.sel) + '</h3><div class="pmeta"><span class="mi" style="width:24px;height:24px">' + mkIcon(r.market, r.sport, r.sel) + '</span>' + esc(r.market || 'Mercado') +
     ' <span class="tag ' + r.tier + '">' + (r.tier === 'alta' ? 'ALTA' : r.tier === 'valor' ? 'VALOR' : 'MEDIA') + '</span>' + (r.hot ? '<span class="fire">Destacado</span>' : '') + (r.res !== 'Pendiente' ? '<span class="tag ' + resCls(r.res) + '">' + esc(r.res) + (r.profit != null ? ' · ' + fmtU(r.profit) : '') + '</span>' : '') +
-    '<span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="chip" style="height:30px" data-act="slip" data-val="' + r.id + '" data-fid="ds-' + r.id + '" aria-pressed="' + (state.slip.indexOf(r.id) >= 0) + '">' + (state.slip.indexOf(r.id) >= 0 ? 'En el boleto' : '+ Boleto') + '</button>' +
-    '<button type="button" class="chip" style="height:30px" data-act="fav" data-val="' + r.id + '" data-fid="df-' + r.id + '" aria-pressed="' + fav + '">' + (fav ? 'En Para mí' : 'Guardar') + '</button></span></div>' +
+    '<span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="chip" style="height:30px" data-act="slip" data-val="' + r.id + '" data-fid="ds-' + r.id + '" aria-pressed="' + (state.slip.indexOf(r.id) >= 0) + '">' + (state.slip.indexOf(r.id) >= 0 ? 'En el boleto' : '+ Boleto') + '</button>' + '</span></div>' +
     '<div class="gauge">' + gauge(r.prob, r.implied) + '<div class="cmp"><div>Libra<i style="--w:' + (r.prob || 0) + '%"></i><b>' + pc(r.prob, 1) + '</b></div>' +
     '<div>La casa exige<i style="--w:' + (r.implied || 0) + '%;--c:var(--mu2)"></i><b>' + pc(r.implied, 1) + '</b></div>' +
     (r.histRef ? '<div>Histórico real<i style="--w:' + r.histRef.tasa + '%;--c:' + (r.capWarn ? 'var(--warn)' : 'var(--pos)') + '"></i><b>' + pc(r.histRef.tasa, 0) + '</b></div>' : '') + '</div></div>' + realVerdict(r) +
@@ -2161,14 +2184,125 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
       catch(e){ gate(e && e.net ? 'No se pudo cargar la página. Revisa tu conexión y vuelve a intentarlo.' : 'Clave incorrecta.'); }
     });
   }
-  async function enter(p){ if(!blob) await fetchBlob(); cache = rows(await open(p)); at = Date.now(); pass = p; keep(p); start(); }
+  async function enter(p){ if(!blob) await fetchBlob(); cache = rows(await open(p)); at = Date.now(); pass = p; keep(p); start(); window.__tourAuto(); }
   document.addEventListener('DOMContentLoaded', async function(){
-    if(/[?&]demo=1/.test(location.search) && /^(file:|http:)$/.test(location.protocol)){ start(); return; }
+    if(/[?&]demo=1/.test(location.search) && /^(file:|http:)$/.test(location.protocol)){ start(); if(/[?&]guia=1/.test(location.search)) window.__tourAuto(true); return; }
     var m = /[#&]k=([^&]+)/.exec(location.hash), k = m ? decodeURIComponent(m[1]) : keep();
     if(m){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
     if(!k){ gate(''); return; }
     try{ await enter(k); }
     catch(e){ gate(e && e.net ? 'No se pudo cargar la página. Revisa tu conexión y vuelve a intentarlo.' : 'La clave no es válida o cambió. Escríbela de nuevo.'); }
+  });
+})();
+/* Guía de la app (08/12, pedido de Alejandro): la primera vez que alguien entra con su clave se abre sola, paso a paso,
+   iluminando cada cosa de la pantalla (en este navegador queda libra.tour.v1); el botón "?" de la cabecera la vuelve a abrir.
+   Los pasos cuyo elemento no se ve (por ejemplo, un día sin picks) se saltan. */
+(function(){
+  'use strict';
+  var KEY = 'libra.tour.v1', box = null, list = [], i = 0, timer = null, back = null;
+  var STEPS = [
+    { t: 'Bienvenido a Libra Picks', d: 'En un minuto te mostramos qué es cada parte de la app. Puedes volver a verlo cuando quieras con el botón <b>?</b> de arriba.' },
+    { s: '.tab[data-val=picks]', t: 'Picks', d: 'Los pronósticos del día, partido por partido. Es la sección principal.' },
+    { s: '.fpanel .strip', t: 'Elige el día', d: 'El número de cada día es cuántos picks hay. En los días pasados ves si cada pick ganó o perdió.' },
+    { s: '.sec2', t: 'Normal y Valor', d: '<b>Normal</b>: cuotas bajas (1.22 a 1.39) con probabilidad alta. <b>Valor</b>: cuotas desde 1.40; pagan más pero fallan más, por eso van con media unidad.' },
+    { s: '.pk', top: true, t: 'Cada pick', d: 'La selección, la probabilidad estimada (la barra), la cuota y el <b>EV</b>: la ventaja frente a esa cuota. Las etiquetas dicen si es <b>Destacado</b>, si tiene <b>valor</b> y qué dijo el <b>Crítico</b> (aprobado, con reserva o rechazado). Tócalo para ver el análisis completo.' },
+    { s: '.pk .sbtn', t: 'Arma tu boleto', d: 'Con el <b>+</b> agregas el pick a tu boleto. Lo ves completo en Combinadas.' },
+    { s: '.tab[data-val=combinadas]', t: 'Combinadas', d: 'Tu boleto con la cuota total y la probabilidad real de la combinada, y combinadas sugeridas (dobles y triples) con su valor.' },
+    { s: '.tab[data-val=mis-picks]', t: 'Tipster', d: 'Los picks que juega Alejandro, con su stake, y la opinión del modelo sobre cada uno: Respaldo, Con reservas o Evitar.' },
+    { s: '.tab[data-val=capital]', t: 'Capital', d: 'Calcula cuánto vale tu unidad según tu banca y cuánto apostar en cada pick, con las reglas para cuidar tu dinero.' },
+    { s: '.tab[data-val=rendimiento]', t: 'Rendimiento', d: 'El acierto real de cada mercado y cada liga con los picks ya resueltos, y qué ligas se revisaron cada día.' },
+    { s: '.tab[data-val=pruebas]', t: 'Pruebas', d: 'Modelos nuevos que se miden con resultado real antes de publicarse. <b>No son picks oficiales.</b>' },
+    { s: '[data-tour]', t: 'Siempre al día', d: 'Los picks se actualizan solos cada 30 minutos; con la flecha circular los actualizas al momento. Con <b>?</b> vuelves a ver esta guía.' }
+  ];
+  function vis(el){ var r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2; }
+  function find(s){ var a = document.querySelectorAll(s); for(var k = 0; k < a.length; k++) if(vis(a[k])) return a[k]; return null; }
+  function seen(set){ try{ if(set) localStorage.setItem(KEY, '1'); return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
+  function place(){
+    if(!box) return;
+    var st = list[i], el = st.s ? find(st.s) : null, ring = box.querySelector('.tour-ring'), card = box.querySelector('.tour-card');
+    var W = document.documentElement.clientWidth, H = window.innerHeight, m = 12, cw = Math.min(380, W - 2 * m);
+    card.style.width = cw + 'px';
+    box.classList.toggle('free', !el);
+    var ch = card.offsetHeight, top, left;
+    if(!el){ top = Math.max(m, (H - ch) / 2); left = (W - cw) / 2; }
+    else{
+      var r = el.getBoundingClientRect(), p = 6, x = Math.max(3, r.left - p), y = Math.max(3, r.top - p), w = Math.min(W - 3, r.right + p) - x, h = Math.min(H - 3, r.bottom + p) - y;
+      ring.style.left = x + 'px'; ring.style.top = y + 'px'; ring.style.width = w + 'px'; ring.style.height = h + 'px';
+      if(y + h + 12 + ch <= H - m) top = y + h + 12; else if(y - 12 - ch >= m) top = y - 12 - ch; else top = H - ch - m;
+      left = Math.min(Math.max(m, r.left + r.width / 2 - cw / 2), W - cw - m);
+    }
+    card.style.top = Math.round(top) + 'px'; card.style.left = Math.round(left) + 'px';
+  }
+  function go(n){
+    if(n < 0) n = 0;
+    if(n >= list.length) return close();
+    i = n;
+    var st = list[i], el = st.s ? find(st.s) : null;
+    if(el && getComputedStyle(el).position !== 'fixed'){
+      var r = el.getBoundingClientRect(), hd = document.querySelector('.top'), off = (hd && vis(hd) ? hd.getBoundingClientRect().bottom : 0) + 16;
+      if(st.top || r.top < off || r.bottom > window.innerHeight - 200) window.scrollBy(0, r.top - off);
+    }
+    box.querySelector('.tour-n').textContent = 'Paso ' + (i + 1) + ' de ' + list.length;
+    box.querySelector('#tour-t').textContent = st.t;
+    box.querySelector('.tour-d').innerHTML = st.d;
+    box.querySelector('.tour-prev').hidden = i === 0;
+    box.querySelector('.tour-skip').hidden = i === list.length - 1;
+    box.querySelector('.tour-next').textContent = i === 0 ? 'Empezar' : i === list.length - 1 ? 'Listo' : 'Siguiente';
+    place();
+    try{ box.querySelector('.tour-next').focus({ preventScroll: true }); }catch(e){}
+  }
+  function key(ev){
+    if(!box) return;
+    if(ev.key === 'Escape'){ ev.preventDefault(); close(); }
+    else if(ev.key === 'ArrowRight'){ ev.preventDefault(); go(i + 1); }
+    else if(ev.key === 'ArrowLeft'){ ev.preventDefault(); go(i - 1); }
+    else if(ev.key === 'Tab'){
+      var b = Array.prototype.filter.call(box.querySelectorAll('button'), function(x){ return !x.hidden; }), k = b.indexOf(document.activeElement);
+      ev.preventDefault(); b[(k + (ev.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+  }
+  function open(){
+    if(box) return;
+    back = document.activeElement;
+    var p = find('.tab[data-val=picks]');
+    if(p && p.getAttribute('aria-current') !== 'page') p.click();
+    var cl = document.querySelector('.side.on [data-act=close]'); if(cl) cl.click();
+    /* en el teléfono las ligas empiezan cerradas: se abre la primera para poder mostrar un pick */
+    if(!find('.pk')){ var g = document.querySelector('.grp-h[aria-expanded=false]'); if(g) g.click(); }
+    list = STEPS.filter(function(s){ return !s.s || find(s.s); });
+    box = document.createElement('div'); box.className = 'tour';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'tour-t');
+    box.innerHTML = '<div class="tour-ring"></div><div class="tour-card"><p class="tour-n"></p><h2 id="tour-t"></h2><p class="tour-d"></p>' +
+      '<div class="tour-b"><button type="button" class="tour-skip">Saltar guía</button><span></span><button type="button" class="tour-prev">Atrás</button><button type="button" class="tour-next">Siguiente</button></div></div>';
+    box.addEventListener('click', function(ev){
+      var b = ev.target.closest('button'); if(!b) return;
+      if(b.classList.contains('tour-skip')) close(); else if(b.classList.contains('tour-prev')) go(i - 1); else if(b.classList.contains('tour-next')) go(i + 1);
+    });
+    document.body.appendChild(box);
+    document.addEventListener('keydown', key, true);
+    window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
+    timer = setInterval(place, 400);
+    seen(true);
+    go(0);
+  }
+  function close(){
+    if(!box) return;
+    clearInterval(timer); document.removeEventListener('keydown', key, true);
+    window.removeEventListener('resize', place); window.removeEventListener('scroll', place);
+    box.remove(); box = null;
+    try{ if(back && back.isConnected) back.focus({ preventScroll: true }); }catch(e){}
+  }
+  /* sola, una vez: espera a que la app termine de cargar los picks */
+  window.__tourAuto = function(force){
+    if(!force && seen()) return;
+    var n = 0, t = setInterval(function(){
+      var ready = document.querySelector('.tabs') && !document.querySelector('.skel') && !document.querySelector('.ibtn.spin');
+      if(ready || ++n > 60){ clearInterval(t); setTimeout(open, 350); }
+    }, 250);
+  };
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('[data-tour]');
+    if(b){ ev.preventDefault(); open(); }
   });
 })();
 </script>
