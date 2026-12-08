@@ -998,7 +998,7 @@ function score(r){
 }
 
 /* ---------- estado ---------- */
-const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['para-mi', 'Para mí'], ['capital', 'Capital']];
+const TABS = [['picks', 'Picks'], ['combinadas', 'Combinadas'], ['para-mi', 'Para mí'], ['mis-picks', 'Tipster'], ['capital', 'Capital']];
 /* en la barra de abajo del celular caben 7 secciones solo con nombres cortos */
 const TAB_SHORT = { combinadas: 'Combinar', rendimiento: 'Acierto' };
 const TAB_ALIAS = { valor: 'picks', tipster: 'mis-picks' };
@@ -1777,9 +1777,6 @@ function vMineDetail(){
       '<p class="verd bad"><b>Evitar.</b> ' + base + (fair ? ' Tendría que pagar ' + f2(fair) + ' o más.' : '') + '</p>';
   }
   let links = '';
-  if(safeUrl(r.url)) links += '<dt>Pick en Notion</dt><dd><a href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener">Abrir la fila</a></dd>';
-  if(op && safeUrl(op.url)) links += '<dt>Opinión en Notion</dt><dd><a href="' + esc(safeUrl(op.url)) + '" target="_blank" rel="noopener">Abrir la opinión</a></dd>';
-  if(r.origin) links += '<dt>Página del día</dt><dd><a href="' + esc(r.origin) + '" target="_blank" rel="noopener">Abrir el análisis</a></dd>';
   return '<div class="det">' + hero(r.match, chips) + '<div class="dbody">' +
     (sibs.length > 1 ? '<div class="pks">' + sibs.map(function(p){ return '<button type="button" class="chip" data-act="mopen" data-val="' + p.id + '" data-fid="ms2-' + p.id + '" aria-pressed="' + (p.id === r.id) + '"><i class="dot ' + vk(p) + '"></i>' + esc(p.market || p.selH) + '</button>'; }).join('') + '</div>' : '') +
     '<h3 class="psel">' + esc(r.selH) + '</h3><div class="pmeta">' + esc(r.market || '') + (k === 'n' ? '' : ' <span class="op ' + k + '">' + VK_NAME[k] + '</span>') + (r.res !== 'Pendiente' ? '<span class="tag ' + resCls(r.res) + '">' + esc(r.res) + (r.profit != null ? ' · ' + fmtU(r.profit) : '') + '</span>' : '') + '</div>' +
@@ -1789,8 +1786,7 @@ function vMineDetail(){
     (op && op.comment ? '<div class="sec"><h3>Comentario de Libra</h3><p>' + esc(op.comment) + '</p></div>' : '') +
     (op && op.risks ? '<ul class="risk">' + op.risks.split(/;\s+/).map(function(x){ return '<li>' + esc(cap1(x.replace(/[.\s]+$/, ''))) + '</li>'; }).join('') + '</ul>' : '') +
     (op && op.arg ? '<details class="fold"><summary>Análisis' + (op.chk ? ' · chequeo ' + esc(op.chk.toLowerCase()) : '') + '</summary>' + argList(op.arg) + '</details>' : '') +
-    '<details class="fold"><summary>Método y enlaces</summary><dl>' + (op && op.method ? '<dt>Cómo se calculó</dt><dd>' + esc(op.method) + '</dd>' : '') + links + '</dl></details>' +
-    '<p style="font-size:12.5px;color:var(--mu);margin-top:14px">Solo lectura. Para cambiar cuota, stake o resultado, edita la fila en Notion.</p></div></div>';
+    (op && op.method ? '<details class="fold"><summary>Método</summary><dl><dt>Cómo se calculó</dt><dd>' + esc(op.method) + '</dd>' + links + '</dl></details>' : '') + '</div></div>';
 }
 
 /* ---------- Para mí ---------- */
@@ -2133,16 +2129,18 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, dk, b64(blob.ct));
     return JSON.parse(new TextDecoder().decode(pt));
   }
-  /* build_feed.py publica el veredicto en "Crítico"; la app lo lee como "Veredicto crítico" */
-  function rows(d){ return (d.props || []).map(function(r){ var o = Object.assign({}, r); o['Veredicto crítico'] = r['Crítico'] || ''; return o; }); }
+  /* build_feed.py publica el veredicto en "Crítico"; la app lo lee como "Veredicto crítico".
+     Vistas: Propuestas (props), Picks Libra (picks del Tipster) y Opiniones (ops). */
+  function rows(d){ return { props: (d.props || []).map(function(r){ var o = Object.assign({}, r); o['Veredicto crítico'] = r['Crítico'] || ''; return o; }), picks: d.picks || [], ops: d.ops || [] }; }
   async function load(fresh){
     if(!fresh && cache && Date.now() - at < 20000) return cache;
     await fetchBlob(); cache = rows(await open(pass)); at = Date.now();
     return cache;
   }
+  var VIEWS = { '3f1f13b8-700e-81b4-bba4-000c1f92e7bd': 'props', '3f1f13b8-700e-81d4-b0f6-000c2624e420': 'picks', '3f5f13b8-700e-814d-bb33-000c84721eab': 'ops' };
   window.__mcp = { callTool: async function(server, tool, args, opts){
-    var v = args && args.data && args.data.view_url;
-    return { payload: { results: /3f1f13b8-700e-81b4-bba4-000c1f92e7bd/.test(v || '') ? await load(opts && opts.cache === false) : [], has_more: false } };
+    var v = String((args && args.data && args.data.view_url) || '').replace('view://', ''), k = VIEWS[v];
+    return { payload: { results: k ? (await load(opts && opts.cache === false))[k] : [], has_more: false } };
   } };
   function start(){ if(started) return; started = true; window.__startApp(); }
   function gate(msg){
