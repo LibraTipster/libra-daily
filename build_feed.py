@@ -9,6 +9,8 @@ from cryptography.hazmat.primitives import hashes
 PROPUESTAS_DS = "3355f707-917c-48ef-b5bc-0fe8c66fcd89"
 DAYS_BACK = 3
 OUT = os.environ.get("OUT", "_site")
+# Web de miembros con el diseño nuevo (site/app-v5.html, 08/12/2026). Para volver a la página vieja: False.
+MIEMBROS_V5 = True
 
 
 def lima_today():
@@ -654,16 +656,23 @@ def main():
     props = marca(props)
     print(f"{len(props)} propuestas")
     os.makedirs(OUT, exist_ok=True)
-    page = open(os.path.join(here, "site", "index.html"), encoding="utf8").read()
+    # 08/12/2026: diseño de la app v5.7 (site/app-v5.html, lo genera App/build_miembros.py en la bóveda). Solo cambia
+    # cómo se ve: los datos siguen siendo data.json cifrado con las compuertas de arriba. Sin el archivo, página vieja.
+    v5 = os.path.join(here, "site", "app-v5.html")
+    nuevo = MIEMBROS_V5 and os.path.exists(v5)
+    page = open(v5 if nuevo else os.path.join(here, "site", "index.html"), encoding="utf8").read()
     for ph, name in (("__LION__", "lion"), ("__WORD__", "word")):
         with open(os.path.join(here, "assets", name + ".b64")) as f:
             page = page.replace(ph, "data:image/png;base64," + f.read().strip())
-    page = parchea(page)
-    page = parchea_listas(page)
-    page = page.replace("Propuestas de Claude", "Propuestas")
+    if not nuevo:
+        page = parchea(page)
+        page = parchea_listas(page)
+        page = page.replace("Propuestas de Claude", "Propuestas")
     page = marca(page)
-    page = page.replace("</head>", "<style id=\"compacto\">" + COMPACT_CSS + "</style></head>", 1)
-    page = page.replace("</body>", "<script>" + COMPACT_JS + "</script></body>", 1)
+    if not nuevo:
+        page = page.replace("</head>", "<style id=\"compacto\">" + COMPACT_CSS + "</style></head>", 1)
+        page = page.replace("</body>", "<script>" + COMPACT_JS + "</script></body>", 1)
+    print("página:", "app-v5 (diseño nuevo)" if nuevo else "index (vieja)")
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf8") as f:
         f.write(page)
     with open(os.path.join(OUT, "data.json"), "w") as f:
