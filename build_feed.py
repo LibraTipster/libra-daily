@@ -17,6 +17,11 @@ MIEMBROS_V5 = True
 # Origen "Mío" + sus opiniones). Para volver a las compuertas de antes (solo Aprobado/con reserva, precio, máx. 4, sin
 # Tipster): False.
 MIEMBROS_TODO = True
+# Mismo día, Alejandro ("Sí, muéstralas"): también Rendimiento (estadísticas de cerebro/estadisticas.json + cobertura
+# de ligas) y Pruebas (filas PRUEBA/SOMBRA desde el 01/12). Datos revisados antes de abrirlos: estadísticas al día y
+# pruebas liquidadas hasta el día anterior.
+PRU_FROM = "2026-12-01"
+COBERTURA_DS = "405d89ee-6afb-4267-bc2d-4e1f253c3358"  # Cobertura de ligas Libra
 PICKS_DS = "3000f12d-6ac2-4e9e-9c44-bf46b2e50701"      # Picks Libra
 OPINIONES_DS = "a20f7bf9-089c-4a2f-98a6-21941aee4a01"  # Opiniones (de los picks de Alejandro)
 
@@ -180,6 +185,37 @@ def fetch_tipster():
         except (Exception, SystemExit) as e:
             print("Tipster: no se pudieron leer las opiniones:", str(e)[:200])
     return picks, ops
+
+
+def fetch_extra(here):
+    """Rendimiento y Pruebas, igual que la app. Cada parte falla sola (se publica vacía) sin romper la web."""
+    token = os.environ["NOTION_TOKEN"]
+    pru, cov, stats = [], [], None
+    try:
+        body = {"page_size": 100, "filter": {"and": [
+            {"property": "Fecha", "date": {"on_or_after": PRU_FROM}},
+            {"or": [{"property": "Argumento", "rich_text": {"starts_with": "PRUEBA"}},
+                    {"property": "Argumento", "rich_text": {"starts_with": "SOMBRA"}},
+                    {"property": "Argumento", "rich_text": {"contains": "· SOMBRA"}}]}]},
+            "sorts": [{"property": "Fecha", "direction": "descending"}]}
+        pru = [r for r in query(PROPUESTAS_DS, body, token, pages=30) if not re.match(r"\s*TG-", str(r.get("Partido") or ""))]
+        for r in pru:
+            r.pop("_creado", None)
+    except (Exception, SystemExit) as e:
+        print("Pruebas: no se pudieron leer:", str(e)[:200])
+    try:
+        since = (lima_today() - dt.timedelta(days=DAYS_BACK)).isoformat()
+        cov = query(COBERTURA_DS, {"page_size": 100, "filter": {"property": "Fecha", "date": {"on_or_after": since}}}, token)
+        for r in cov:
+            r.pop("_creado", None)
+    except (Exception, SystemExit) as e:
+        print("Cobertura: no se pudo leer:", str(e)[:200])
+    try:
+        with open(os.path.join(here, "cerebro", "estadisticas.json"), encoding="utf8") as f:
+            stats = json.load(f)
+    except Exception as e:
+        print("Estadísticas: no se pudieron leer:", str(e)[:200])
+    return pru, cov, stats
 
 
 def sample():
@@ -717,6 +753,11 @@ def main():
         picks, ops = fetch_tipster()
         picks, ops = marca(picks), marca(ops)
     print(f"Tipster: {len(picks)} picks, {len(ops)} opiniones")
+    pru, cov, stats = [], [], None
+    if MIEMBROS_TODO and os.environ.get("SAMPLE") != "1":
+        pru, cov, stats = fetch_extra(here)
+        pru, cov = marca(pru), marca(cov)
+    print(f"Pruebas: {len(pru)} · cobertura: {len(cov)} · estadísticas al {(stats or {}).get('actualizado', '—')}")
     os.makedirs(OUT, exist_ok=True)
     # 08/12/2026: diseño de la app v5.7 (site/app-v5.html, lo genera App/build_miembros.py en la bóveda). Solo cambia
     # cómo se ve: los datos siguen siendo data.json cifrado con las compuertas de arriba. Sin el archivo, página vieja.
@@ -738,7 +779,7 @@ def main():
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf8") as f:
         f.write(page)
     with open(os.path.join(OUT, "data.json"), "w") as f:
-        json.dump(encrypt({"props": props, "picks": picks, "ops": ops, "cov": []}, os.environ["MEMBERS_KEY"]), f)
+        json.dump(encrypt({"props": props, "picks": picks, "ops": ops, "cov": cov, "pru": pru, "stats": stats}, os.environ["MEMBERS_KEY"]), f)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
 
 
