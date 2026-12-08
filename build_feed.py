@@ -31,7 +31,7 @@ def flat(page):
     """Página de la API de Notion -> fila con el mismo formato que las vistas que lee la app."""
     row = {"url": "https://app.notion.com/p/" + page["id"].replace("-", ""), "_creado": page.get("created_time")}
     for name, v in page["properties"].items():
-        if name in ("Lección", "Nota del crítico", "Prob. crítico (%)"):  # internos: no se publican a miembros
+        if name in ("Lección", "Prob. crítico (%)"):  # internos: no se publican a miembros (la nota del crítico la filtra compuerta)
             continue
         t, x = v["type"], v.get(v["type"])
         if t in ("title", "rich_text"):
@@ -57,15 +57,21 @@ CRITICO_RETENCION_H = 6
 
 def compuerta(rows):
     """Última palabra del Crítico Libra: Rechazado no se publica; sin veredicto se retiene hasta 6 h desde que se creó
-    la fila (pasado ese tiempo sale igual para no vaciar la app si el Crítico falla). El veredicto no viaja a miembros."""
+    la fila (pasado ese tiempo sale igual para no vaciar la app si el Crítico falla). Viaja a miembros como "Crítico"
+    (Aprobado / Aprobado con reserva / vacío). La nota del crítico solo viaja en los picks con reserva."""
     ahora = dt.datetime.now(dt.timezone.utc)
     out = []
     for r in rows:
         ver = r.pop("Veredicto crítico", None)
         creado = r.pop("_creado", None)
-        if ver in ("Rechazado", "Aprobado con reserva"):  # 05/12 noche (Notion 01 §00.H punto 31): solo "Aprobado" se publica
+        nota = r.pop("Nota del crítico", None)
+        if ver == "Rechazado":
             continue
-        r["Crítico"] = ver if ver == "Aprobado" else ""
+        # 08/12/2026, decisión de Alejandro ("Sí, muéstralos"): "Aprobado con reserva" también se publica, con la marca
+        # "Con reserva" y la nota del crítico en la tarjeta (antes, desde el 05/12 noche, solo "Aprobado").
+        r["Crítico"] = ver if ver in ("Aprobado", "Aprobado con reserva") else ""
+        if ver == "Aprobado con reserva" and nota:
+            r["Nota del crítico"] = nota
         if not ver:
             try:
                 edad = (ahora - dt.datetime.fromisoformat(creado.replace("Z", "+00:00"))).total_seconds() / 3600
