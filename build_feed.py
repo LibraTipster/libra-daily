@@ -11,6 +11,14 @@ DAYS_BACK = 3
 OUT = os.environ.get("OUT", "_site")
 # Web de miembros con el diseño nuevo (site/app-v5.html, 08/12/2026). Para volver a la página vieja: False.
 MIEMBROS_V5 = True
+# 08/12/2026, pedido de Alejandro ("tiene que ser una copia fiel… todas las propuestas… y los picks del tipster"):
+# miembros ven lo mismo que la app: todas las propuestas no descartadas con el veredicto del Crítico tal cual (también
+# Rechazado y sin veredicto, con su etiqueta), sin freno de cuota ni máx. 4, y la pestaña Tipster (Picks Libra con
+# Origen "Mío" + sus opiniones). Para volver a las compuertas de antes (solo Aprobado/con reserva, precio, máx. 4, sin
+# Tipster): False.
+MIEMBROS_TODO = True
+PICKS_DS = "3000f12d-6ac2-4e9e-9c44-bf46b2e50701"      # Picks Libra
+OPINIONES_DS = "a20f7bf9-089c-4a2f-98a6-21941aee4a01"  # Opiniones (de los picks de Alejandro)
 
 
 def lima_today():
@@ -31,7 +39,7 @@ def flat(page):
     """Página de la API de Notion -> fila con el mismo formato que las vistas que lee la app."""
     row = {"url": "https://app.notion.com/p/" + page["id"].replace("-", ""), "_creado": page.get("created_time")}
     for name, v in page["properties"].items():
-        if name in ("Lección", "Prob. crítico (%)"):  # internos: no se publican a miembros (la nota del crítico la filtra compuerta)
+        if name == "Lección" or (name == "Prob. crítico (%)" and not MIEMBROS_TODO):  # internos (la nota del crítico la filtra compuerta)
             continue
         t, x = v["type"], v.get(v["type"])
         if t in ("title", "rich_text"):
@@ -49,6 +57,8 @@ def flat(page):
             row["date:%s:is_datetime" % name] = 0
         elif t == "formula":
             row[name] = x.get(x["type"])
+        elif t == "relation":  # como en las vistas: lista JSON de enlaces (la app solo usa el id)
+            row[name] = json.dumps(["https://app.notion.com/p/" + o["id"].replace("-", "") for o in (x or [])])
     return row
 
 
@@ -113,6 +123,28 @@ def max4(rows):
     return keep
 
 
+def todo(rows):
+    """MIEMBROS_TODO: igual que la app. Cada propuesta viaja con el veredicto del Crítico tal cual (Aprobado, Aprobado
+    con reserva, Rechazado o vacío) en "Crítico", con su nota y su probabilidad; la tarjeta muestra la etiqueta."""
+    for r in rows:
+        r.pop("_creado", None)
+        r["Crítico"] = r.pop("Veredicto crítico", None) or ""
+    return rows
+
+
+def query(ds, body, token, pages=8):
+    rows, cur = [], None
+    for _ in range(pages):
+        if cur:
+            body["start_cursor"] = cur
+        r = api(f"data_sources/{ds}/query", body, token)
+        rows += [flat(p) for p in r["results"]]
+        if not r.get("has_more"):
+            break
+        cur = r["next_cursor"]
+    return rows
+
+
 def fetch_props():
     token = os.environ["NOTION_TOKEN"]
     since = (lima_today() - dt.timedelta(days=DAYS_BACK)).isoformat()
@@ -120,15 +152,34 @@ def fetch_props():
             "filter": {"and": [{"property": "Fecha", "date": {"on_or_after": since}},
                                {"property": "Decisión", "select": {"does_not_equal": "Descartada"}}]},
             "sorts": [{"property": "Fecha", "direction": "descending"}]}
-    rows, cur = [], None
-    while True:
-        if cur:
-            body["start_cursor"] = cur
-        r = api(f"data_sources/{PROPUESTAS_DS}/query", body, token)
-        rows += [flat(p) for p in r["results"]]
-        if not r.get("has_more"):
-            return max4(precio(compuerta(rows)))
-        cur = r["next_cursor"]
+    rows = query(PROPUESTAS_DS, body, token, pages=50)
+    # filas de servicio del publicador (cola y sesión de Telegram): nunca viajan a miembros
+    rows = [r for r in rows if not re.match(r"\s*TG-", str(r.get("Partido") or ""))]
+    return todo(rows) if MIEMBROS_TODO else max4(precio(compuerta(rows)))
+
+
+def fetch_tipster():
+    """Pestaña Tipster: Picks Libra con Origen "Mío" y sus opiniones, desde hace DAYS_BACK días. Si Notion no deja
+    leer alguna base (permiso de la integración), se publica sin eso: nunca rompe la web de miembros."""
+    token = os.environ["NOTION_TOKEN"]
+    since = (lima_today() - dt.timedelta(days=DAYS_BACK)).isoformat()
+    body = lambda: {"page_size": 100, "filter": {"property": "Fecha", "date": {"on_or_after": since}},
+                    "sorts": [{"property": "Fecha", "direction": "descending"}]}
+    picks, ops = [], []
+    try:
+        picks = [r for r in query(PICKS_DS, body(), token) if r.get("Origen") == "Mío"]
+        for r in picks:
+            r.pop("_creado", None)
+    except (Exception, SystemExit) as e:
+        print("Tipster: no se pudieron leer los picks:", str(e)[:200])
+    if picks:
+        try:
+            ops = query(OPINIONES_DS, body(), token)
+            for r in ops:
+                r.pop("_creado", None)
+        except (Exception, SystemExit) as e:
+            print("Tipster: no se pudieron leer las opiniones:", str(e)[:200])
+    return picks, ops
 
 
 def sample():
@@ -661,6 +712,11 @@ def main():
         p["Por qué"] = porque(p)
     props = marca(props)
     print(f"{len(props)} propuestas")
+    picks, ops = [], []
+    if MIEMBROS_TODO and os.environ.get("SAMPLE") != "1":
+        picks, ops = fetch_tipster()
+        picks, ops = marca(picks), marca(ops)
+    print(f"Tipster: {len(picks)} picks, {len(ops)} opiniones")
     os.makedirs(OUT, exist_ok=True)
     # 08/12/2026: diseño de la app v5.7 (site/app-v5.html, lo genera App/build_miembros.py en la bóveda). Solo cambia
     # cómo se ve: los datos siguen siendo data.json cifrado con las compuertas de arriba. Sin el archivo, página vieja.
@@ -682,7 +738,7 @@ def main():
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf8") as f:
         f.write(page)
     with open(os.path.join(OUT, "data.json"), "w") as f:
-        json.dump(encrypt({"props": props, "picks": [], "ops": [], "cov": []}, os.environ["MEMBERS_KEY"]), f)
+        json.dump(encrypt({"props": props, "picks": picks, "ops": ops, "cov": []}, os.environ["MEMBERS_KEY"]), f)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
 
 
