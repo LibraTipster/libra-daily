@@ -141,6 +141,9 @@ jobs:
                       + '\n\n<i>🔞<b>Recuerda controlar tu stake, ten responsabilidad para poder vivir de las deportivas</b></i>')
           def prem_caption(p):
               return AZUL + '<b><i>STAKE ' + p['stake'] + ' | RESPONSABILIDAD </i></b><b><i>' + BAR + '</i></b><i>🔞</i>\n\n' + picks_block(p)
+          def texto_caption(p):
+              return (AZUL + '<b><i>' + p.get('titulo', 'COMBINADA FUNBET') + ' \n</i></b><b><i>' + AVISO + '</i></b><b><i>RESPONSABILIDAD </i></b><b><i>' + BAR + '</i></b><i>🔞</i>\n\n' + picks_block(p)
+                      + '\n\n<i>🔞<b>Recuerda controlar tu stake, ten responsabilidad para poder vivir de las deportivas</b></i>')
           stg = ent(STG)
           dest = job.get('destino', 'prueba')
           def dst(canal): return stg if dest == 'prueba' else ent(FREE if canal == 'free' else PREM)
@@ -178,7 +181,9 @@ jobs:
               print('registrado en Tickets Libra:', titulo)
           for i, p in enumerate(job['posts']):
               to = dst(p['canal'])
-              if p['canal'] == 'free' and p['tipo'] == 'apuesta':
+              if p['tipo'] == 'texto':
+                  t, e = parse(texto_caption(p)); c.send_message(to, t, formatting_entities=e, link_preview=False)
+              elif p['canal'] == 'free' and p['tipo'] == 'apuesta':
                   banner(FREE, job.get('banner_free_apuesta', 14048), to); foto(to, p, free_ticket_caption(p))
                   t, e = parse(free_apuesta_texto(p)); c.send_message(to, t, formatting_entities=e, link_preview=False)
               elif p['canal'] == 'free' or p['tipo'] == 'recomendacion':
