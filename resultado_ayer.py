@@ -1,4 +1,4 @@
-"""Ticket recreado (apuesta del dia 09/12, combinada de 7): imagen cuadrada enviada SOLO al canal de trabajo."""
+"""Ticket recreado (Funbet combinada de 7, 09/12): imagen cuadrada enviada SOLO al canal de trabajo."""
 import os
 import ganados_free as g
 sd = g.sd
@@ -13,7 +13,7 @@ PICKS = [
 ]
 TOTAL = "6.83"
 rows = "".join(
- f'<div class=r><div class=n>{i}</div><div class=m><div class=p>{p}</div><div class=t>{t}</div></div><div class=q>{q}</div></div>'
+ f'<div class=r><div class=n>{i}</div><div class=m><div class=t>{t}</div><div class=p>{p}</div></div><div class=q>{q}</div></div>'
  for i,(t,p,q) in enumerate(PICKS, 1))
 HTML = """<!doctype html><html><head><meta charset=utf8><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 *{box-sizing:border-box;margin:0}
@@ -21,19 +21,19 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .bg{position:absolute;inset:0;background:radial-gradient(600px 420px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(700px 500px at 50% 55%,rgba(24,170,98,.16),transparent 70%),radial-gradient(640px 360px at 92% 4%,rgba(231,199,102,.16),transparent 70%)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:20px 0 18px}
 .top{display:flex;align-items:center;gap:16px}.top img.l{width:56px}.top img.w{width:134px;border-radius:5px}
-.k{margin-top:10px;font-size:26px;letter-spacing:.3em;color:#E7C766;font-weight:800;text-transform:uppercase}
+.k{margin-top:8px;font-size:34px;letter-spacing:.3em;color:#E7C766;font-weight:800;text-transform:uppercase}
 .ticket{position:relative;margin-top:14px;width:960px;background:linear-gradient(180deg,#161B27,#10141D);border:2px solid rgba(231,199,102,.45);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 30px 14px;border-bottom:3px dashed rgba(231,199,102,.35)}
 .hd .a{font-size:30px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .hd .b{font-size:22px;font-weight:700;color:#9AA6B8;letter-spacing:.05em;text-align:right;line-height:1.25}
 .hd .b b{color:#7CF0B4}
 .list{padding:6px 24px 4px}
-.r{display:flex;align-items:center;gap:16px;padding:13px 6px;border-bottom:1.5px dotted rgba(255,255,255,.14)}
+.r{display:flex;align-items:center;gap:16px;padding:10px 6px;border-bottom:1.5px dotted rgba(255,255,255,.14)}
 .r:last-child{border-bottom:none}
 .n{flex:none;width:44px;height:44px;border-radius:12px;background:#1E2535;border:2px solid #2C364B;color:#E7C766;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
 .m{flex:1;min-width:0}
-.p{font-size:31px;font-weight:800;line-height:1.1;color:#F2EEE3}
-.t{font-size:22px;font-weight:600;color:#97A3B6;margin-top:3px;white-space:nowrap}
+.t{font-size:33px;font-weight:800;line-height:1.1;color:#F2EEE3;white-space:nowrap;letter-spacing:-.01em}
+.p{font-size:27px;font-weight:700;color:#7CF0B4;margin-top:4px;line-height:1.1}
 .q{flex:none;min-width:104px;text-align:center;padding:9px 0;border-radius:14px;background:linear-gradient(180deg,#6FF0A8,#18AA62);color:#06150D;font-size:32px;font-weight:900;box-shadow:0 6px 16px rgba(24,170,98,.30)}
 .perf{position:absolute;left:-2px;right:-2px;height:0}
 .ft{display:flex;justify-content:space-between;align-items:center;padding:14px 30px 16px;border-top:3px dashed rgba(231,199,102,.35);background:linear-gradient(180deg,rgba(24,170,98,.16),rgba(24,170,98,.04));border-radius:0 0 24px 24px}
@@ -44,7 +44,7 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .foot{margin-top:auto;font-size:20px;color:#8590A0}
 </style></head><body><div class=bg></div><div class=stage>
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
-<div class=k>Apuesta del día</div>
+<div class=k>Funbet</div>
 <div class=ticket>
  <div class=hd><div class=a>Combinada · 7 picks</div><div class=b>Champions League<br><b>09/12/2026</b></div></div>
  <div class=list>{{ROWS}}</div>
