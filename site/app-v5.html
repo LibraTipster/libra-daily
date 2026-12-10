@@ -680,6 +680,23 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .plg-br::before{content:"";position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--s1)}
 .plg-br .pf-l{margin-top:0;color:var(--gold2)}
 .plgs .chip .lg-flag{width:20px;height:13px;border-radius:3px}
+/* días de Pruebas (09/12 noche): una píldora por día con su cantidad y, si ya se jugó, una barrita verde/roja de lo ganado */
+.pdays{gap:7px;margin:4px 0 2px}
+.pday{flex:none;position:relative;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 10px 9px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--mu)}
+.pday:hover{border-color:var(--mu2)}
+.pday b{font:600 13.5px var(--body);color:var(--tx);white-space:nowrap}
+.pday span{font-size:11px;white-space:nowrap}
+.pday i{font-style:normal;margin-top:3px;font:600 11.5px var(--body);min-width:24px;text-align:center;border-radius:99px;padding:0 7px;background:var(--s3);color:var(--tx)}
+.pday.today b{color:var(--gold2)}
+.pday.past{background:transparent}
+.pday-r{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:99px;background:var(--neg);overflow:hidden;opacity:.85}
+.pday-r em{display:block;height:100%;background:var(--pos)}
+.pday-r.e{background:transparent}
+.pday[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--ink)}
+.pday[aria-pressed=true] b{color:var(--ink)}
+.pday[aria-pressed=true] i{background:rgba(23,17,10,.85);color:var(--gold2)}
+.pday[aria-pressed=true] .pday-r{opacity:1;box-shadow:0 0 0 1px rgba(23,17,10,.35)}
+.pday[aria-pressed=true] .pday-r.e{box-shadow:none}
 /* v5.7: jerarquía de la tarjeta de partido. Antes partido y picks tenían el mismo tamaño y todo se veía plano:
    ahora la cabecera del partido es una franja propia (fondo, raya dorada, liga arriba en versalitas y equipos grandes)
    y los picks quedan debajo, más livianos; más aire entre un partido y otro */
@@ -1075,7 +1092,7 @@ const state = {
   sel: null, selPick: null, selValor: false, open: {}, pins: [], first: true,
   mine: {}, mineSt: {}, mineErr: null, opsErr: null, mineBusy: 0, mineStamp: null, mineStarted: false, mSport: 'all', mStatus: 'all', mSel: null,
   cov: [], covErr: null, covBusy: 0, covStarted: false, tk: [], tkErr: null, tkBusy: 0, tkStarted: false, rTab: TK_PUBLIC ? 'tk' : 'cal', fav: {}, favSt: 'local', favErr: null, favOpen: {},
-  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pMod: 'all', pLg: 'all', pSp: 'all', pCards: store('pcards') === '1'
+  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pMod: 'all', pLg: 'all', pSp: 'all', pDay: null, pCards: store('pcards') === '1'
 };
 if(!TABS.some(function(t){ return t[0] === state.tab; })) state.tab = 'picks';
 try{ state.pins = JSON.parse(store('pins') || '[]') || []; }catch(e){ state.pins = []; }
@@ -1323,7 +1340,18 @@ function vPru(){
   const list = all.filter(function(r){ return inSp(r) && inMod(r) && inLg(r); });
   const t = todayLima(), days = {};
   list.forEach(function(r){ (days[r.date] = days[r.date] || []).push(r); });
-  const dk = Object.keys(days).sort(function(a, b){ const fa = a >= t, fb = b >= t; return fa !== fb ? (fa ? -1 : 1) : fa ? (a < b ? -1 : 1) : (a < b ? 1 : -1); });
+  /* 09/12 noche (Alejandro): selector de días. Se ve un día a la vez (o "Todos"); de entrada hoy, si hoy no hay nada con los
+     filtros, el próximo día con picks y, si no, el último jugado. Si el día elegido queda vacío al cambiar filtros, se mueve solo. */
+  const dAsc = Object.keys(days).sort();
+  if(state.pDay !== 'all' && !days[state.pDay]) state.pDay = !dAsc.length ? 'all' : days[t] ? t : (dAsc.filter(function(d){ return d > t; })[0] || dAsc[dAsc.length - 1]);
+  const dk = state.pDay !== 'all' ? [state.pDay] : Object.keys(days).sort(function(a, b){ const fa = a >= t, fb = b >= t; return fa !== fb ? (fa ? -1 : 1) : fa ? (a < b ? -1 : 1) : (a < b ? 1 : -1); });
+  const dayBtn = function(d, rows){
+    const s = tkStats(rows), on = state.pDay === d, past = d !== 'all' && d < t;
+    return '<button type="button" class="pday' + (past ? ' past' : '') + (d === t ? ' today' : '') + '" data-act="pday" data-val="' + d + '" data-fid="pd-' + d + '" aria-pressed="' + on + '"' + (d === 'all' ? '' : ' aria-label="' + esc(dayLong(d)) + '"') + '>' +
+      '<b>' + (d === 'all' ? 'Todos' : esc(dayWord(d))) + '</b><span>' + (d === 'all' ? 'los días' : esc(dayShort(d))) + '</span><i class="n">' + rows.length + '</i>' +
+      (s.done ? '<u class="pday-r" title="' + s.w + ' G · ' + s.l + ' P"><em style="width:' + Math.round(100 * s.w / Math.max(1, s.w + s.l)) + '%"></em></u>' : '<u class="pday-r e"></u>') + '</button>';
+  };
+  const dayStrip = list.length ? '<p class="pf-l">Día</p><div class="strip pdays" role="group" aria-label="Días de ' + esc(state.pLg !== 'all' ? state.pLg : state.pSp !== 'all' ? state.pSp : 'todos los deportes') + '">' + dayBtn('all', list) + dAsc.map(function(d){ return dayBtn(d, days[d]); }).join('') + '</div>' : '';
   const chip = function(act, val, fid, on, label, n){ return '<button type="button" class="chip" data-act="' + act + '" data-val="' + esc(val) + '" data-fid="' + fid + '" aria-pressed="' + on + '">' + esc(label) + ' <b>' + n + '</b></button>'; };
   /* deporte: una tarjeta por deporte con su pelota animada, cuántos picks tiene y su récord; al elegirlo se abre la rama de sus ligas */
   const ALL_IC = '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="hop"><circle cx="16" cy="15" r="8" fill="#fff" stroke="#0B1D27" stroke-width="1.6"/><circle cx="32" cy="15" r="8" fill="#D6E64A" stroke="#6B7A12" stroke-width="1.4"/><circle cx="16" cy="31" r="8" fill="#EE8236" stroke="#6B2E0E" stroke-width="1.4"/><circle cx="32" cy="31" r="8" fill="#8B7CF6" stroke="#3B2F8F" stroke-width="1.4"/></g></svg>';
@@ -1344,6 +1372,7 @@ function vPru(){
       '<div class="plg-br"><p class="pf-l">' + (/e-?sports?/i.test(state.pSp) ? 'Juegos' : /tenis/i.test(state.pSp) ? 'Torneos' : 'Ligas') + ' de ' + esc(state.pSp) + '</p>' +
       '<div class="strip pmods plgs" role="group" aria-label="Ligas de ' + esc(state.pSp) + '">' + chip('plg', 'all', 'pl-all', state.pLg === 'all', /e-?sports?|tenis/i.test(state.pSp) ? 'Todos' : 'Todas', all.filter(function(r){ return inSp(r) && inMod(r); }).length) +
       lgList.map(function(k, i){ const n = cL(k); return n || state.pLg === k ? lgChip(k, i, n) : ''; }).join('') + '</div></div>') +
+    dayStrip +
     '<p class="pf-l">Modelo</p><div class="strip pmods" role="group" aria-label="Modelo">' + chip('pmod', 'all', 'pm-all', state.pMod === 'all', 'Todos', all.filter(function(r){ return inSp(r) && inLg(r); }).length) +
     models.map(function(k, i){ const n = cM(k); return n || state.pMod === k ? chip('pmod', k, 'pm-' + i, state.pMod === k, k, n) : ''; }).join('') + '</div>';
   if(state.pMod !== 'all' || state.pLg !== 'all' || state.pSp !== 'all'){
@@ -1357,7 +1386,8 @@ function vPru(){
     if(shown >= 200) return;
     const rs = days[d].sort(function(a, b){ return a.h.min - b.h.min || a.lg.localeCompare(b.lg, 'es') || a.match.localeCompare(b.match, 'es'); }).slice(0, 200 - shown);
     shown += rs.length;
-    html += '<h4 class="pq-day' + (d < t ? ' past' : '') + '"><b>' + esc(dayWord(d)) + '</b> ' + esc(dayShort(d)) + '<small>' + days[d].length + (days[d].length === 1 ? ' pick' : ' picks') + (d < t ? ' · ya jugado' : '') + '</small></h4>' +
+    const ds = tkStats(days[d]);
+    html += '<h4 class="pq-day' + (d < t ? ' past' : '') + '"><b>' + esc(dayWord(d)) + '</b> ' + esc(dayShort(d)) + '<small>' + days[d].length + (days[d].length === 1 ? ' pick' : ' picks') + (ds.done ? ' · ' + ds.w + ' G · ' + ds.l + ' P' : '') + (d < t ? ' · ya jugado' : '') + '</small></h4>' +
       rs.map(function(r){
         const c = /Gan/.test(r.res) ? 'win' : /Perd/.test(r.res) ? 'loss' : r.res === 'Nulo' ? 'void' : 'off';
         const hr = r.h.min === 99999 ? (r.hour || '') : r.h.label + ' ' + r.h.ap;
@@ -2121,6 +2151,9 @@ function render(){
     '<footer class="foot"><p>Probabilidad conservadora de Libra (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
   const sd = app.querySelector('.side'); if(sd && keep) sd.scrollTop = keep;
   Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ const v = sx[s.getAttribute('aria-label')]; if(v) s.scrollLeft = v; });
+  /* la franja de días de Pruebas, la primera vez, se abre con el día elegido a la vista */
+  const pdStrip = app.querySelector('.pdays'), pdOn = pdStrip && pdStrip.querySelector('[aria-pressed=true]');
+  if(pdOn && !sx[pdStrip.getAttribute('aria-label')]){ const a = pdStrip.getBoundingClientRect(), o = pdOn.getBoundingClientRect(); pdStrip.scrollLeft = Math.max(0, pdStrip.scrollLeft + o.left - a.left - (a.width - o.width) / 2); }
   if(Math.abs(window.scrollY - y0) > 1) window.scrollTo(0, y0);
   if(anc){
     const el = app.querySelector('[data-fid="' + anc.fid.replace(/"/g, '') + '"]');
@@ -2173,6 +2206,7 @@ document.addEventListener('click', function(ev){
     if(state.pMod !== 'all' && val !== 'all' && !state.pru.some(function(r){ return (r.sport || 'Otros') === val && r.model === state.pMod; })) state.pMod = 'all';
     render(); return;
   }
+  if(act === 'pday'){ state.pDay = val; render(); return; }
   if(act === 'pcards'){ state.pCards = !state.pCards; store('pcards', state.pCards ? '1' : '0'); render(); return; }
   if(act === 'day'){ state.day = val; state.sel = null; state.mSel = null; state.jumped = null; render(); return; }
   if(act === 'goday'){ state.day = val; state.sec = b.getAttribute('data-sec') || state.sec; state.sel = null; state.jumped = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
