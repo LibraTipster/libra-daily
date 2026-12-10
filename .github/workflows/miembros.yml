@@ -1,14 +1,25 @@
 name: Area de miembros
 
+# GitHub no garantiza los cron: el 09/12 de 48 corridas programadas salieron 2 y la web quedo congelada a las 16:29.
+# Por eso la web se mantiene sola en CADENA: cada corrida publica los datos, espera unos minutos y lanza la siguiente
+# (workflow_dispatch con el token del propio workflow, que GitHub si permite). Ademas:
+#   - si "Liquidar picks" lleva mas de 55 min sin correr, la cadena la lanza (sus cron tambien se pierden);
+#   - cuando termina una liquidacion, la web se publica de inmediato (workflow_run), con los resultados nuevos;
+#   - el cron queda de respaldo: si la cadena se corta, la primera corrida programada que llegue la reinicia.
+# Solo hay una cadena viva: el grupo "pages" cancela la corrida vieja cuando entra una nueva.
 on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch: {}
+  workflow_run:
+    workflows: ["Liquidar picks"]
+    types: [completed]
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -17,6 +28,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,9 +48,34 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # la cadena sigue aunque esta corrida haya fallado (por ejemplo, Notion caido un momento); solo se corta si la cancelan
+  siguiente:
+    needs: [build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Liquidar si hace mas de 55 min que no corre
+        continue-on-error: true
+        run: |
+          ultima=$(gh run list --workflow liquidar.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty')
+          edad=999999
+          if [ -n "$ultima" ]; then edad=$(( $(date +%s) - $(date -d "$ultima" +%s) )); fi
+          echo "Ultima liquidacion: ${ultima:-nunca} (hace ${edad} s)"
+          if [ "$edad" -gt 3300 ]; then gh workflow run liquidar.yml && echo "Liquidacion lanzada"; fi
+      - name: Esperar y lanzar la siguiente actualizacion
+        run: |
+          sleep 420
+          gh workflow run miembros.yml
+          echo "Siguiente actualizacion lanzada"
