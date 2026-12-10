@@ -641,6 +641,45 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pq-day.past b{color:var(--tx)}
 .pq-day+.pq{border-top:0}
 .pq-hr{color:var(--tx);font-weight:600}
+/* Pruebas 09/12: sección desplegable "Rendimiento por modelo" y filtro deporte → liga */
+.pmx{margin-top:14px;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(226,184,78,.11),transparent 55%),var(--s1);overflow:hidden}
+.pmx.open{border-color:#3a3220}
+.pmx-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
+.pmx-h:hover{background:rgba(255,255,255,.02)}
+.pmx-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 6px 18px rgba(226,184,78,.18)}
+.pmx-ic svg{width:23px;height:23px}
+.pmx-t{flex:1;display:flex;flex-direction:column;gap:3px}
+.pmx-t b{font:700 20px/1.05 var(--num);letter-spacing:.01em}
+.pmx-t small{font-size:12.5px;color:var(--mu);line-height:1.35}
+.pmx-dots{flex:none;display:flex;flex-wrap:wrap;gap:4px;max-width:220px;justify-content:flex-end}
+.pmx-dots i{width:9px;height:9px;border-radius:50%;background:var(--s3);box-shadow:inset 0 0 0 1.5px var(--mu2)}
+.pmx-dots i.ok{background:var(--pos);box-shadow:none}.pmx-dots i.no{background:var(--neg);box-shadow:none}.pmx-dots i.rv{background:var(--gold);box-shadow:none}
+.pmx-a{flex:none;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:99px;background:var(--gsoft);color:var(--gold2);font-size:12.5px;font-weight:600;white-space:nowrap}
+.pmx-a .chev{transform:rotate(45deg);border-color:var(--gold2);margin:0 0 3px}
+.pmx.open .pmx-a .chev{transform:rotate(-135deg);margin:3px 0 0}
+.pmx .perf{margin:0;padding:2px 14px 14px;animation:pmxIn .25s ease-out}
+@keyframes pmxIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.pmx-dots{display:none}.pmx-a{width:34px;padding:0;justify-content:center}.pmx-a .lb{display:none}.pmx-h{padding:13px 12px;gap:11px}}
+.psp{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:4px 0 2px}
+@media(min-width:900px){.psp{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+.psp-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--s2),var(--s1));text-align:left;transition:border-color .15s,transform .15s}
+.psp-t:hover{border-color:var(--mu2);transform:translateY(-1px)}
+.psp-t.z{opacity:.45}
+.psp-i{height:36px;margin-bottom:2px}
+.psp-i svg.ico{width:36px;height:36px;display:block;overflow:visible}
+.psp-c{position:absolute;top:9px;right:12px;font:700 22px/1 var(--num);color:var(--mu)}
+.psp-n{font-weight:600;font-size:14px;color:var(--tx)}
+.psp-t small{font-size:11.5px;color:var(--mu)}
+.psp-t[aria-pressed=true]{border-color:var(--gold);background:radial-gradient(130% 120% at 100% 0%,rgba(226,184,78,.24),transparent 62%),var(--s2);box-shadow:inset 0 0 0 1px var(--gold),0 8px 22px rgba(226,184,78,.10)}
+.psp-t[aria-pressed=true] .psp-c{color:var(--gold2)}
+.psp-t[aria-pressed=true] .ico .hop,.psp-t:hover .ico .hop{animation:hop 1.05s ease-in-out infinite}
+.psp-t[aria-pressed=true] .ico .rot{animation:roll 2.4s linear infinite}
+@media(max-width:560px){.psp{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:7px}.psp-t{padding:9px 10px;border-radius:14px}.psp-i{height:30px}.psp-i svg.ico{width:30px;height:30px}.psp-c{top:8px;right:10px;font-size:19px}.psp-n{font-size:13px}.psp-t small{font-size:11px}}
+.psp-hint{margin:8px 2px 0;font-size:12.5px;color:var(--mu2)}
+.plg-br{position:relative;margin:10px 0 2px 16px;padding:0 0 2px 14px;border-left:2px solid var(--gold);animation:pmxIn .22s ease-out}
+.plg-br::before{content:"";position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--s1)}
+.plg-br .pf-l{margin-top:0;color:var(--gold2)}
+.plgs .chip .lg-flag{width:20px;height:13px;border-radius:3px}
 /* v5.7: jerarquía de la tarjeta de partido. Antes partido y picks tenían el mismo tamaño y todo se veía plano:
    ahora la cabecera del partido es una franja propia (fondo, raya dorada, liga arriba en versalitas y equipos grandes)
    y los picks quedan debajo, más livianos; más aire entre un partido y otro */
@@ -1036,7 +1075,7 @@ const state = {
   sel: null, selPick: null, selValor: false, open: {}, pins: [], first: true,
   mine: {}, mineSt: {}, mineErr: null, opsErr: null, mineBusy: 0, mineStamp: null, mineStarted: false, mSport: 'all', mStatus: 'all', mSel: null,
   cov: [], covErr: null, covBusy: 0, covStarted: false, tk: [], tkErr: null, tkBusy: 0, tkStarted: false, rTab: TK_PUBLIC ? 'tk' : 'cal', fav: {}, favSt: 'local', favErr: null, favOpen: {},
-  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pMod: 'all', pLg: 'all'
+  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pMod: 'all', pLg: 'all', pSp: 'all', pCards: store('pcards') === '1'
 };
 if(!TABS.some(function(t){ return t[0] === state.tab; })) state.tab = 'picks';
 try{ state.pins = JSON.parse(store('pins') || '[]') || []; }catch(e){ state.pins = []; }
@@ -1255,28 +1294,61 @@ function vPru(){
     '<dl class="kpis k3"><div><dt>Picks en prueba</dt><dd class="n">' + tot.n + '<small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</small></dd></div>' +
     '<div><dt>Resueltos</dt><dd class="n">' + tot.done + '<small>' + tot.w + ' G · ' + tot.l + ' P</small></dd></div>' +
     '<div><dt>Pendientes</dt><dd class="n">' + tot.pend + '</dd></div></dl>';
-  html += '<div class="perf">' + models.map(function(k){ return pruCard(k, by[k]); }).join('') + '</div>';
-  /* lista: filtro por modelo × liga (los conteos de cada botón respetan el otro filtro) y agrupada por día y hora:
+  /* 09/12 (Alejandro): las tarjetas de cada modelo van dentro de una sección desplegable (cerrada de entrada) para que la
+     página no sea tan larga; las tarjetas no cambian. La cabecera resume cuántos modelos hay y en qué estado está cada uno. */
+  const sts = models.map(function(k){ return pruStatus(by[k], tkStats(by[k]))[0]; });
+  const nSt = function(c){ return sts.filter(function(x){ return x === c; }).length; };
+  const stTxt = [[nSt('ok'), ' listo para graduar', ' listos para graduar'], [nSt('rv') + nSt('wt'), ' midiendo', ' midiendo'], [nSt('no'), ' a revisar', ' a revisar']]
+    .filter(function(x){ return x[0]; }).map(function(x){ return x[0] + (x[0] === 1 ? x[1] : x[2]); }).join(' · ');
+  const cOpen = !!state.pCards;
+  html += '<section class="pmx' + (cOpen ? ' open' : '') + '"><button type="button" class="pmx-h" data-act="pcards" data-fid="pcards" aria-expanded="' + cOpen + '">' +
+    '<span class="pmx-ic">' + svgI('pruebas', 1.8) + '</span><span class="pmx-t"><b>Rendimiento por modelo</b><small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + (stTxt ? ' · ' + esc(stTxt) : '') + '</small></span>' +
+    '<span class="pmx-dots" aria-hidden="true">' + sts.slice(0, 18).map(function(c){ return '<i class="' + c + '"></i>'; }).join('') + '</span>' +
+    '<span class="pmx-a"><span class="lb">' + (cOpen ? 'Ocultar' : 'Ver modelos') + '</span><span class="chev"></span></span></button>' +
+    (cOpen ? '<div class="perf">' + models.map(function(k){ return pruCard(k, by[k]); }).join('') + '</div>' : '') + '</section>';
+  /* lista: deporte → liga de ese deporte, y modelo (los conteos de cada botón respetan los otros filtros); agrupada por día y hora:
      primero hoy y lo que viene (en orden), después lo ya jugado (lo más reciente primero) */
+  const spOf = function(r){ return r.sport || 'Otros'; };
+  const sps = {};
+  all.forEach(function(r){ sps[spOf(r)] = 1; });
+  if(state.pSp !== 'all' && !sps[state.pSp]) state.pSp = 'all';
+  const spList = Object.keys(sps).sort(function(a, b){ const ia = SPORTS.indexOf(a), ib = SPORTS.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'es'); });
+  const inSp = function(r){ return state.pSp === 'all' || spOf(r) === state.pSp; };
   const lgs = {};
-  all.forEach(function(r){ lgs[r.lg] = (lgs[r.lg] || 0) + 1; });
-  if(state.pLg !== 'all' && !lgs[state.pLg]) state.pLg = 'all';
+  all.filter(inSp).forEach(function(r){ lgs[r.lg] = (lgs[r.lg] || 0) + 1; });
+  if(state.pSp === 'all' || (state.pLg !== 'all' && !lgs[state.pLg])) state.pLg = 'all';
   const inMod = function(r){ return state.pMod === 'all' || r.model === state.pMod; }, inLg = function(r){ return state.pLg === 'all' || r.lg === state.pLg; };
-  const cM = function(k){ return all.filter(function(r){ return r.model === k && inLg(r); }).length; }, cL = function(k){ return all.filter(function(r){ return r.lg === k && inMod(r); }).length; };
+  const cM = function(k){ return all.filter(function(r){ return r.model === k && inSp(r) && inLg(r); }).length; }, cL = function(k){ return all.filter(function(r){ return r.lg === k && inSp(r) && inMod(r); }).length; };
   const lgList = Object.keys(lgs).sort(function(a, b){ return lgs[b] - lgs[a] || a.localeCompare(b, 'es'); });
-  const list = all.filter(function(r){ return inMod(r) && inLg(r); });
+  const list = all.filter(function(r){ return inSp(r) && inMod(r) && inLg(r); });
   const t = todayLima(), days = {};
   list.forEach(function(r){ (days[r.date] = days[r.date] || []).push(r); });
   const dk = Object.keys(days).sort(function(a, b){ const fa = a >= t, fb = b >= t; return fa !== fb ? (fa ? -1 : 1) : fa ? (a < b ? -1 : 1) : (a < b ? 1 : -1); });
   const chip = function(act, val, fid, on, label, n){ return '<button type="button" class="chip" data-act="' + act + '" data-val="' + esc(val) + '" data-fid="' + fid + '" aria-pressed="' + on + '">' + esc(label) + ' <b>' + n + '</b></button>'; };
+  /* deporte: una tarjeta por deporte con su pelota animada, cuántos picks tiene y su récord; al elegirlo se abre la rama de sus ligas */
+  const ALL_IC = '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g class="hop"><circle cx="16" cy="15" r="8" fill="#fff" stroke="#0B1D27" stroke-width="1.6"/><circle cx="32" cy="15" r="8" fill="#D6E64A" stroke="#6B7A12" stroke-width="1.4"/><circle cx="16" cy="31" r="8" fill="#EE8236" stroke="#6B2E0E" stroke-width="1.4"/><circle cx="32" cy="31" r="8" fill="#8B7CF6" stroke="#3B2F8F" stroke-width="1.4"/></g></svg>';
+  const spTile = function(val, i, icon, label, rows){
+    const s = tkStats(rows), on = state.pSp === val;
+    return '<button type="button" class="psp-t' + (rows.length ? '' : ' z') + '" data-act="psp" data-val="' + esc(val) + '" data-fid="ps-' + i + '" aria-pressed="' + on + '">' +
+      '<span class="psp-i">' + icon + '</span><span class="psp-c n">' + rows.length + '</span><span class="psp-n">' + esc(label) + '</span>' +
+      '<small>' + (s.done ? s.w + ' G · ' + s.l + ' P' : rows.length ? 'por jugarse' : 'sin picks') + '</small></button>';
+  };
+  const lgChip = function(k, i, n){
+    const on = state.pLg === k, lb = k.replace(/^Tenis · /, '');
+    return '<button type="button" class="chip" data-act="plg" data-val="' + esc(k) + '" data-fid="pl-' + i + '" aria-pressed="' + on + '">' + LGF.html(k, state.pSp) + esc(lb) + ' <b>' + n + '</b></button>';
+  };
   html += '<section class="card wide pru-l"><h3>Picks en prueba</h3>' +
-    '<p class="pf-l">Modelo</p><div class="strip pmods" role="group" aria-label="Modelo">' + chip('pmod', 'all', 'pm-all', state.pMod === 'all', 'Todos', all.filter(inLg).length) +
-    models.map(function(k, i){ const n = cM(k); return n || state.pMod === k ? chip('pmod', k, 'pm-' + i, state.pMod === k, k, n) : ''; }).join('') + '</div>' +
-    (lgList.length > 1 ? '<p class="pf-l">Liga</p><div class="strip pmods plgs" role="group" aria-label="Liga">' + chip('plg', 'all', 'pl-all', state.pLg === 'all', 'Todas las ligas', all.filter(inMod).length) +
-      lgList.map(function(k, i){ const n = cL(k); return n || state.pLg === k ? chip('plg', k, 'pl-' + i, state.pLg === k, k, n) : ''; }).join('') + '</div>' : '');
-  if(state.pMod !== 'all' || state.pLg !== 'all'){
+    '<p class="pf-l">Deporte</p><div class="psp" role="group" aria-label="Deporte">' + spTile('all', 'all', ALL_IC, 'Todos', all.filter(inMod)) +
+    spList.map(function(sp, i){ return spTile(sp, i, sportIcon(sp), sp, all.filter(function(r){ return spOf(r) === sp && inMod(r); })); }).join('') + '</div>' +
+    (state.pSp === 'all' ? '<p class="psp-hint">Elige un deporte para ver sus ligas.</p>' :
+      '<div class="plg-br"><p class="pf-l">' + (/e-?sports?/i.test(state.pSp) ? 'Juegos' : /tenis/i.test(state.pSp) ? 'Torneos' : 'Ligas') + ' de ' + esc(state.pSp) + '</p>' +
+      '<div class="strip pmods plgs" role="group" aria-label="Ligas de ' + esc(state.pSp) + '">' + chip('plg', 'all', 'pl-all', state.pLg === 'all', /e-?sports?|tenis/i.test(state.pSp) ? 'Todos' : 'Todas', all.filter(function(r){ return inSp(r) && inMod(r); }).length) +
+      lgList.map(function(k, i){ const n = cL(k); return n || state.pLg === k ? lgChip(k, i, n) : ''; }).join('') + '</div></div>') +
+    '<p class="pf-l">Modelo</p><div class="strip pmods" role="group" aria-label="Modelo">' + chip('pmod', 'all', 'pm-all', state.pMod === 'all', 'Todos', all.filter(function(r){ return inSp(r) && inLg(r); }).length) +
+    models.map(function(k, i){ const n = cM(k); return n || state.pMod === k ? chip('pmod', k, 'pm-' + i, state.pMod === k, k, n) : ''; }).join('') + '</div>';
+  if(state.pMod !== 'all' || state.pLg !== 'all' || state.pSp !== 'all'){
     const s = tkStats(list);
-    html += '<p class="pq-sum"><b>' + esc([state.pLg !== 'all' ? state.pLg : '', state.pMod !== 'all' ? state.pMod : ''].filter(Boolean).join(' · ')) + '</b> ' + list.length + (list.length === 1 ? ' pick' : ' picks') +
+    html += '<p class="pq-sum"><b>' + esc([state.pLg !== 'all' ? state.pLg.replace(/^Tenis · /, '') : state.pSp !== 'all' ? state.pSp : '', state.pMod !== 'all' ? state.pMod : ''].filter(Boolean).join(' · ')) + '</b> ' + list.length + (list.length === 1 ? ' pick' : ' picks') +
       (s.done ? ' · ' + s.w + ' G · ' + s.l + ' P · acierto ' + pc(s.rate, 0) + (s.nu ? ' · ' + fmtU(s.u) : '') : '') + (s.pend ? ' · ' + s.pend + ' por jugarse' : '') + '</p>';
   }
   if(!list.length) html += '<div class="empty"><b>Nada con este filtro.</b></div>';
@@ -2025,6 +2097,8 @@ function vCov(){
 }
 
 /* ---------- render ---------- */
+let lastTap = null;
+const FIXED_BOX = '.side, .nav-side, .tabs-bot, .top, .slipbar';
 function render(){
   const app = document.getElementById('app');
   const fe = document.activeElement, fid = fe && fe.getAttribute ? fe.getAttribute('data-fid') : null;
@@ -2037,9 +2111,22 @@ function render(){
   const selOn = !!det;
   const side = selOn ? '<div class="scrim on" data-act="close" aria-hidden="true"></div><aside class="side on" aria-label="Ficha del pick">' + det + '</aside>' : '';
   const keep = app.querySelector('.side') ? app.querySelector('.side').scrollTop : 0;
+  /* 09/12: en el teléfono, tocar una liga en Pruebas llevaba la página arriba. Al redibujar se conserva la altura mientras
+     se reemplaza el contenido, el desplazamiento de cada franja horizontal y la posición del botón tocado. */
+  const y0 = window.scrollY, anc = lastTap && Date.now() - lastTap.t < 1500 ? lastTap : null; lastTap = null;
+  const sx = {};
+  Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ if(s.scrollLeft) sx[s.getAttribute('aria-label')] = s.scrollLeft; });
+  app.style.minHeight = app.offsetHeight + 'px';
   app.innerHTML = vSideNav() + '<div class="main-col">' + vTop() + '<main class="page"><div class="wrap"><div class="layout' + (selOn ? ' det-on' : '') + '"><div class="content">' + body +
     '<footer class="foot"><p>Probabilidad conservadora de Libra (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
   const sd = app.querySelector('.side'); if(sd && keep) sd.scrollTop = keep;
+  Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ const v = sx[s.getAttribute('aria-label')]; if(v) s.scrollLeft = v; });
+  if(Math.abs(window.scrollY - y0) > 1) window.scrollTo(0, y0);
+  if(anc){
+    const el = app.querySelector('[data-fid="' + anc.fid.replace(/"/g, '') + '"]');
+    if(el && !el.closest(FIXED_BOX)){ const d = el.getBoundingClientRect().top - anc.top; if(Math.abs(d) > 1) window.scrollBy(0, d); }
+  }
+  app.style.minHeight = '';
   document.body.classList.toggle('lock', selOn && !wide());
   if(fid){ const el = app.querySelector('[data-fid="' + fid.replace(/"/g, '') + '"]'); if(el && !el.disabled){ try{ el.focus({ preventScroll: true }); if(el.tagName === 'INPUT'){ const L = el.value.length; el.setSelectionRange(L, L); } }catch(e){} } }
 }
@@ -2067,6 +2154,9 @@ document.addEventListener('click', function(ev){
   const b = ev.target.closest && ev.target.closest('[data-act]');
   if(!b) return;
   const act = b.getAttribute('data-act'), val = b.getAttribute('data-val');
+  /* el botón tocado queda en el mismo lugar de la pantalla después de redibujar (render lo usa) */
+  const bf = b.getAttribute('data-fid');
+  lastTap = bf && !b.closest(FIXED_BOX) ? { fid: bf, top: b.getBoundingClientRect().top, t: Date.now() } : null;
   if(act === 'tab'){ ev.preventDefault(); return setTab(val); }
   if(act === 'sec'){ state.sec = val; state.sel = null; render(); return; }
   if(act === 'fam'){ state.fam = val; render(); return; }
@@ -2077,6 +2167,13 @@ document.addEventListener('click', function(ev){
   if(act === 'refresh'){ loadAll(true); if(state.mineStarted) loadMine(true); if(state.covStarted) loadCov(true); if(state.tkStarted) loadTk(true); if(state.pruStarted) loadPru(true); return; }
   if(act === 'pmod'){ state.pMod = val; render(); return; }
   if(act === 'plg'){ state.pLg = val; render(); return; }
+  if(act === 'psp'){
+    if(state.pSp !== val){ state.pSp = val; state.pLg = 'all'; }
+    /* si el modelo elegido no tiene picks en ese deporte, se suelta el modelo (nunca queda una lista vacía por arrastre) */
+    if(state.pMod !== 'all' && val !== 'all' && !state.pru.some(function(r){ return (r.sport || 'Otros') === val && r.model === state.pMod; })) state.pMod = 'all';
+    render(); return;
+  }
+  if(act === 'pcards'){ state.pCards = !state.pCards; store('pcards', state.pCards ? '1' : '0'); render(); return; }
   if(act === 'day'){ state.day = val; state.sel = null; state.mSel = null; state.jumped = null; render(); return; }
   if(act === 'goday'){ state.day = val; state.sec = b.getAttribute('data-sec') || state.sec; state.sel = null; state.jumped = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if(act === 'sport'){ state.sport = val; store('sport', val); render(); return; }
