@@ -1,4 +1,4 @@
-# Calibración real (actualizada 2026-12-10, hora de Lima)
+# Calibración real (actualizada 2026-12-11, hora de Lima)
 
 Todos los picks publicados y resueltos (sin nulos): 2078, acierto real 72.9% con 75.9% prometido (brecha -3.0). Dinero (1990 con cuota): cuota media 1.30, equilibrio 77.1%, yield -6.0% (-116.7 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
@@ -203,12 +203,12 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Corners · Más | 160 | 113-47 | 71% | 76% | -5 | +2.2 | OK | 1.31 | 77% | -7.5% (-11.9u) | PIERDE |
 | Corners · Menos | 120 | 78-42 | 65% | 76% | -11 | +1.6 | TOPE | 1.30 | 77% | -15.8% (-18.8u) | PIERDE |
 | Doble oportunidad · Otro | 61 | 44-17 | 72% | 76% | -4 |  | OK | 1.28 | 78% | -8.1% (-4.9u) | PIERDE |
-| Otro · Otro | 52 | 39-13 | 75% | 75% | -0 |  | OK | 1.27 | 79% | -4.8% (-2.5u) | PIERDE |
-| Total de games · Menos | 36 | 27-9 | 75% | 76% | -1 |  | OK | 1.27 | 79% | -4.4% (-1.6u) | PIERDE |
+| Otro · Otro | 47 | 36-11 | 77% | 75% | +1 |  | OK | 1.27 | 79% | -2.7% (-1.3u) | PIERDE |
+| Total de games · Menos | 31 | 23-8 | 74% | 76% | -2 |  | OK | 1.27 | 79% | -5.6% (-1.7u) | PIERDE |
 | Tarjetas · Más | 26 | 19-7 | 73% | 76% | -3 | +1.1 | OK | 1.28 | 78% | -6.3% (-1.6u) | muestra chica |
 | Tiros · Más | 17 | 11-6 | 65% | 73% | -8 | +0.4 | BLOQUEADA | 1.44 | 71% | -7.9% (-1.1u) | muestra chica |
 | Tiros · Menos | 12 | 10-2 | 83% | 74% | +9 | +0.9 | muestra chica | 1.33 | 75% | +10.0% (+1.2u) | muestra chica |
-| Ganar un set · Otro | 12 | 6-6 | 50% | 75% | -25 |  | muestra chica | 1.27 | 79% | -36.5% (-4.4u) | muestra chica |
 | Total de games · Más | 11 | 8-3 | 73% | 74% | -2 |  | muestra chica | 1.25 | 80% | -8.2% (-0.9u) | muestra chica |
 | Tarjetas · Menos | 10 | 7-3 | 70% | 77% | -7 | +1.5 | muestra chica | 1.30 | 77% | -8.6% (-0.9u) | muestra chica |
 | Ambos anotan · Otro | 9 | 4-5 | 44% | 75% | -31 |  | muestra chica | 1.31 | 77% | -40.4% (-3.6u) | muestra chica |
+| Ganar un set · Otro | 9 | 6-3 | 67% | 75% | -8 |  | muestra chica | 1.27 | 79% | -15.3% (-1.4u) | muestra chica |
