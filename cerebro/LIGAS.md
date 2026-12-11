@@ -22,7 +22,7 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
 | Premier League | 137 | 74% | 76% | -2 | Tarjetas · Más (7-4, 64%) | Tiros · Menos (12-1, 92%) |
 | Selecciones UEFA | 107 | 74% | 77% | -3 | Corners · Menos (8-7, 53%) | Goles · Más (17-2, 89%) |
-| LaLiga | 110 | 75% | 75% | -1 | Corners · Menos (6-3, 67%) | Tiros · Menos (6-0, 100%) |
+| LaLiga | 111 | 74% | 75% | -2 | Corners · Menos (6-3, 67%) | Tiros · Menos (6-0, 100%) |
 | Süper Lig | 69 | 75% | 76% | -0 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Eliteserien | 57 | 75% | 75% | +0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
 | Ligue 1 | 98 | 78% | 77% | +1 | Goles · Otro (3-3, 50%) | Tiros · Menos (7-0, 100%) |
