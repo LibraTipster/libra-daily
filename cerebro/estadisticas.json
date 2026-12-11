@@ -1,19 +1,19 @@
 {
  "actualizado": "2026-12-11",
  "total": {
-  "n": 2080,
-  "g": 1516,
+  "n": 2081,
+  "g": 1517,
   "p": 564,
   "tasa": 72.9,
   "prometida": 75.9,
   "brecha": -3.0,
   "holgura_media": 1.3,
   "veredicto": "OK",
-  "n_cuota": 1992,
+  "n_cuota": 1993,
   "cuota_media": 1.302,
   "equilibrio": 77.1,
   "yield": -6.0,
-  "unidades": -117.39,
+  "unidades": -117.13,
   "dinero": "PIERDE"
  },
  "mercado_dir": {
@@ -114,19 +114,19 @@
    "dinero": "PIERDE"
   },
   "Otro|Otro": {
-   "n": 84,
-   "g": 60,
+   "n": 85,
+   "g": 61,
    "p": 24,
-   "tasa": 71.4,
+   "tasa": 71.8,
    "prometida": 75.1,
-   "brecha": -3.6,
+   "brecha": -3.4,
    "holgura_media": null,
    "veredicto": "OK",
-   "n_cuota": 79,
+   "n_cuota": 80,
    "cuota_media": 1.273,
-   "equilibrio": 78.6,
-   "yield": -8.4,
-   "unidades": -6.6,
+   "equilibrio": 78.7,
+   "yield": -7.9,
+   "unidades": -6.34,
    "dinero": "PIERDE"
   },
   "Total de games|Menos": {
@@ -1912,19 +1912,19 @@
  },
  "seccion": {
   "Normal": {
-   "n": 2002,
-   "g": 1478,
+   "n": 2003,
+   "g": 1479,
    "p": 524,
    "tasa": 73.8,
    "prometida": 76.2,
    "brecha": -2.4,
    "holgura_media": 1.34,
    "veredicto": "OK",
-   "n_cuota": 1914,
+   "n_cuota": 1915,
    "cuota_media": 1.288,
    "equilibrio": 77.8,
    "yield": -5.7,
-   "unidades": -109.63,
+   "unidades": -109.37,
    "dinero": "PIERDE"
   },
   "Valor": {
@@ -1946,19 +1946,19 @@
  },
  "cuota": {
   "Normal|1.22-1.29": {
-   "n": 1174,
-   "g": 879,
+   "n": 1175,
+   "g": 880,
    "p": 295,
    "tasa": 74.9,
    "prometida": 76.9,
    "brecha": -2.0,
    "holgura_media": 1.38,
    "veredicto": "OK",
-   "n_cuota": 1174,
+   "n_cuota": 1175,
    "cuota_media": 1.253,
    "equilibrio": 79.8,
-   "yield": -6.3,
-   "unidades": -73.59,
+   "yield": -6.2,
+   "unidades": -73.33,
    "dinero": "PIERDE"
   },
   "Normal|1.30-1.39": {
