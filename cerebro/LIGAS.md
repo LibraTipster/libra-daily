@@ -14,8 +14,8 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Conference League | 45 | 71% | 77% | -6 | Doble oportunidad · Otro (3-3, 50%) | Goles · Más (11-3, 79%) |
 | Allsvenskan | 42 | 71% | 77% | -5 | Goles · Más (5-2, 71%) | Goles · Menos (18-1, 95%) |
 | Europa League | 57 | 72% | 76% | -4 | Corners · Menos (4-5, 44%) | Corners · Más (9-1, 90%) |
-| Serie A | 107 | 72% | 76% | -4 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (7-0, 100%) |
 | Superliga Dinamarca | 43 | 72% | 76% | -4 | Corners · Más (2-4, 33%) | Goles · Menos (14-1, 93%) |
+| Serie A | 108 | 72% | 76% | -4 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (7-0, 100%) |
 | ATP Finals | 18 | 72% | 75% | -3 |  |  |
 | Brasileirão A | 81 | 73% | 76% | -3 | Corners · Más (11-6, 65%) | Goles · Más (14-3, 82%) |
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
