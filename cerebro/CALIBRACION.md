@@ -1,6 +1,6 @@
 # Calibración real (actualizada 2026-12-13, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con 76.0% prometido (brecha -3.1). Dinero (2033 con cuota): cuota media 1.30, equilibrio 77.0%, yield -6.0% (-118.7 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 2124, acierto real 72.9% con 76.0% prometido (brecha -3.1). Dinero (2036 con cuota): cuota media 1.30, equilibrio 77.0%, yield -5.9% (-117.8 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -13,8 +13,8 @@ Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 478 | 359-119 | 75% | 77% | -2 | +0.9 | OK | 1.30 | 77% | -3.4% (-15.2u) | PIERDE |
-| Goles · Más | 405 | 310-95 | 77% | 76% | +0 | +1.0 | OK | 1.29 | 78% | -2.4% (-9.0u) | PIERDE |
+| Goles · Menos | 479 | 360-119 | 75% | 77% | -2 | +0.9 | OK | 1.30 | 77% | -3.3% (-14.9u) | PIERDE |
+| Goles · Más | 406 | 311-95 | 77% | 76% | +0 | +1.0 | OK | 1.29 | 78% | -2.3% (-8.6u) | PIERDE |
 | Corners · Más | 287 | 203-84 | 71% | 76% | -5 | +2.0 | OK | 1.32 | 76% | -7.4% (-20.2u) | PIERDE |
 | Corners · Menos | 197 | 135-62 | 69% | 76% | -7 | +1.7 | TOPE | 1.31 | 77% | -10.7% (-20.7u) | PIERDE |
 | Doble oportunidad · Otro | 107 | 83-24 | 78% | 75% | +2 |  | OK | 1.28 | 78% | -0.8% (-0.7u) | PIERDE |
@@ -27,8 +27,8 @@ Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con
 | Tarjetas · Más | 43 | 32-11 | 74% | 76% | -2 | +1.1 | OK | 1.28 | 78% | -5.6% (-2.1u) | PIERDE |
 | Ganador · Otro | 43 | 33-10 | 77% | 75% | +2 |  | OK | 1.28 | 78% | -2.8% (-1.0u) | PIERDE |
 | Ganar un set · Otro | 39 | 30-9 | 77% | 75% | +2 |  | OK | 1.27 | 79% | -5.3% (-1.9u) | PIERDE |
+| Ambos anotan · Otro | 21 | 13-8 | 62% | 73% | -12 |  | BLOQUEADA | 1.40 | 72% | -16.9% (-2.9u) | muestra chica |
 | Tarjetas · Menos | 21 | 14-7 | 67% | 77% | -10 | +1.7 | TOPE | 1.32 | 76% | -13.0% (-2.7u) | muestra chica |
-| Ambos anotan · Otro | 20 | 12-8 | 60% | 73% | -13 |  | BLOQUEADA | 1.40 | 73% | -18.9% (-3.2u) | muestra chica |
 | Tarjetas · Otro | 17 | 14-3 | 82% | 76% | +6 |  | OK | 1.33 | 76% | +7.2% (+1.2u) | muestra chica |
 | Total de games · Más | 17 | 12-5 | 71% | 76% | -5 |  | OK | 1.25 | 80% | -13.9% (-2.2u) | muestra chica |
 | Tiros · Otro | 17 | 10-7 | 59% | 73% | -15 |  | BLOQUEADA | 1.37 | 74% | -21.0% (-3.1u) | muestra chica |
@@ -46,12 +46,12 @@ Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con
 | Corners · Más 9.5 | 11 | 5-6 | 45% | 73% | -27 | -0.3 | muestra chica | 1.45 | 70% | -40.4% (-3.2u) | muestra chica |
 | Goles · Menos 1.5 | 21 | 15-6 | 71% | 76% | -4 | +0.3 | OK | 1.33 | 75% | -4.7% (-1.0u) | muestra chica |
 | Goles · Menos 2.5 | 114 | 89-25 | 78% | 77% | +1 | +0.6 | OK | 1.27 | 79% | -0.9% (-1.0u) | PIERDE |
-| Goles · Menos 3.5 | 105 | 80-25 | 76% | 77% | -0 | +1.1 | OK | 1.35 | 75% | +0.0% (+0.0u) | GANA |
+| Goles · Menos 3.5 | 106 | 81-25 | 76% | 77% | -0 | +1.1 | OK | 1.35 | 75% | +0.3% (+0.3u) | GANA |
 | Goles · Menos 4.5 | 118 | 94-24 | 80% | 78% | +2 | +1.1 | OK | 1.29 | 78% | +0.5% (+0.5u) | GANA |
 | Goles · Menos 5.5 | 15 | 10-5 | 67% | 78% | -11 | +1.7 | BLOQUEADA | 1.27 | 79% | -15.7% (-2.4u) | muestra chica |
 | Goles · Más 0.5 | 165 | 134-31 | 81% | 76% | +5 | +0.9 | OK | 1.28 | 78% | +3.4% (+5.5u) | GANA |
 | Goles · Más 1.5 | 121 | 94-27 | 78% | 77% | +1 | +1.0 | OK | 1.29 | 78% | -2.1% (-2.2u) | PIERDE |
-| Goles · Más 2.5 | 51 | 39-12 | 76% | 75% | +2 | +1.6 | OK | 1.39 | 73% | +0.3% (+0.1u) | GANA |
+| Goles · Más 2.5 | 52 | 40-12 | 77% | 75% | +2 | +1.6 | OK | 1.39 | 73% | +1.0% (+0.4u) | GANA |
 | Tarjetas · Menos 5.5 | 11 | 6-5 | 55% | 77% | -22 | +1.1 | muestra chica | 1.31 | 76% | -28.7% (-3.2u) | muestra chica |
 | Tarjetas · Más 2.5 | 31 | 24-7 | 77% | 76% | +1 | +1.3 | OK | 1.27 | 79% | -2.7% (-0.8u) | muestra chica |
 | Tarjetas · Más 3.5 | 9 | 7-2 | 78% | 76% | +2 | +0.2 | muestra chica | 1.28 | 78% | -8.7% (-0.6u) | muestra chica |
@@ -64,8 +64,8 @@ Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Total · Menos | 375 | 290-85 | 77% | 77% | +0 | +0.9 | OK | 1.30 | 77% | -1.0% (-3.5u) | PIERDE |
-| Goles · Total · Más | 339 | 268-71 | 79% | 76% | +3 | +1.0 | OK | 1.30 | 77% | +1.3% (+4.0u) | GANA |
+| Goles · Total · Menos | 376 | 291-85 | 77% | 77% | +0 | +0.9 | OK | 1.30 | 77% | -0.9% (-3.2u) | PIERDE |
+| Goles · Total · Más | 340 | 269-71 | 79% | 76% | +3 | +1.0 | OK | 1.30 | 77% | +1.4% (+4.3u) | GANA |
 | Corners · Total · Más | 217 | 155-62 | 71% | 75% | -4 | +2.2 | OK | 1.31 | 77% | -6.2% (-12.8u) | PIERDE |
 | Corners · Total · Menos | 177 | 120-57 | 68% | 75% | -8 | +1.7 | TOPE | 1.31 | 77% | -11.9% (-20.7u) | PIERDE |
 | Goles · Equipo · Menos | 103 | 69-34 | 67% | 78% | -11 | +0.7 | TOPE | 1.31 | 77% | -11.8% (-11.7u) | PIERDE |
@@ -167,16 +167,16 @@ Todos los picks publicados y resueltos (sin nulos): 2121, acierto real 72.9% con
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.2 | BLOQUEADA | 1.74 | 58% | -14.7% (-3.3u) | PIERDE |
 | prometida 72-74.9 | 785 | 574-211 | 73% | 74% | -0 | +1.3 | OK | 1.32 | 76% | -4.5% (-33.0u) | PIERDE |
-| prometida 75-77.9 | 728 | 529-199 | 73% | 76% | -4 | +1.5 | OK | 1.29 | 78% | -7.0% (-49.3u) | PIERDE |
-| prometida 78-79.9 | 315 | 227-88 | 72% | 79% | -7 | +1.1 | TOPE | 1.26 | 79% | -9.5% (-28.9u) | PIERDE |
-| prometida 80+ | 248 | 194-54 | 78% | 82% | -4 | +1.4 | OK | 1.27 | 79% | -1.8% (-4.1u) | PIERDE |
+| prometida 75-77.9 | 729 | 530-199 | 73% | 76% | -4 | +1.5 | OK | 1.29 | 78% | -6.9% (-49.1u) | PIERDE |
+| prometida 78-79.9 | 316 | 228-88 | 72% | 79% | -7 | +1.1 | TOPE | 1.26 | 79% | -9.4% (-28.7u) | PIERDE |
+| prometida 80+ | 249 | 195-54 | 78% | 82% | -3 | +1.4 | OK | 1.27 | 79% | -1.7% (-3.8u) | PIERDE |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Normal | 2030 | 1497-533 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.8% (-112.3u) | PIERDE |
-| Valor | 91 | 49-42 | 54% | 71% | -17 | +0.3 | BLOQUEADA | 1.61 | 63% | -14.0% (-6.3u) | PIERDE |
+| Normal | 2031 | 1498-533 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.8% (-112.0u) | PIERDE |
+| Valor | 93 | 51-42 | 55% | 71% | -16 | +0.3 | BLOQUEADA | 1.61 | 63% | -12.5% (-5.8u) | PIERDE |
 
 ## 6b. Dinero por rango de cuota (yield = ganancia neta / lo apostado; Normal 1u, Valor 0.5u)
 
@@ -185,11 +185,11 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Normal · cuota 1.22-1.29 | 1175 | 880-295 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.2% (-73.3u) | PIERDE |
-| Normal · cuota 1.30-1.39 | 671 | 474-197 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -6.0% (-40.5u) | PIERDE |
+| Normal · cuota 1.30-1.39 | 672 | 475-197 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -6.0% (-40.2u) | PIERDE |
 | Normal · cuota 1.40-1.49 | 81 | 62-19 | 77% | 74% | +2 | +1.1 | OK | 1.43 | 70% | +9.2% (+7.4u) | GANA |
 | Normal · cuota 1.50-1.55 | 15 | 6-9 | 40% | 74% | -34 | -0.7 | BLOQUEADA | 1.51 | 66% | -39.7% (-5.9u) | muestra chica |
 | Valor · cuota 1.40-1.49 | 22 | 14-8 | 64% | 80% | -17 | +0.6 | BLOQUEADA | 1.44 | 70% | -8.7% (-1.0u) | muestra chica |
-| Valor · cuota 1.50-1.55 | 22 | 13-9 | 59% | 73% | -14 | +2.6 | BLOQUEADA | 1.52 | 66% | -10.2% (-1.1u) | muestra chica |
+| Valor · cuota 1.50-1.55 | 24 | 15-9 | 62% | 73% | -11 | +2.6 | BLOQUEADA | 1.52 | 66% | -5.0% (-0.6u) | muestra chica |
 | Valor · cuota 1.56-1.65 | 16 | 7-9 | 44% | 70% | -27 | +0.1 | BLOQUEADA | 1.59 | 63% | -30.2% (-2.4u) | muestra chica |
 | Valor · cuota 1.66-1.80 | 17 | 7-10 | 41% | 64% | -23 | -0.5 | BLOQUEADA | 1.75 | 57% | -27.9% (-2.4u) | muestra chica |
 | Valor · cuota 1.81+ | 14 | 8-6 | 57% | 61% | -3 | -1.0 | muestra chica | 1.87 | 53% | +7.4% (+0.5u) | muestra chica |
@@ -198,8 +198,8 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 302 | 225-77 | 75% | 78% | -3 | +0.9 | OK | 1.31 | 77% | -3.0% (-8.8u) | PIERDE |
-| Goles · Más | 188 | 137-51 | 73% | 77% | -4 | +1.0 | OK | 1.30 | 77% | -6.0% (-10.9u) | PIERDE |
+| Goles · Menos | 303 | 226-77 | 75% | 78% | -3 | +0.9 | OK | 1.31 | 77% | -2.9% (-8.5u) | PIERDE |
+| Goles · Más | 189 | 138-51 | 73% | 77% | -4 | +1.0 | OK | 1.30 | 77% | -5.7% (-10.6u) | PIERDE |
 | Corners · Más | 158 | 112-46 | 71% | 76% | -5 | +2.2 | OK | 1.31 | 77% | -7.1% (-11.1u) | PIERDE |
 | Corners · Menos | 116 | 77-39 | 66% | 76% | -10 | +1.6 | TOPE | 1.30 | 77% | -14.0% (-16.1u) | PIERDE |
 | Doble oportunidad · Otro | 61 | 44-17 | 72% | 76% | -4 |  | OK | 1.28 | 78% | -8.1% (-4.9u) | PIERDE |
@@ -208,6 +208,6 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Total de games · Menos | 23 | 17-6 | 74% | 76% | -2 |  | OK | 1.27 | 79% | -5.8% (-1.3u) | muestra chica |
 | Tiros · Más | 17 | 11-6 | 65% | 73% | -8 | +0.4 | BLOQUEADA | 1.44 | 71% | -7.9% (-1.1u) | muestra chica |
 | Tiros · Menos | 12 | 10-2 | 83% | 74% | +9 | +0.9 | muestra chica | 1.33 | 75% | +10.0% (+1.2u) | muestra chica |
+| Ambos anotan · Otro | 10 | 5-5 | 50% | 76% | -26 |  | muestra chica | 1.33 | 75% | -35.5% (-3.4u) | muestra chica |
 | Tarjetas · Menos | 10 | 7-3 | 70% | 77% | -7 | +1.5 | muestra chica | 1.30 | 77% | -8.6% (-0.9u) | muestra chica |
-| Ambos anotan · Otro | 9 | 4-5 | 44% | 75% | -31 |  | muestra chica | 1.31 | 77% | -40.4% (-3.6u) | muestra chica |
 | Ganar un set · Otro | 9 | 6-3 | 67% | 75% | -8 |  | muestra chica | 1.27 | 79% | -15.3% (-1.4u) | muestra chica |
