@@ -1,4 +1,4 @@
-# Perfil por liga (actualizado 2026-12-12)
+# Perfil por liga (actualizado 2026-12-13)
 
 Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuidado piden). n = picks resueltos (sin nulos).
 
