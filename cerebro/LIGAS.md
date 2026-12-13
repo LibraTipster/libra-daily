@@ -26,8 +26,8 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Süper Lig | 71 | 75% | 76% | -1 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Eliteserien | 57 | 75% | 75% | +0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
 | Ligue 1 | 99 | 78% | 77% | +1 | Goles · Otro (3-3, 50%) | Goles · Menos (16-0, 100%) |
-| LaLiga 2 | 99 | 78% | 76% | +2 | Doble oportunidad · Otro (4-2, 67%) | Goles · Menos (18-1, 95%) |
 | Bundesliga | 95 | 78% | 76% | +2 | Tiros · Menos (1-5, 17%) | Goles · Menos (19-2, 90%) |
+| LaLiga 2 | 100 | 78% | 76% | +2 | Doble oportunidad · Otro (4-2, 67%) | Goles · Menos (18-1, 95%) |
 | Super League Suiza | 25 | 80% | 76% | +4 | Goles · Más (4-2, 67%) | Corners · Menos (6-0, 100%) |
 | Brasileirão B | 37 | 81% | 75% | +6 | Corners · Más (6-3, 67%) | Goles · Más (7-0, 100%) |
 | Liga MX | 70 | 81% | 76% | +6 | Corners · Más (17-5, 77%) | Goles · Menos (8-0, 100%) |
