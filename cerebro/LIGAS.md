@@ -23,8 +23,8 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Selecciones UEFA | 107 | 74% | 77% | -3 | Corners · Menos (8-7, 53%) | Goles · Más (17-2, 89%) |
 | LaLiga | 111 | 74% | 75% | -2 | Corners · Menos (6-3, 67%) | Tiros · Menos (6-0, 100%) |
 | Premier League | 138 | 74% | 76% | -2 | Tarjetas · Más (7-4, 64%) | Tiros · Menos (12-1, 92%) |
+| Süper Lig | 71 | 75% | 76% | -1 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Eliteserien | 57 | 75% | 75% | +0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
-| Süper Lig | 70 | 76% | 76% | +0 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Bundesliga | 94 | 78% | 76% | +2 | Tiros · Menos (1-5, 17%) | Goles · Menos (18-2, 90%) |
 | Ligue 1 | 99 | 78% | 77% | +1 | Goles · Otro (3-3, 50%) | Goles · Menos (16-0, 100%) |
 | LaLiga 2 | 99 | 78% | 76% | +2 | Doble oportunidad · Otro (4-2, 67%) | Goles · Menos (18-1, 95%) |
