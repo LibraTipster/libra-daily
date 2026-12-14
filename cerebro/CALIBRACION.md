@@ -1,6 +1,6 @@
 # Calibración real (actualizada 2026-12-14, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con 76.1% prometido (brecha -3.1). Dinero (2040 con cuota): cuota media 1.30, equilibrio 77.0%, yield -5.8% (-116.5 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 2130, acierto real 73.0% con 76.1% prometido (brecha -3.1). Dinero (2042 con cuota): cuota media 1.30, equilibrio 77.0%, yield -5.9% (-116.7 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -13,7 +13,7 @@ Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 482 | 363-119 | 75% | 77% | -2 | +0.9 | OK | 1.30 | 77% | -3.1% (-14.0u) | PIERDE |
+| Goles · Menos | 484 | 364-120 | 75% | 77% | -2 | +0.9 | OK | 1.30 | 77% | -3.1% (-14.2u) | PIERDE |
 | Goles · Más | 407 | 312-95 | 77% | 76% | +0 | +1.0 | OK | 1.29 | 78% | -2.2% (-8.3u) | PIERDE |
 | Corners · Más | 287 | 203-84 | 71% | 76% | -5 | +2.0 | OK | 1.32 | 76% | -7.4% (-20.2u) | PIERDE |
 | Corners · Menos | 197 | 135-62 | 69% | 76% | -7 | +1.7 | TOPE | 1.31 | 77% | -10.7% (-20.7u) | PIERDE |
@@ -46,7 +46,7 @@ Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con
 | Corners · Más 9.5 | 11 | 5-6 | 45% | 73% | -27 | -0.3 | muestra chica | 1.45 | 70% | -40.4% (-3.2u) | muestra chica |
 | Goles · Menos 1.5 | 21 | 15-6 | 71% | 76% | -4 | +0.3 | OK | 1.33 | 75% | -4.7% (-1.0u) | muestra chica |
 | Goles · Menos 2.5 | 114 | 89-25 | 78% | 77% | +1 | +0.6 | OK | 1.27 | 79% | -0.9% (-1.0u) | PIERDE |
-| Goles · Menos 3.5 | 106 | 81-25 | 76% | 77% | -0 | +1.1 | OK | 1.35 | 75% | +0.3% (+0.3u) | GANA |
+| Goles · Menos 3.5 | 108 | 82-26 | 76% | 77% | -1 | +1.1 | OK | 1.35 | 74% | +0.1% (+0.1u) | GANA |
 | Goles · Menos 4.5 | 121 | 97-24 | 80% | 78% | +3 | +1.1 | OK | 1.29 | 78% | +1.3% (+1.5u) | GANA |
 | Goles · Menos 5.5 | 15 | 10-5 | 67% | 78% | -11 | +1.7 | BLOQUEADA | 1.27 | 79% | -15.7% (-2.4u) | muestra chica |
 | Goles · Más 0.5 | 165 | 134-31 | 81% | 76% | +5 | +0.9 | OK | 1.28 | 78% | +3.4% (+5.5u) | GANA |
@@ -64,7 +64,7 @@ Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Total · Menos | 379 | 294-85 | 78% | 77% | +0 | +0.9 | OK | 1.30 | 77% | -0.7% (-2.3u) | PIERDE |
+| Goles · Total · Menos | 381 | 295-86 | 77% | 77% | +0 | +0.9 | OK | 1.30 | 77% | -0.7% (-2.4u) | PIERDE |
 | Goles · Total · Más | 341 | 270-71 | 79% | 76% | +3 | +1.0 | OK | 1.30 | 77% | +1.5% (+4.7u) | GANA |
 | Corners · Total · Más | 217 | 155-62 | 71% | 75% | -4 | +2.2 | OK | 1.31 | 77% | -6.2% (-12.8u) | PIERDE |
 | Corners · Total · Menos | 177 | 120-57 | 68% | 75% | -8 | +1.7 | TOPE | 1.31 | 77% | -11.9% (-20.7u) | PIERDE |
@@ -136,7 +136,7 @@ Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con
 | MLS · Goles · Más | 16 | 11-5 | 69% | 76% | -7 | +0.4 | TOPE | 1.30 | 77% | -14.5% (-2.2u) | muestra chica |
 | MLS · Corners · Menos | 10 | 7-3 | 70% | 76% | -6 | +2.5 | muestra chica | 1.30 | 77% | -8.9% (-0.9u) | muestra chica |
 | MLS · Corners · Más | 9 | 7-2 | 78% | 75% | +3 | +3.1 | muestra chica | 1.33 | 76% | +2.0% (+0.2u) | muestra chica |
-| Premier League · Goles · Menos | 31 | 22-9 | 71% | 76% | -5 | +0.2 | OK | 1.31 | 77% | -8.7% (-2.5u) | PIERDE |
+| Premier League · Goles · Menos | 33 | 23-10 | 70% | 77% | -7 | +0.2 | TOPE | 1.31 | 77% | -8.8% (-2.7u) | PIERDE |
 | Premier League · Corners · Más | 19 | 14-5 | 74% | 75% | -2 | +2.1 | OK | 1.29 | 78% | -6.3% (-1.1u) | muestra chica |
 | Premier League · Corners · Menos | 17 | 12-5 | 71% | 76% | -5 | +2.2 | OK | 1.29 | 77% | -8.2% (-1.4u) | muestra chica |
 | Premier League · Tiros · Menos | 13 | 12-1 | 92% | 75% | +17 | +0.0 | muestra chica | 1.28 | 78% | +18.2% (+2.4u) | muestra chica |
@@ -169,14 +169,14 @@ Todos los picks publicados y resueltos (sin nulos): 2128, acierto real 73.0% con
 | prometida 72-74.9 | 785 | 574-211 | 73% | 74% | -0 | +1.3 | OK | 1.32 | 76% | -4.5% (-33.0u) | PIERDE |
 | prometida 75-77.9 | 730 | 531-199 | 73% | 76% | -4 | +1.5 | OK | 1.29 | 78% | -6.9% (-48.7u) | PIERDE |
 | prometida 78-79.9 | 316 | 228-88 | 72% | 79% | -7 | +1.1 | TOPE | 1.26 | 79% | -9.4% (-28.7u) | PIERDE |
-| prometida 80+ | 252 | 198-54 | 79% | 82% | -3 | +1.4 | OK | 1.28 | 79% | -1.3% (-2.9u) | PIERDE |
+| prometida 80+ | 254 | 199-55 | 78% | 82% | -3 | +1.4 | OK | 1.28 | 79% | -1.3% (-3.1u) | PIERDE |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Normal | 2034 | 1501-533 | 74% | 76% | -2 | +1.3 | OK | 1.29 | 78% | -5.7% (-110.9u) | PIERDE |
-| Valor | 94 | 52-42 | 55% | 71% | -16 | +0.3 | BLOQUEADA | 1.61 | 63% | -11.9% (-5.6u) | PIERDE |
+| Normal | 2035 | 1502-533 | 74% | 76% | -2 | +1.3 | OK | 1.29 | 78% | -5.7% (-110.6u) | PIERDE |
+| Valor | 95 | 52-43 | 55% | 71% | -16 | +0.3 | BLOQUEADA | 1.60 | 63% | -12.8% (-6.1u) | PIERDE |
 
 ## 6b. Dinero por rango de cuota (yield = ganancia neta / lo apostado; Normal 1u, Valor 0.5u)
 
@@ -185,10 +185,10 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Normal · cuota 1.22-1.29 | 1175 | 880-295 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.2% (-73.3u) | PIERDE |
-| Normal · cuota 1.30-1.39 | 675 | 478-197 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -5.8% (-39.1u) | PIERDE |
+| Normal · cuota 1.30-1.39 | 676 | 479-197 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -5.7% (-38.7u) | PIERDE |
 | Normal · cuota 1.40-1.49 | 81 | 62-19 | 77% | 74% | +2 | +1.1 | OK | 1.43 | 70% | +9.2% (+7.4u) | GANA |
 | Normal · cuota 1.50-1.55 | 15 | 6-9 | 40% | 74% | -34 | -0.7 | BLOQUEADA | 1.51 | 66% | -39.7% (-5.9u) | muestra chica |
-| Valor · cuota 1.40-1.49 | 23 | 15-8 | 65% | 81% | -15 | +0.6 | BLOQUEADA | 1.44 | 70% | -6.3% (-0.7u) | muestra chica |
+| Valor · cuota 1.40-1.49 | 24 | 15-9 | 62% | 81% | -18 | +0.6 | BLOQUEADA | 1.44 | 70% | -10.2% (-1.2u) | muestra chica |
 | Valor · cuota 1.50-1.55 | 24 | 15-9 | 62% | 73% | -11 | +2.6 | BLOQUEADA | 1.52 | 66% | -5.0% (-0.6u) | muestra chica |
 | Valor · cuota 1.56-1.65 | 16 | 7-9 | 44% | 70% | -27 | +0.1 | BLOQUEADA | 1.59 | 63% | -30.2% (-2.4u) | muestra chica |
 | Valor · cuota 1.66-1.80 | 17 | 7-10 | 41% | 64% | -23 | -0.5 | BLOQUEADA | 1.75 | 57% | -27.9% (-2.4u) | muestra chica |
@@ -198,7 +198,7 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 295 | 222-73 | 75% | 78% | -2 | +0.9 | OK | 1.31 | 77% | -2.0% (-5.6u) | PIERDE |
+| Goles · Menos | 297 | 223-74 | 75% | 78% | -2 | +0.9 | OK | 1.31 | 77% | -2.0% (-5.8u) | PIERDE |
 | Goles · Más | 187 | 136-51 | 73% | 77% | -4 | +1.0 | OK | 1.30 | 77% | -6.2% (-11.3u) | PIERDE |
 | Corners · Más | 152 | 109-43 | 72% | 76% | -4 | +2.2 | OK | 1.31 | 77% | -6.1% (-9.1u) | PIERDE |
 | Corners · Menos | 114 | 77-37 | 68% | 76% | -8 | +1.7 | TOPE | 1.30 | 77% | -12.5% (-14.1u) | PIERDE |
