@@ -153,8 +153,12 @@ def parse(sel, home, away):
     if re.search(r"primer tiempo|1 er|1er|1t|primera mitad|1st half|1 tiempo|primer t", n): r["per"] = "FH"
     elif re.search(r"segundo tiempo|2 o tiempo|2o tiempo|2t|segunda mitad|2 do|2do|2 tiempo", n): r["per"] = "SH"
     else: r["per"] = "All"
-    m = re.search(r"(mas|menos)\s*(?:de\s*)?(\d+(?:\.\d)?)", n)
-    if m:
+    # "al menos N" / "como mínimo N" = Más de N-0.5 (no es "Menos de N")
+    m0 = re.search(r"(?:al menos|como minimo|minimo)\s*(\d+)(?![.\d])", n)
+    m = None if m0 else re.search(r"(mas|menos)\s*(?:de\s*)?(\d+(?:\.\d)?)", n)
+    if m0:
+        r["dir"] = "mas"; r["line"] = int(m0.group(1)) - 0.5
+    elif m:
         r["dir"] = m.group(1); r["line"] = float(m.group(2))
     else:
         m2 = re.search(r"(\d+\.\d)", n)
