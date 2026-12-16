@@ -2,6 +2,13 @@ name: Resultado de ayer al canal de trabajo
 
 on:
   workflow_dispatch:
+    inputs:
+      destino:
+        description: "prueba = propuesta en el canal de trabajo | real = publica en Premium y Free"
+        default: "prueba"
+      que:
+        description: "ambos | premium | free"
+        default: "ambos"
 
 jobs:
   enviar:
@@ -17,7 +24,10 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
-      - name: Generar y enviar al canal de trabajo
+      - name: Generar y enviar
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DESTINO: ${{ github.event.inputs.destino }}
+          QUE: ${{ github.event.inputs.que }}
         run: python resultado_ayer.py
