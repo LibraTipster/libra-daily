@@ -4,7 +4,7 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 
 | Liga | n | Real | Prometido | Brecha | Peor celda (mercado · dirección) | Mejor celda |
 |---|---|---|---|---|---|---|
-| Eredivisie | 78 | 59% | 76% | -17 | Goles · Menos (4-9, 31%) | Corners · Más (8-3, 73%) |
+| Eredivisie | 79 | 59% | 76% | -17 | Goles · Menos (5-9, 36%) | Corners · Más (8-3, 73%) |
 | Champions League | 69 | 62% | 76% | -13 | Goles · Más (12-11, 52%) | Doble oportunidad · Otro (5-1, 83%) |
 | Liga BetPlay | 33 | 67% | 76% | -10 | Goles · Menos (13-8, 62%) | Goles · Menos (13-8, 62%) |
 | Liga Profesional Argentina | 68 | 68% | 75% | -7 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
