@@ -776,11 +776,86 @@ def main():
         page = page.replace("</head>", "<style id=\"compacto\">" + COMPACT_CSS + "</style></head>", 1)
         page = page.replace("</body>", "<script>" + COMPACT_JS + "</script></body>", 1)
     print("página:", "app-v5 (diseño nuevo)" if nuevo else "index (vieja)")
+    page = instalable(page, here)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf8") as f:
         f.write(page)
     with open(os.path.join(OUT, "data.json"), "w") as f:
         json.dump(encrypt({"props": props, "picks": picks, "ops": ops, "cov": cov, "pru": pru, "stats": stats}, os.environ["MEMBERS_KEY"]), f)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+
+
+# 20/12/2026: la web se instala como app en el teléfono (Android: "Instalar app"; iPhone: Safari > Compartir >
+# "Agregar a inicio"). Manifiesto + íconos + service worker. El service worker va primero a la red en todo
+# (así cada apertura trae la versión y los datos nuevos) y solo usa la copia guardada si no hay conexión.
+PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07080B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Libra Picks">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icono-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+"""
+PWA_JS = "if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}"
+PWA_SW = """// Libra Picks: red primero; la copia guardada solo sirve sin conexión.
+var CACHE = 'libra-picks-v1';
+self.addEventListener('install', function(e){ self.skipWaiting(); });
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(ks){
+    return Promise.all(ks.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+  }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function(e){
+  var req = e.request, url = new URL(req.url);
+  if(req.method !== 'GET' || url.origin !== location.origin) return;
+  var key = url.origin + url.pathname;
+  e.respondWith(fetch(req, { cache: 'no-store' }).then(function(res){
+    if(res && res.ok){ var copy = res.clone(); caches.open(CACHE).then(function(c){ c.put(key, copy); }); }
+    return res;
+  }).catch(function(){
+    return caches.match(key).then(function(r){
+      return r || (req.mode === 'navigate' ? caches.match(url.origin + url.pathname.replace(/[^\\/]*$/, '')) : undefined) || Response.error();
+    });
+  }));
+});
+"""
+PWA_MANIFEST = {
+    "name": "Libra Picks",
+    "short_name": "Libra Picks",
+    "description": "Picks del día de Libra Tipster",
+    "lang": "es",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#07080B",
+    "theme_color": "#07080B",
+    "icons": [
+        {"src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ],
+}
+
+
+def instalable(page, here):
+    """Deja en OUT el manifiesto, los íconos y el service worker, y los enlaza en la página."""
+    import shutil
+    for name in ("icono-192.png", "icono-512.png"):
+        src = os.path.join(here, "assets", name)
+        if not os.path.exists(src):
+            print("sin", name, "· la web sigue sin instalarse")
+            return page
+        shutil.copyfile(src, os.path.join(OUT, name))
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf8") as f:
+        json.dump(PWA_MANIFEST, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(OUT, "sw.js"), "w", encoding="utf8") as f:
+        f.write(PWA_SW)
+    if "manifest.webmanifest" not in page:
+        page = page.replace("</head>", PWA_HEAD + "</head>", 1)
+        page = page.replace("</body>", "<script>" + PWA_JS + "</script></body>", 1)
+    print("instalable: manifiesto, íconos y service worker")
+    return page
 
 
 if __name__ == "__main__":
