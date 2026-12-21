@@ -4,17 +4,11 @@ on:
   # Envio automatico diario. GitHub a veces no ejecuta un cron (paso el 03/12 a las 8 PM Lima), asi que hay
   # 10 intentos escalonados entre 8:07 PM y 6:47 AM Lima (01:07-11:47 UTC); solo envia de 8 PM a 5:59 AM Lima, en minutos sueltos (no en punto,
   # que es cuando GitHub se satura). El primero que envie marca el dia y los demas no repiten.
+  # Desde el 21/12/2026 el envio normal lo lanza el reloj de Cloudflare a las 19:55 Lima con hora_exacta 20:00.
+  # Quedan 2 respaldos (antes 10) por si el reloj fallara; si el dia ya se envio, terminan en segundos.
   schedule:
-    - cron: "7 1 * * *"
-    - cron: "37 1 * * *"
-    - cron: "7 2 * * *"
-    - cron: "37 2 * * *"
-    - cron: "7 3 * * *"
+    - cron: "47 1 * * *"
     - cron: "23 4 * * *"
-    - cron: "41 5 * * *"
-    - cron: "13 7 * * *"
-    - cron: "29 9 * * *"
-    - cron: "47 11 * * *"
   workflow_dispatch:
     inputs:
       destino:

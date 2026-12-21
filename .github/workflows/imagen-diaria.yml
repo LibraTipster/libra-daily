@@ -2,9 +2,8 @@ name: Imagen diaria Libra
 
 on:
   schedule:
-    # 01:30 UTC = 20:30 hora de Lima (despues de las corridas de la tarde que descartan picks).
-    # Dos intentos de respaldo porque GitHub a veces retrasa o pierde una corrida programada.
-    - cron: "30 1 * * *"
+    # Desde el 21/12/2026 el envio de las 20:30 Lima lo lanza el reloj de Cloudflare (hora_exacta 20:30).
+    # Quedan 2 respaldos por si el reloj fallara; no envian si ese dia ya hubo un envio real ("Marcar enviado").
     - cron: "47 2 * * *"
     - cron: "17 4 * * *"
   workflow_dispatch:
@@ -43,9 +42,10 @@ jobs:
             saltar=si
           else
             desde="$(date -u +%F)T01:00:00Z"
-            ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/imagen-diaria.yml/runs" -f status=success -f event=schedule -f created=">=$desde" -f per_page=20 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
+            # cuenta cualquier corrida de hoy (programada o lanzada por el reloj) que haya enviado de verdad
+            ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/imagen-diaria.yml/runs" -f status=success -f created=">=$desde" -f per_page=20 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
             for id in $ids; do
-              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Generar y enviar" and .conclusion=="success")] | length' 2>/dev/null) || n=0
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Marcar enviado" and .conclusion=="success")] | length' 2>/dev/null) || n=0
               if [ "$n" -gt 0 ] 2>/dev/null; then
                 saltar=si
                 echo "Hoy ya se envio (corrida $id): se omite este intento."
@@ -91,6 +91,10 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
         run: python send_daily.py
+      - name: Marcar enviado
+        # solo un envio real (no las pruebas dry_run=1): los respaldos de la noche lo leen y no repiten
+        if: steps.guard.outputs.saltar != 'si' && (github.event_name == 'schedule' || inputs.dry_run == '0')
+        run: echo "Imagen diaria enviada"
       - name: Guardar la imagen
         if: always() && steps.guard.outputs.saltar != 'si'
         uses: actions/upload-artifact@v4

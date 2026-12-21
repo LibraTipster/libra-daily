@@ -6,10 +6,9 @@ name: Reloj de publicaciones (hora exacta)
 #   - Ganados del dia al Free: 20:00 Lima
 #   - Imagen diaria del Premium: 20:30 Lima
 # Si ningun arranque de la tarde llega, quedan los intentos de respaldo de cada workflow (con su filtro de horario).
+# APAGADO el 21/12/2026: ahora el reloj de Cloudflare (worker/libra-reloj.js) lanza ganados-free a las 19:55 Lima
+# e imagen-diaria a las 20:25 Lima, cada uno con su hora exacta. Este workflow queda solo para lanzarlo a mano.
 on:
-  schedule:
-    - cron: "13,43 19-23 * * *"
-    - cron: "13 0 * * *"
   workflow_dispatch:
 
 permissions:
