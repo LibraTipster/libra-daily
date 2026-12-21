@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Libra Picks · LibraTips Premium</title>
 <meta name="robots" content="noindex">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -641,6 +642,19 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pq-day.past b{color:var(--tx)}
 .pq-day+.pq{border-top:0}
 .pq-hr{color:var(--tx);font-weight:600}
+/* Pruebas 12/12: bloques por hora, desplegables */
+.pq-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 0;font-size:12.5px;color:var(--mu2)}
+.pq-hb{border-top:1px solid var(--line)}
+.pq-day+.pq-hb{border-top:0}
+.pq-hh{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 4px;text-align:left;border-radius:10px}
+.pq-hh:hover{background:rgba(255,255,255,.03)}
+.pq-hh .t{flex:none;min-width:78px;font:700 16px/1 var(--num);color:var(--tx)}
+.pq-hh small{flex:1;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.pq-hh .n{flex:none;min-width:30px;height:26px;padding:0 9px;border-radius:99px;background:var(--gsoft);color:var(--gold2);font:700 13px/26px var(--num);text-align:center}
+.pq-hh .chev{flex:none;transform:rotate(45deg);margin:0 6px 4px 2px}
+.pq-hb.open .pq-hh .chev{transform:rotate(-135deg);margin:4px 6px 0 2px}
+.pq-hl{padding:0 0 6px 10px;border-left:2px solid var(--gsoft);margin-left:6px;animation:pmxIn .2s ease-out}
+.pq-hl .pq:first-child{border-top:0}
 /* Pruebas 09/12: sección desplegable "Rendimiento por modelo" y filtro deporte → liga */
 .pmx{margin-top:14px;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(226,184,78,.11),transparent 55%),var(--s1);overflow:hidden}
 .pmx.open{border-color:#3a3220}
@@ -747,6 +761,10 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .gate .err:empty{display:none}
 /* sin "Para mí": 6 pestañas abajo en el teléfono */
 .tabs-bot{grid-template-columns:repeat(6,1fr)}
+/* cerrar sesión: solo dentro de la página de miembros (html.embebida) */
+html:not(.embebida) .out-btn{display:none}
+.ibtn.out-btn{color:var(--mu)}
+.ibtn.out-btn:hover{color:var(--tx)}
 /* guía de la app */
 .ibtn.tour-btn{font:700 19px/1 var(--num);color:var(--gold2)}
 .ns-sync .tour-btn{margin-left:auto}
@@ -781,7 +799,8 @@ const SERVER = 'Notion', READ = 'notion-query-data-sources';
 const VIEW_PROPS = 'view://3f1f13b8-700e-81b4-bba4-000c1f92e7bd', VIEW_PICKS = 'view://3f1f13b8-700e-81d4-b0f6-000c2624e420',
   VIEW_OPS = 'view://3f5f13b8-700e-814d-bb33-000c84721eab', VIEW_COV = 'view://1589e71e-d858-42d6-9aca-37b3e8a54abb', VIEW_TK = 'view://d8234983-9968-4820-9f6b-e0608eb14e22',
   /* Pruebas (06/12): filas Descartada cuyo Argumento empieza con "PRUEBA" o "SOMBRA" o contiene "· SOMBRA". Nunca llegan a miembros. */
-  VIEW_PRU = 'view://42ef13b8-700e-81fb-94d1-000ce25b7bcc', PRU_FROM = '2026-12-01', PRU_N = 30;
+  VIEW_PRU = 'view://42ef13b8-700e-81fb-94d1-000ce25b7bcc', PRU_FROM = '2026-12-01', PRU_N = 30,
+  PRU_PROPS = ['Partido', 'Fecha', 'Hora', 'Deporte', 'Liga', 'Mercado', 'Selección', 'Cuota casa', 'Resultado', 'Prob. estimada (%)', 'Argumento', 'Por qué'];
 /* Panel de acierto de tickets: APAGADO (06/12). La base Tickets Libra está incompleta (el bot no convierte el Inbox de Telegram
    en tickets desde el 05/11) y mostraría cifras falsas. Encender solo cuando la base esté completa y verificada con Alejandro. */
 const TK_PUBLIC = false;
@@ -801,7 +820,7 @@ function f2(v){ return v == null ? '—' : v.toFixed(2); }
 function pc(v, d){ return v == null ? '—' : v.toFixed(d == null ? 0 : d).replace(/\.0$/, '') + '%'; }
 function sgn(v, d){ return v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d == null ? 1 : d).replace(/\.0$/, ''); }
 function marca(s){ return String(s || '').replace(/Cl[a]ude/g, 'Libra'); }
-function plain(s){ return marca(String(s || '').replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1').replace(/\\([~*_`\[\]()#>+\-.!|])/g, '$1').trim()); }
+function plain(s){ return marca(String(s || '').replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1').replace(/\\([~*_`\[\]()#<>=+\-.!|$])/g, '$1').trim()); }
 function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
 function cap1(s){ return String(s).replace(/^./, function(c){ return c.toUpperCase(); }); }
 function todayLima(){ return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
@@ -1092,7 +1111,7 @@ const state = {
   sel: null, selPick: null, selValor: false, open: {}, pins: [], first: true,
   mine: {}, mineSt: {}, mineErr: null, opsErr: null, mineBusy: 0, mineStamp: null, mineStarted: false, mSport: 'all', mStatus: 'all', mSel: null,
   cov: [], covErr: null, covBusy: 0, covStarted: false, tk: [], tkErr: null, tkBusy: 0, tkStarted: false, rTab: TK_PUBLIC ? 'tk' : 'cal', fav: {}, favSt: 'local', favErr: null, favOpen: {},
-  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pMod: 'all', pLg: 'all', pSp: 'all', pDay: null, pCards: store('pcards') === '1'
+  pru: [], pruErr: null, pruBusy: 0, pruStarted: false, pruStamp: null, pMod: 'all', pLg: 'all', pSp: 'all', pDay: null, pOpen: {}, pHrKeys: [], pCards: store('pcards') === '1'
 };
 if(!TABS.some(function(t){ return t[0] === state.tab; })) state.tab = 'picks';
 try{ state.pins = JSON.parse(store('pins') || '[]') || []; }catch(e){ state.pins = []; }
@@ -1108,11 +1127,15 @@ async function ensureMcp(){
   if(state.mcp === undefined){ try{ state.mcp = window.__mcp || null; }catch(e){ state.mcp = null; } }
   return state.mcp;
 }
-async function readView(viewUrl, from, force){
+/* opt.props: solo esas columnas (filas más livianas, Notion devuelve más por página); opt.max: tope de páginas (8 por defecto).
+   11/12 (Pruebas): con ~400 filas PRUEBA por día el tope de 8 páginas dejaba fuera "mañana" y el historial de los modelos. */
+async function readView(viewUrl, from, force, opt){
   if(DEMO){ await sleep(250); return demo(viewUrl); }
   let out = [], cursor = null, pages = 0;
+  const maxPages = (opt && opt.max) || 8;
   do{
     const data = { mode: 'view', view_url: viewUrl, page_size: 100 };
+    if(opt && opt.props) data.filter_properties = opt.props;
     if(cursor) data.start_cursor = cursor;
     const res = await withRetry(function(){ return state.mcp.callTool(SERVER, READ, { data: data }, force ? { cache: false } : { cache: { staleTime: 60000 } }); });
     let p = res && res.payload;
@@ -1122,7 +1145,7 @@ async function readView(viewUrl, from, force){
     cursor = (p.has_more && p.next_cursor) ? p.next_cursor : null;
     const last = p.results.length ? String(p.results[p.results.length - 1]['date:Fecha:start'] || '').slice(0, 10) : '';
     if(last && last < from) cursor = null;
-  }while(cursor && pages < 8);
+  }while(cursor && pages < maxPages);
   return out;
 }
 async function loadAll(force){
@@ -1267,12 +1290,18 @@ function nPru(r){
   row.model = pruModel(row); row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
   return row;
 }
+/* 16/12 (Alejandro no veía la NBA del día): Pruebas se leía una sola vez por sesión. Si la app quedaba abierta desde la
+   mañana, las filas que la tarea NBA escribe a las 11:10 y 16:05 no aparecían. Ahora se vuelve a leer si pasaron 5 minutos
+   al entrar a la pestaña, al volver a la app y cada 10 minutos mientras está a la vista. */
+function pruStale(){ return state.pruStarted && !state.pruBusy && (!state.pruStamp || Date.now() - state.pruStamp > 300000); }
 async function loadPru(force){
   if(!(await ensureMcp())){ state.noMcp = true; render(); return; }
+  if(state.pruBusy && !force) return;
   state.pruStarted = true; state.pruErr = null; state.pruBusy++; render();
   try{
-    const raw = await readView(VIEW_PRU, PRU_FROM, force);
+    const raw = await readView(VIEW_PRU, PRU_FROM, force, { max: 60, props: PRU_PROPS });
     state.pru = raw.map(nPru).filter(function(r){ return r.date && r.date >= PRU_FROM; });
+    state.pruStamp = Date.now();
   }catch(e){ state.pruErr = e; }
   state.pruBusy--; render();
 }
@@ -1381,23 +1410,40 @@ function vPru(){
       (s.done ? ' · ' + s.w + ' G · ' + s.l + ' P · acierto ' + pc(s.rate, 0) + (s.nu ? ' · ' + fmtU(s.u) : '') : '') + (s.pend ? ' · ' + s.pend + ' por jugarse' : '') + '</p>';
   }
   if(!list.length) html += '<div class="empty"><b>Nada con este filtro.</b></div>';
-  let shown = 0;
+  /* 12/12 (Alejandro): sin tope de 200. Cada día se agrupa por hora de inicio en bloques desplegables (cerrados de entrada);
+     solo se dibujan los picks de los bloques abiertos, así la lista completa no pesa ni ocupa espacio. */
+  const hKeys = [];
+  let body = '';
   dk.forEach(function(d){
-    if(shown >= 200) return;
-    const rs = days[d].sort(function(a, b){ return a.h.min - b.h.min || a.lg.localeCompare(b.lg, 'es') || a.match.localeCompare(b.match, 'es'); }).slice(0, 200 - shown);
-    shown += rs.length;
+    const rs = days[d].sort(function(a, b){ return a.h.min - b.h.min || a.lg.localeCompare(b.lg, 'es') || a.match.localeCompare(b.match, 'es'); });
     const ds = tkStats(days[d]);
-    html += '<h4 class="pq-day' + (d < t ? ' past' : '') + '"><b>' + esc(dayWord(d)) + '</b> ' + esc(dayShort(d)) + '<small>' + days[d].length + (days[d].length === 1 ? ' pick' : ' picks') + (ds.done ? ' · ' + ds.w + ' G · ' + ds.l + ' P' : '') + (d < t ? ' · ya jugado' : '') + '</small></h4>' +
-      rs.map(function(r){
+    body += '<h4 class="pq-day' + (d < t ? ' past' : '') + '"><b>' + esc(dayWord(d)) + '</b> ' + esc(dayShort(d)) + '<small>' + days[d].length + (days[d].length === 1 ? ' pick' : ' picks') + (ds.done ? ' · ' + ds.w + ' G · ' + ds.l + ' P' : '') + (d < t ? ' · ya jugado' : '') + '</small></h4>';
+    const hrs = [];
+    rs.forEach(function(r){ const last = hrs[hrs.length - 1]; if(last && last.min === r.h.min) last.rows.push(r); else hrs.push({ min: r.h.min, rows: [r] }); });
+    hrs.forEach(function(g){
+      const key = d + '|' + g.min, open = !!state.pOpen[key], r0 = g.rows[0], hs = tkStats(g.rows);
+      hKeys.push(key);
+      const lbl = g.min === 99999 ? 'Sin hora' : r0.h.label + ' ' + r0.h.ap;
+      const lgs = g.rows.map(function(r){ return r.lg; }).filter(function(x, i, a){ return a.indexOf(x) === i; });
+      body += '<section class="pq-hb' + (open ? ' open' : '') + '"><button type="button" class="pq-hh" data-act="phr" data-val="' + esc(key) + '" data-fid="ph-' + esc(key) + '" aria-expanded="' + open + '">' +
+        '<span class="t">' + esc(lbl) + '</span><small>' + esc(lgs.slice(0, 3).join(' · ') + (lgs.length > 3 ? ' y ' + (lgs.length - 3) + ' más' : '')) +
+        (hs.done ? ' · ' + hs.w + ' G · ' + hs.l + ' P' : '') + '</small><span class="n">' + g.rows.length + '</span><span class="chev"></span></button>' +
+        (open ? '<div class="pq-hl">' + g.rows.map(pqRow).join('') + '</div>' : '') + '</section>';
+    });
+  });
+  state.pHrKeys = hKeys;
+  const nOpen = hKeys.filter(function(k){ return state.pOpen[k]; }).length;
+  if(hKeys.length) html += '<div class="pq-tools"><span>' + hKeys.length + (hKeys.length === 1 ? ' horario' : ' horarios') + ' · toca una hora para ver sus picks</span>' +
+    '<button type="button" class="chip" data-act="phrall" data-val="' + (nOpen < hKeys.length ? 'open' : 'close') + '" data-fid="ph-all">' + (nOpen < hKeys.length ? 'Abrir todas' : 'Cerrar todas') + '</button></div>';
+  html += body + '</section>';
+  return html;
+  function pqRow(r){
         const c = /Gan/.test(r.res) ? 'win' : /Perd/.test(r.res) ? 'loss' : r.res === 'Nulo' ? 'void' : 'off';
         const hr = r.h.min === 99999 ? (r.hour || '') : r.h.label + ' ' + r.h.ap;
         return '<details class="pq"><summary><span class="pq-ic">' + mkIcon(r.market, r.sport, r.sel) + '</span><span class="pq-t"><b>' + esc(r.sel) + '</b><small>' + (hr ? '<span class="pq-hr">' + esc(hr) + '</span> · ' : '') + esc(r.match) + ' · ' + esc(r.lg === 'Champions League' || !r.league ? r.lg : r.league) + '</small><small class="pq-m">' + esc(r.model) + '</small></span>' +
           '<span class="pq-o">' + (r.odds ? '@' + f2(r.odds) : '—') + '<span class="tag ' + c + '">' + esc(r.res) + '</span></span></summary>' +
           '<div class="pq-b">' + (r.porque ? '<p>' + esc(r.porque) + '</p>' : '') + (r.arg ? '<p class="pq-a">' + esc(r.arg) + '</p>' : '') + '' + '</div></details>';
-      }).join('');
-  });
-  html += (list.length > 200 ? '<p class="sub">Se muestran 200 de ' + list.length + '.</p>' : '') + '</section>';
-  return html;
+  }
 }
 
 /* ---------- Para mí (base privada del artefacto, con respaldo local) ---------- */
@@ -1555,7 +1601,7 @@ function stampText(){
 function vTop(){
   const busy = state.loading || state.mineBusy > 0;
   return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster"><small>Libra Picks · ' + esc(stampText()) + '</small></div></div>' +
-    vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button></div></header>';
+    vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><button type="button" class="ibtn out-btn" data-salir="1" aria-label="Cerrar sesión" title="Cerrar sesión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></header>';
 }
 function vDays(countFn){
   const t = todayLima();
@@ -2176,7 +2222,7 @@ function setTab(t){
   state.tab = t; store('tab', t); state.sel = null; state.mSel = null;
   if(location.hash !== '#' + t){ try{ history.replaceState(null, '', '#' + t); }catch(e){ location.hash = t; } }
   if(t === 'mis-picks' && !state.mineStarted) loadMine(false);
-  if(t === 'pruebas' && !state.pruStarted) loadPru(false);
+  if(t === 'pruebas' && (!state.pruStarted || pruStale())) loadPru(false);
   if(t === 'rendimiento' && state.rTab === 'cov' && !state.covStarted) loadCov(false);
   if(TK_PUBLIC && t === 'rendimiento' && state.rTab === 'tk' && !state.tkStarted) loadTk(false);
   render(); window.scrollTo(0, 0);
@@ -2207,6 +2253,8 @@ document.addEventListener('click', function(ev){
     render(); return;
   }
   if(act === 'pday'){ state.pDay = val; render(); return; }
+  if(act === 'phr'){ if(state.pOpen[val]) delete state.pOpen[val]; else state.pOpen[val] = 1; render(); return; }
+  if(act === 'phrall'){ if(val === 'open') state.pHrKeys.forEach(function(k){ state.pOpen[k] = 1; }); else state.pOpen = {}; render(); return; }
   if(act === 'pcards'){ state.pCards = !state.pCards; store('pcards', state.pCards ? '1' : '0'); render(); return; }
   if(act === 'day'){ state.day = val; state.sel = null; state.mSel = null; state.jumped = null; render(); return; }
   if(act === 'goday'){ state.day = val; state.sec = b.getAttribute('data-sec') || state.sec; state.sel = null; state.jumped = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
@@ -2239,7 +2287,12 @@ document.addEventListener('toggle', function(ev){ const t = ev.target; if(t && t
 document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && state.ddOpen){ state.ddOpen = null; render(); return; } if(ev.key === 'Escape' && (state.sel || state.mSel)){ state.sel = null; state.mSel = null; render(); } });
 window.addEventListener('hashchange', function(){ const t = hashTab(); if(t) setTab(t); });
 window.addEventListener('resize', function(){ document.body.classList.toggle('lock', !!(state.sel || state.mSel) && !wide()); });
-document.addEventListener('visibilitychange', function(){ if(!document.hidden && !state.noMcp && state.stamp && Date.now() - state.stamp > 300000) loadAll(false); });
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden || state.noMcp) return;
+  if(state.stamp && Date.now() - state.stamp > 300000) loadAll(false);
+  if(pruStale()) loadPru(false);
+});
+setInterval(function(){ if(!document.hidden && !state.noMcp && state.tab === 'pruebas' && pruStale()) loadPru(false); }, 600000);
 
 /* ---------- datos de ejemplo (solo al abrir el archivo fuera de la app) ---------- */
 function demo(){ return []; }
@@ -2316,6 +2369,18 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     });
   }
   async function enter(p){ if(!blob) await fetchBlob(); cache = rows(await open(p)); at = Date.now(); pass = p; keep(p); start(); window.__tourAuto(); }
+  /* 20/12: dentro de la página de miembros de libratipster.online (iframe) se ve "Cerrar sesión" en la cabecera; al tocarlo
+     se borra la clave guardada aquí y se le pide a la página que cierre la sesión de Firebase (no viaja ningún dato). */
+  var embebida = false; try{ embebida = window.self !== window.top; }catch(e){ embebida = true; }
+  if(embebida) document.documentElement.classList.add('embebida');
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('[data-salir]');
+    if(!b) return;
+    ev.preventDefault();
+    if(!window.confirm('¿Cerrar sesión en Libra Picks?')) return;
+    keep(null);
+    try{ window.parent.postMessage({ libra: 'salir' }, '*'); }catch(e){}
+  });
   document.addEventListener('DOMContentLoaded', async function(){
     if(/[?&]demo=1/.test(location.search) && /^(file:|http:)$/.test(location.protocol)){ start(); if(/[?&]guia=1/.test(location.search)) window.__tourAuto(true); return; }
     var m = /[#&]k=([^&]+)/.exec(location.hash), k = m ? decodeURIComponent(m[1]) : keep();
