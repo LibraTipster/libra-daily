@@ -849,6 +849,13 @@ def instalable(page, here):
         shutil.copyfile(src, os.path.join(OUT, name))
     with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf8") as f:
         json.dump(PWA_MANIFEST, f, ensure_ascii=False, indent=1)
+    # La misma app, instalada desde la página de miembros de libratipster.online (botón "Descargar la app" en Systeme):
+    # abre esa página, con su login de siempre. Los íconos son estos mismos.
+    online = dict(PWA_MANIFEST, id="https://www.libratipster.online/miembropremium",
+                  start_url="https://www.libratipster.online/miembropremium", scope="https://www.libratipster.online/",
+                  icons=[dict(i, src="https://libratipster.github.io/libra-daily/" + i["src"]) for i in PWA_MANIFEST["icons"]])
+    with open(os.path.join(OUT, "app-online.webmanifest"), "w", encoding="utf8") as f:
+        json.dump(online, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, "sw.js"), "w", encoding="utf8") as f:
         f.write(PWA_SW)
     if "manifest.webmanifest" not in page:
