@@ -41,11 +41,21 @@ h1,h2,h3,h4,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
 
 /* cabecera */
 .top{position:sticky;top:0;z-index:30;background:rgba(7,8,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top-in{display:flex;align-items:center;gap:12px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;flex:1}
-.brand .lion{width:40px;height:auto}
+.top-in{display:flex;align-items:center;gap:12px;min-height:60px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand > div{min-width:0}
+.brand .lion{width:40px;height:auto;flex:none}
 .brand .wm{width:120px;height:auto;display:block}
-.brand small{display:block;font-size:12px;color:var(--mu);line-height:1.2;margin-top:2px}
+/* hora de actualización: una sola línea con punto de estado (20/12, pedido de Alejandro: en el teléfono se partía y se cortaba) */
+.brand small{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--mu);line-height:1.25;margin-top:3px}
+.brand small > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sdot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--pos);box-shadow:0 0 0 3px rgba(52,211,153,.14)}
+.sdot.busy{background:var(--gold);box-shadow:0 0 0 3px var(--gsoft);animation:sdot 1.1s ease-in-out infinite}
+@keyframes sdot{50%{opacity:.35}}
+.st-short,.st-tiny{display:none}
+@media(max-width:479px){.st-long{display:none}.st-short{display:inline}.brand .wm{width:106px}.brand .lion{width:36px}.brand{gap:8px}.top-in{gap:8px}}
+@media(max-width:379px){.st-short{display:none}.st-tiny{display:inline}.brand .wm{width:98px}.brand .lion{width:32px}}
+@media(prefers-reduced-motion:reduce){.sdot.busy{animation:none}}
 .ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);display:grid;place-items:center;flex:none}
 .ibtn:hover{border-color:var(--gold)}
 .ibtn svg{width:18px;height:18px}
@@ -1596,11 +1606,15 @@ function vSideNav(){
 function stampText(){
   const busy = state.loading || state.mineBusy > 0 || state.covBusy > 0;
   if(DEMO) return 'vista de ejemplo';
-  return busy ? 'actualizando…' : state.stamp ? 'actualizado ' + new Date(state.stamp).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima' }) + ' · Lima' : 'conectando…';
+  return busy ? 'actualizando…' : state.stamp ? 'actualizado ' + new Date(state.stamp).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' }) + ' · Lima' : 'conectando…';
+}
+function stampSmall(){
+  const st = stampText(), core = st.replace(/ · Lima$/, ''), syncing = state.loading || state.mineBusy > 0 || state.covBusy > 0;
+  return '<small><i class="sdot' + (syncing ? ' busy' : '') + '" aria-hidden="true"></i><span><span class="st-long">Libra Picks · ' + esc(st) + '</span><span class="st-short">' + esc(cap1(core)) + '</span><span class="st-tiny">' + esc(cap1(core.replace(/^actualizado /, 'act. '))) + '</span></span></small>';
 }
 function vTop(){
   const busy = state.loading || state.mineBusy > 0;
-  return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster"><small>Libra Picks · ' + esc(stampText()) + '</small></div></div>' +
+  return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster">' + stampSmall() + '</div></div>' +
     vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><button type="button" class="ibtn out-btn" data-salir="1" aria-label="Cerrar sesión" title="Cerrar sesión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></header>';
 }
 function vDays(countFn){
