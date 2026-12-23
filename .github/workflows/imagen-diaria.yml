@@ -17,6 +17,11 @@ on:
         description: "HH:MM Lima. Vacio = enviar de inmediato. Con hora, espera hasta esa hora exacta antes de enviar"
         default: ""
 
+# dos corridas nunca envian a la vez: la segunda espera y ve que ya se envio
+concurrency:
+  group: imagen-diaria
+  cancel-in-progress: false
+
 permissions:
   actions: read
   contents: read
@@ -28,7 +33,7 @@ jobs:
     steps:
       - name: Comprobar horario y si ya se envio
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.hora_exacta != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -66,7 +71,7 @@ jobs:
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
       - name: Esperar la hora exacta
-        if: github.event_name == 'workflow_dispatch' && inputs.hora_exacta != ''
+        if: steps.guard.outputs.saltar != 'si' && github.event_name == 'workflow_dispatch' && inputs.hora_exacta != ''
         env:
           HORA: ${{ inputs.hora_exacta }}
         run: |

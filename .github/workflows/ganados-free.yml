@@ -5,9 +5,10 @@ on:
   # Si hay tickets del Premium sin liquidar NO se espera con la maquina encendida (cada minuto se cobra): la corrida
   # termina con el paso "Reintentar mas tarde" y el reloj la lanza otra vez a las 20:30, 21:00, 21:30, 22:00 y 22:30
   # (intento=reintento) y a las 22:50 (intento=ultimo), que envia aunque falten tickets.
-  # El cron es un solo respaldo por si el reloj fallara; va despues del ultimo intento para no adelantarse a el.
+  # El cron es un solo respaldo por si el reloj fallara (GitHub suele correrlo unas 6 h tarde, de madrugada); si llega
+  # antes de las 22:55 y el reloj esta esperando tickets, no se adelanta a el.
   schedule:
-    - cron: "23 4 * * *"
+    - cron: "47 1 * * *"
   workflow_dispatch:
     inputs:
       destino:
@@ -59,7 +60,16 @@ jobs:
           desde="${hoy}T17:00:00Z"
           saltar=no
           ids=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ganados-free.yml/runs" -f status=success -f created=">=$desde" -f per_page=50 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" 2>/dev/null) || ids=""
+          hm=$(TZ=America/Lima date +%H%M); hm=$((10#$hm))
           for id in $ids; do
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$hm" -ge 2000 ] && [ "$hm" -lt 2255 ]; then
+              r=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Reintentar mas tarde" and .conclusion=="success")] | length' 2>/dev/null) || r=0
+              if [ "$r" -gt 0 ] 2>/dev/null; then
+                saltar=si
+                echo "El reloj espera tickets (corrida $id): este respaldo no se adelanta."
+                break
+              fi
+            fi
             n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[].steps[] | select(.name=="Marcar enviado" and .conclusion=="success")] | length' 2>/dev/null) || n=0
             if [ "$n" -gt 0 ] 2>/dev/null; then
               saltar=si
