@@ -222,6 +222,10 @@ def main():
     caption = "Los picks de mañana ya están listos 🔥\nEntra a tu área de miembros de LibraTips Premium para ver todos los picks, cuotas y análisis." + (f"\n👉 {url}" if url else "")
     r = send_photo(out, caption)
     print("Telegram OK:", r.get("ok"))
+    if r.get("ok"):
+        # marca para el workflow: solo cuenta como enviada si Telegram la acepto (sin picks no se marca)
+        with open(os.path.join(HERE, "enviado.flag"), "w") as f:
+            f.write(target)
 
 
 if __name__ == "__main__":

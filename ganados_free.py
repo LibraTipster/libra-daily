@@ -13,6 +13,8 @@ Variables de entorno:
   DRY_RUN=1      genera la imagen pero NO la envia
   SAMPLE=1       usa datos de ejemplo (no lee Notion)
   MIN_GANADOS    minimo de picks ganados para enviar (por defecto 1)
+  SI_FALTAN_REINTENTAR=1  con tickets del Premium sin liquidar no envia y deja reintentar.flag
+  SOLO_TICKETS=1          solo comprueba si faltan tickets por liquidar (deja reintentar.flag) y termina
 """
 import datetime as dt, html, json, os, re, sys, time, urllib.request, urllib.error, uuid
 
@@ -251,16 +253,12 @@ def fetch_tipster(target):
     return g, pe, pd
 
 
-def esperar_tickets(target):
+def dejar_para_luego(target, pend):
     """No se envia un boleto con tickets del Premium sin liquidar (saldria con menos ganados de los reales).
-    Espera hasta ESPERAR_MIN minutos a que se liquiden; devuelve lo ultimo leido (si quedan pendientes, main no envia)."""
-    limite = time.time() + int(os.environ.get("ESPERAR_MIN") or "0") * 60
-    while True:
-        gan, perd, nul, pend = fetch_tickets(target)
-        if not pend or time.time() >= limite:
-            return gan, perd, nul, pend
-        print(f"Faltan {len(pend)} tickets del Premium por liquidar; se vuelve a mirar en 3 min.")
-        time.sleep(180)
+    Deja reintentar.flag: el workflow termina y el reloj de Cloudflare lo relanza cada 30 min (antes esperaba encendido)."""
+    print(f"Faltan {pend} tickets del Premium por liquidar: no se envia todavia; el reloj lo vuelve a intentar.")
+    with open(os.path.join(sd.HERE, "reintentar.flag"), "w") as f:
+        f.write(target)
 
 
 def elegir(ganados, n=None):
@@ -487,6 +485,14 @@ def main():
     from datetime import datetime, timedelta, timezone
     _ahora_lima = datetime.now(timezone.utc) - timedelta(hours=5)
     target = os.environ.get("TARGET_DATE") or (_ahora_lima - timedelta(hours=12)).date().isoformat()
+    if os.environ.get("SOLO_TICKETS") == "1":
+        # reintento del reloj: solo mira si ya se liquidaron los tickets (sin instalar el navegador)
+        faltan = fetch_tickets(target)[3]
+        if faltan:
+            dejar_para_luego(target, len(faltan))
+        else:
+            print("Tickets del Premium liquidados: se genera el boleto.")
+        return
     if os.environ.get("SAMPLE") == "1":
         ganados = [
             {"partido": "Roma vs Lazio", "seleccion": "Menos de 3.5 goles", "liga": "Serie A", "hora": "11:00AM", "deporte": "Fútbol", "seccion": "Normal", "fuego": True, "cuota": 1.25},
@@ -509,10 +515,13 @@ def main():
     else:
         ganados, pendientes = fetch_ganados(target)
         tipg, tipp, tippend = fetch_tipster(target)
-        tickets, t_perd, t_nul, t_pend = esperar_tickets(target)
+        tickets, t_perd, t_nul, t_pend = fetch_tickets(target)
+        if t_pend and destino == "free" and os.environ.get("SI_FALTAN_REINTENTAR") == "1":
+            dejar_para_luego(target, len(t_pend))
+            return
     ganados = ganados + tipg   # picks ganados de la app = sistema (Propuestas) + categoria Tipster
     if t_pend and destino == "free":
-        # tickets del Premium aun sin liquidar tras la espera: no se afirma ningun conteo de tickets (saldria con menos
+        # tickets del Premium aun sin liquidar en el ultimo intento: no se afirma ningun conteo de tickets (saldria con menos
         # ganados de los reales). El boleto sale solo con los picks y se avisa en el canal de trabajo.
         print(f"::warning::{len(t_pend)} tickets del Premium sin liquidar: el boleto sale solo con picks.")
         if os.environ.get("DRY_RUN") != "1":
