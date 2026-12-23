@@ -1,13 +1,12 @@
 name: Ganados del dia al Free
 
 on:
-  # Envio automatico diario. GitHub a veces no ejecuta un cron (paso el 03/12 a las 8 PM Lima), asi que hay
-  # 10 intentos escalonados entre 8:07 PM y 6:47 AM Lima (01:07-11:47 UTC); solo envia de 8 PM a 5:59 AM Lima, en minutos sueltos (no en punto,
-  # que es cuando GitHub se satura). El primero que envie marca el dia y los demas no repiten.
-  # Desde el 21/12/2026 el envio normal lo lanza el reloj de Cloudflare a las 19:55 Lima con hora_exacta 20:00.
-  # Quedan 2 respaldos (antes 10) por si el reloj fallara; si el dia ya se envio, terminan en segundos.
+  # El envio lo lanza el reloj de Cloudflare a las 19:57 Lima con hora_exacta 20:00 (intento=primero).
+  # Si hay tickets del Premium sin liquidar NO se espera con la maquina encendida (cada minuto se cobra): la corrida
+  # termina con el paso "Reintentar mas tarde" y el reloj la lanza otra vez a las 20:30, 21:00, 21:30, 22:00 y 22:30
+  # (intento=reintento) y a las 22:50 (intento=ultimo), que envia aunque falten tickets.
+  # El cron es un solo respaldo por si el reloj fallara; va despues del ultimo intento para no adelantarse a el.
   schedule:
-    - cron: "47 1 * * *"
     - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
@@ -23,6 +22,14 @@ on:
       hora_exacta:
         description: "HH:MM Lima. Vacio = enviar de inmediato. Con hora, espera hasta esa hora exacta antes de enviar"
         default: ""
+      intento:
+        description: "Lo usa el reloj: primero | reintento (no envian si faltan tickets) | ultimo (envia igual). Vacio = a mano"
+        default: ""
+
+# dos corridas nunca envian a la vez: la segunda espera y ve que ya se envio
+concurrency:
+  group: ganados-free
+  cancel-in-progress: false
 
 permissions:
   actions: read
@@ -31,18 +38,18 @@ permissions:
 jobs:
   enviar:
     runs-on: ubuntu-latest
-    timeout-minutes: 230
+    timeout-minutes: 15
     steps:
       - name: Comprobar si hoy ya se envio
         id: guard
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.intento != '' || inputs.hora_exacta != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Solo se envia de 8 PM a 5:59 AM Lima. GitHub a veces retrasa horas una corrida programada;
           # una corrida que llega de dia (6 AM-7:59 PM) NO debe publicar un boleto a medias.
           hora=$(TZ=America/Lima date +%H); hora=$((10#$hora))
-          if [ "$hora" -ge 6 ] && [ "$hora" -lt 20 ]; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$hora" -ge 6 ] && [ "$hora" -lt 20 ]; then
             echo "Fuera de horario (${hora} h Lima): se omite este intento."
             echo "saltar=si" >> "$GITHUB_OUTPUT"
             exit 0
@@ -67,14 +74,22 @@ jobs:
         if: steps.guard.outputs.saltar != 'si'
         with:
           python-version: "3.12"
+      - name: Comprobar tickets pendientes
+        # en los reintentos se mira antes de instalar nada: si todavia faltan tickets, la corrida termina en segundos
+        if: steps.guard.outputs.saltar != 'si' && inputs.intento == 'reintento'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          TARGET_DATE: ${{ inputs.target_date }}
+          SOLO_TICKETS: "1"
+        run: python ganados_free.py
       - name: Instalar navegador y fuentes
-        if: steps.guard.outputs.saltar != 'si'
+        if: steps.guard.outputs.saltar != 'si' && hashFiles('reintentar.flag') == ''
         run: |
           pip install playwright
           playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-color-emoji
       - name: Esperar la hora exacta
-        if: github.event_name == 'workflow_dispatch' && inputs.hora_exacta != ''
+        if: steps.guard.outputs.saltar != 'si' && github.event_name == 'workflow_dispatch' && inputs.hora_exacta != ''
         env:
           HORA: ${{ inputs.hora_exacta }}
         run: |
@@ -89,16 +104,20 @@ jobs:
             echo "Sin espera (faltan ${espera} s)"
           fi
       - name: Generar y enviar
-        if: steps.guard.outputs.saltar != 'si'
+        if: steps.guard.outputs.saltar != 'si' && hashFiles('reintentar.flag') == ''
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           DESTINO: ${{ github.event_name == 'workflow_dispatch' && inputs.destino || 'free' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '0' }}
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
-          # con hora exacta (lo lanza el reloj) espera a que se liquiden los tickets del Premium antes de enviar
-          ESPERAR_MIN: ${{ (github.event_name == 'workflow_dispatch' && inputs.hora_exacta != '') && '170' || '0' }}
+          # 1 = si hay tickets del Premium sin liquidar no envia y deja reintentar.flag (el reloj vuelve a intentarlo)
+          SI_FALTAN_REINTENTAR: ${{ (inputs.intento == 'primero' || inputs.intento == 'reintento' || (inputs.intento == '' && inputs.hora_exacta != '')) && '1' || '0' }}
         run: python ganados_free.py
       - name: Marcar enviado
         if: steps.guard.outputs.saltar != 'si' && hashFiles('enviado.flag') != ''
         run: echo "Boleto enviado al Free - $(cat enviado.flag)"
+      - name: Reintentar mas tarde
+        # el reloj de Cloudflare busca este paso para saber si tiene que volver a lanzar el boleto
+        if: steps.guard.outputs.saltar != 'si' && hashFiles('reintentar.flag') != ''
+        run: echo "Faltan tickets del Premium por liquidar - $(cat reintentar.flag)"

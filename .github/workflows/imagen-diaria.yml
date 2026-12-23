@@ -3,9 +3,8 @@ name: Imagen diaria Libra
 on:
   schedule:
     # Desde el 21/12/2026 el envio de las 20:30 Lima lo lanza el reloj de Cloudflare (hora_exacta 20:30).
-    # Quedan 2 respaldos por si el reloj fallara; no envian si ese dia ya hubo un envio real ("Marcar enviado").
+    # Queda 1 respaldo por si el reloj fallara; no envia si ese dia ya hubo un envio real ("Marcar enviado").
     - cron: "47 2 * * *"
-    - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -92,9 +91,9 @@ jobs:
           TARGET_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.target_date || '' }}
         run: python send_daily.py
       - name: Marcar enviado
-        # solo un envio real (no las pruebas dry_run=1): los respaldos de la noche lo leen y no repiten
-        if: steps.guard.outputs.saltar != 'si' && (github.event_name == 'schedule' || inputs.dry_run == '0')
-        run: echo "Imagen diaria enviada"
+        # solo si Telegram la acepto (send_daily.py deja enviado.flag): el respaldo de la noche lo lee y no repite
+        if: steps.guard.outputs.saltar != 'si' && hashFiles('enviado.flag') != ''
+        run: echo "Imagen diaria enviada - $(cat enviado.flag)"
       - name: Guardar la imagen
         if: always() && steps.guard.outputs.saltar != 'si'
         uses: actions/upload-artifact@v4

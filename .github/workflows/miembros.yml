@@ -1,11 +1,12 @@
 name: Area de miembros
 
-# Desde el 21/12/2026 la lanza el reloj de Cloudflare (worker/libra-reloj.js) a los :20 y :50 de cada hora.
+# Desde el 21/12/2026 la lanza el reloj de Cloudflare (worker/libra-reloj.js) a los :20 y :50 de cada hora
+# (de 1 a 6 AM Lima, solo a los :20). Un solo trabajo desde el 23/12: cada trabajo se cobra como 1 minuto entero.
 # Antes se mantenia sola en cadena con "sleep 420" (gratis con el repo publico; con el repo privado cada minuto se cobra).
 # El cron de abajo es solo un respaldo por si el reloj fallara.
 on:
   schedule:
-    - cron: "37 */6 * * *"
+    - cron: "37 5,17 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -18,9 +19,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,14 +40,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

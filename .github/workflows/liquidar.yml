@@ -1,10 +1,11 @@
 name: Liquidar picks
 
 on:
-  # Desde el 21/12/2026 la lanza el reloj de Cloudflare a los :10 de cada hora (y a las 19:48 Lima, antes del boleto).
+  # Desde el 21/12/2026 la lanza el reloj de Cloudflare a los :10 de cada hora (de 1 a 6 AM Lima, cada 2 horas)
+  # y a las 19:48 Lima, antes del boleto.
   # Este cron es solo un respaldo por si el reloj fallara.
   schedule:
-    - cron: "25 */6 * * *"
+    - cron: "25 5,17 * * *"
   workflow_dispatch:
     inputs:
       dry:
@@ -18,6 +19,7 @@ concurrency:
 jobs:
   liquidar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
