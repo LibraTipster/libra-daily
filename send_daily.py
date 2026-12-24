@@ -71,7 +71,9 @@ def prop(p, name):
 
 def publicable(x):
     """Compuerta del Crítico Libra: Rechazado no sale; sin veredicto se retiene 6 h desde que se creó la fila."""
-    if x.get("ver") in ("Rechazado", "Aprobado con reserva"):  # 05/12 noche: solo "Aprobado" se publica
+    # 23/12/2026, decisión de Alejandro: "Aprobado con reserva" también cuenta en "Ganados" y en la imagen, igual que en
+    # la app desde el 08/12 (antes, desde el 05/12, solo "Aprobado").
+    if x.get("ver") == "Rechazado":
         return False
     if not x.get("ver"):
         try:
