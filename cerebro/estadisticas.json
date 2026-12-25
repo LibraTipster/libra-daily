@@ -2090,6 +2090,143 @@
    "dinero": "muestra chica"
   }
  },
+ "pruebas": {
+  "Goles 1.56–2.00": {
+   "n": 44,
+   "g": 29,
+   "p": 15,
+   "tasa": 65.9,
+   "equilibrio": 59.7,
+   "unidades": 5.41,
+   "estado": "supera, puede ser suerte"
+  },
+  "NBA · jugador": {
+   "n": 39,
+   "g": 22,
+   "p": 17,
+   "tasa": 56.4,
+   "equilibrio": 54.1,
+   "unidades": 1.87,
+   "estado": "supera, puede ser suerte"
+  },
+  "Goles 1.22–1.29": {
+   "n": 99,
+   "g": 80,
+   "p": 19,
+   "tasa": 80.8,
+   "equilibrio": 80.3,
+   "unidades": 0.66,
+   "estado": "no supera"
+  },
+  "Escáner de valor": {
+   "n": 15,
+   "g": 11,
+   "p": 4,
+   "tasa": 73.3,
+   "equilibrio": 72.6,
+   "unidades": 0.41,
+   "estado": "midiendo 15/30"
+  },
+  "Remates": {
+   "n": 1,
+   "g": 1,
+   "p": 0,
+   "tasa": 100.0,
+   "equilibrio": 74.1,
+   "unidades": 0.35,
+   "estado": "midiendo 1/30"
+  },
+  "Tenis · favoritos": {
+   "n": 37,
+   "g": 26,
+   "p": 11,
+   "tasa": 70.3,
+   "equilibrio": 70.2,
+   "unidades": -0.38,
+   "estado": "no supera"
+  },
+  "E-sports · mapas": {
+   "n": 16,
+   "g": 8,
+   "p": 8,
+   "tasa": 50.0,
+   "equilibrio": 54.8,
+   "unidades": -1.21,
+   "estado": "midiendo 16/30"
+  },
+  "Tarjetas": {
+   "n": 79,
+   "g": 58,
+   "p": 21,
+   "tasa": 73.4,
+   "equilibrio": 74.4,
+   "unidades": -1.29,
+   "estado": "no supera"
+  },
+  "NBA · partido": {
+   "n": 60,
+   "g": 31,
+   "p": 29,
+   "tasa": 51.7,
+   "equilibrio": 53.0,
+   "unidades": -1.67,
+   "estado": "no supera"
+  },
+  "Doble oportunidad": {
+   "n": 115,
+   "g": 87,
+   "p": 28,
+   "tasa": 75.7,
+   "equilibrio": 76.9,
+   "unidades": -2.51,
+   "estado": "no supera"
+  },
+  "Goles 1.30–1.55": {
+   "n": 119,
+   "g": 82,
+   "p": 37,
+   "tasa": 68.9,
+   "equilibrio": 72.3,
+   "unidades": -5.93,
+   "estado": "no supera"
+  },
+  "Goles de equipo · Menos": {
+   "n": 285,
+   "g": 198,
+   "p": 87,
+   "tasa": 69.5,
+   "equilibrio": 73.4,
+   "unidades": -13.31,
+   "estado": "no supera"
+  },
+  "Goles de equipo · Más": {
+   "n": 194,
+   "g": 125,
+   "p": 69,
+   "tasa": 64.4,
+   "equilibrio": 73.4,
+   "unidades": -24.16,
+   "estado": "PIERDE (fuera del error)"
+  },
+  "Córners": {
+   "n": 157,
+   "g": 96,
+   "p": 61,
+   "tasa": 61.1,
+   "equilibrio": 75.9,
+   "unidades": -30.91,
+   "estado": "PIERDE (fuera del error)"
+  },
+  "Cobertura (control)": {
+   "n": 411,
+   "g": 252,
+   "p": 159,
+   "tasa": 61.3,
+   "equilibrio": 70.0,
+   "unidades": -52.66,
+   "estado": "grupo de control"
+  }
+ },
  "ligas": {
   "Eredivisie": {
    "n": 80,
