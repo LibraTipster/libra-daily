@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Libra Picks · LibraTips Premium</title>
+<title>Mavline Picks · Premium</title>
 <meta name="robots" content="noindex">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Urbanist:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sala de apuestas privada de Libra Tipster: precisa, sobria, cifras primero.
+/* VOICE: sala de análisis privada de Mavline (antes Libra Tipster; cambio de marca del 25/12/2026): precisa, sobria, cifras primero.
    IDEA: el boleto/pizarra de props: cada pick es una línea con su probabilidad, su precio y su historial.
-   PICTURE: el anillo de probabilidad Libra vs. casa y las barras de acierto histórico por mercado.
-   COLOUR and TYPE: negro de marca, oro Libra como acento, verde/rojo solo para resultado; Inter + Barlow Condensed para cifras.
+   PICTURE: el anillo de probabilidad Mavline vs. casa y las barras de acierto histórico por mercado.
+   COLOUR and TYPE: negro de marca, amarillo Mavline #FACC15 como acento, verde/rojo solo para resultado; Urbanist títulos, Inter texto, Barlow Condensed cifras.
    LAYOUT v4 (06/12): móvil < 900 px barra inferior; 900–1199 barra superior; ≥ 1200 barra lateral fija.
    Un solo panel de filtros (día → sección → deporte/mercado → buscar/mostrar/orden). Grillas por ancho de contenedor.
    La ficha del pick solo aparece al elegir uno: columna a la derecha (≥ 1200), cajón lateral (700–1199) u hoja completa (< 700). */
 :root{color-scheme:dark;
-  --bg:#07080B;--s1:#0E1015;--s2:#151820;--s3:#1D212C;--line:#222736;--line2:#323a50;
-  --tx:#F3EFE6;--mu:#949CAE;--mu2:#6A7286;
-  --gold:#E2B84E;--gold2:#F4D47E;--ink:#17110A;--gsoft:rgba(226,184,78,.12);
-  --pos:#34D399;--posb:rgba(52,211,153,.13);--neg:#FB7185;--negb:rgba(251,113,133,.13);--warn:#FBBF24;--warnb:rgba(251,191,36,.13);
+  --bg:#0B0B0D;--s1:#121215;--s2:#19191D;--s3:#232328;--line:#27272D;--line2:#3B3B43;
+  --tx:#F7F7F5;--mu:#A1A1AB;--mu2:#74747E;
+  --gold:#FACC15;--gold2:#FDE047;--ink:#0B0B0D;--gsoft:rgba(250,204,21,.12);
+  --pos:#34D399;--posb:rgba(52,211,153,.13);--neg:#FB7185;--negb:rgba(251,113,133,.13);--warn:#FB923C;--warnb:rgba(251,146,60,.13);
   --red:#E5484D;
-  --num:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --num:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;--title:'Urbanist','Inter',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --r:16px;--sh:0 10px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
@@ -40,7 +40,7 @@ h1,h2,h3,h4,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* cabecera */
-.top{position:sticky;top:0;z-index:30;background:rgba(7,8,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .top-in{display:flex;align-items:center;gap:12px;min-height:60px;padding-block:8px}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .brand > div{min-width:0}
@@ -67,10 +67,10 @@ h1,h2,h3,h4,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
 .tab b{font:600 11.5px var(--body);background:var(--s3);color:var(--mu);border-radius:99px;padding:1px 7px}
 .tab:hover{color:var(--tx);background:var(--s2)}
 .tab[aria-current=page]{color:var(--ink);background:linear-gradient(180deg,var(--gold2),var(--gold))}
-.tab[aria-current=page] b{background:rgba(23,17,10,.85);color:var(--gold2)}
+.tab[aria-current=page] b{background:rgba(11,11,13,.85);color:var(--gold2)}
 .tabs-top{display:none}
 @media(min-width:900px){.tabs-top{display:flex}.tabs-bot{display:none!important}}
-.tabs-bot{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(10,11,15,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs-bot{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(11,11,13,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabs-bot .tab{flex-direction:column;gap:2px;height:52px;padding:0 2px;font-size:11px;justify-content:center;position:relative}
 .tabs-bot .tab b{position:absolute;top:2px;right:calc(50% - 22px);font-size:10px;padding:0 5px}
 .tabs-bot .tab[aria-current=page]{background:none;color:var(--gold2)}
@@ -88,7 +88,7 @@ main.page{padding:16px 0 110px}
 .day i.z{background:none;color:var(--mu2)}
 .day[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--ink)}
 .day[aria-pressed=true] b{color:var(--ink)}
-.day[aria-pressed=true] i{background:rgba(23,17,10,.85);color:var(--gold2)}
+.day[aria-pressed=true] i{background:rgba(11,11,13,.85);color:var(--gold2)}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line2);background:var(--s1);color:var(--mu);font-weight:500;font-size:13.5px;white-space:nowrap}
 .chip:hover{color:var(--tx);border-color:var(--mu2)}
 .chip b{font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums}
@@ -119,7 +119,7 @@ main.page{padding:16px 0 110px}
 
 /* mejores del día */
 .h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px}
-.h2 h2{font:700 19px/1.2 var(--body);letter-spacing:-.015em}
+.h2 h2{font:700 20px/1.2 var(--title);letter-spacing:-.015em}
 .h2 span{font-size:13px;color:var(--mu)}
 .best{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .best::-webkit-scrollbar{display:none}
@@ -127,14 +127,14 @@ main.page{padding:16px 0 110px}
 @container (min-width:560px){.best{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.best>:nth-child(n+5){display:none}}
 @container (min-width:760px){.best{grid-template-columns:repeat(3,minmax(0,1fr))}.best>:nth-child(n+4){display:none}}
 @container (min-width:1080px){.best{grid-template-columns:repeat(4,minmax(0,1fr))}.best>:nth-child(4){display:flex}}
-.bc{scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:linear-gradient(160deg,#1A1810 0%,var(--s1) 55%);border:1px solid #3a3220;position:relative;overflow:hidden}
+.bc{scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:linear-gradient(160deg,#1C1A0C 0%,var(--s1) 55%);border:1px solid #4A3F10;position:relative;overflow:hidden}
 .bc:hover{border-color:var(--gold)}
 .bc .lgl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
 .bc .lgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bc .mt{font-weight:600;font-size:14px;line-height:1.3}
 .bc .sl{font:700 22px/1.08 var(--num);color:var(--gold2);letter-spacing:.005em}
 .bc .ft{display:flex;align-items:center;gap:8px;margin-top:auto}
-.bc .rank{position:absolute;right:12px;top:10px;font:700 30px/1 var(--num);color:rgba(226,184,78,.18)}
+.bc .rank{position:absolute;right:12px;top:10px;font:700 30px/1 var(--num);color:rgba(250,204,21,.18)}
 
 /* lista */
 .grp{margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);overflow:hidden}
@@ -191,7 +191,7 @@ main.page{padding:16px 0 110px}
 .empty{margin-top:14px;border:1px dashed var(--line2);border-radius:var(--r);padding:18px;color:var(--mu)}
 .empty b{color:var(--tx)}
 .empty-go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.empty-go .lbtn{height:auto;min-height:38px;padding:8px 14px;white-space:normal;text-align:left;color:var(--gold2);border-color:rgba(226,184,78,.45)}
+.empty-go .lbtn{height:auto;min-height:38px;padding:8px 14px;white-space:normal;text-align:left;color:var(--gold2);border-color:rgba(250,204,21,.45)}
 .note.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .note.jump .lbtn{margin-left:auto}
 .note{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14px;background:var(--s2);color:var(--mu);border:1px solid var(--line)}
@@ -224,13 +224,13 @@ main.page{padding:16px 0 110px}
 @keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .det{background:var(--s1);border:1px solid var(--line2);border-radius:20px;overflow:hidden}
-.hero{position:relative;padding:14px 18px 20px;background:radial-gradient(120% 140% at 100% 0%,rgba(226,184,78,.16),transparent 55%),linear-gradient(160deg,#0B0C10,#151821);border-bottom:1px solid var(--line2);overflow:hidden}
+.hero{position:relative;padding:14px 18px 20px;background:radial-gradient(120% 140% at 100% 0%,rgba(250,204,21,.16),transparent 55%),linear-gradient(160deg,#0E0E11,#18181C);border-bottom:1px solid var(--line2);overflow:hidden}
 .hero .mk{position:absolute;right:-30px;bottom:-40px;width:180px;opacity:.07;pointer-events:none}
 .close{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 8px;margin:0 0 6px -8px;font-weight:600;font-size:14px;color:var(--mu)}
 .close::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 .close svg{display:none;width:18px;height:18px}
 @media(min-width:700px){
-  .close{position:absolute;top:12px;right:12px;z-index:2;margin:0;width:38px;height:38px;padding:0;justify-content:center;border-radius:11px;border:1px solid var(--line2);background:rgba(7,8,11,.55);color:var(--tx)}
+  .close{position:absolute;top:12px;right:12px;z-index:2;margin:0;width:38px;height:38px;padding:0;justify-content:center;border-radius:11px;border:1px solid var(--line2);background:rgba(11,11,13,.55);color:var(--tx)}
   .close:hover{border-color:var(--gold)}
   .close::before,.close span{display:none}.close svg{display:block}
   .hero .hchips{padding-right:46px}
@@ -269,7 +269,7 @@ main.page{padding:16px 0 110px}
 .mets dd{font:700 24px/1.1 var(--num)}
 .mets dd small{display:block;font:400 11.5px var(--body);color:var(--mu)}
 .sec{margin-top:20px}
-.sec>h3{font:600 15px var(--body);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sec>h3{font:700 16px var(--title);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sec p{font-size:14.5px;line-height:1.55;color:#DAD6CC;max-width:68ch}
 .sec p+p{margin-top:8px}
 .hist{display:grid;gap:10px}
@@ -318,7 +318,7 @@ details.fold[open] summary::before{transform:rotate(45deg)}
 details.fold dl{display:grid;gap:8px;margin-top:6px}
 details.fold dt{font-size:12px;color:var(--mu)}
 details.fold dd{font-size:14px;overflow-wrap:anywhere}
-.ph{padding:44px 24px;text-align:center;color:var(--mu);background:linear-gradient(160deg,#0B0C10,#151821);border-radius:20px;border:1px solid var(--line)}
+.ph{padding:44px 24px;text-align:center;color:var(--mu);background:linear-gradient(160deg,#0E0E11,#18181C);border-radius:20px;border:1px solid var(--line)}
 .ph img{width:84px;margin:0 auto 10px;display:block;opacity:.9}
 .ph b{display:block;color:var(--tx);font-size:17px;margin-bottom:4px}
 .op{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -331,7 +331,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .perf{display:grid;gap:14px;margin-top:14px}
 @container (min-width:860px){.perf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.perf .wide{grid-column:1/-1}}
 .card{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:16px}
-.card>h3{font:600 15px var(--body);margin-bottom:4px}
+.card>h3{font:700 16.5px var(--title);margin-bottom:4px}
 .card>p.sub{font-size:13px;color:var(--mu);margin-bottom:12px}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .big dt{font-size:12.5px;color:var(--mu)}
@@ -395,9 +395,9 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .sbtn.on::after{content:"En boleto"}
 .pk .fav{width:36px;height:32px}
 /* pick con reserva del Crítico: se publica, pero se ve menos firme (raya ámbar, selección más apagada y la nota del Crítico) */
-.pk.rsv{border-style:dashed;border-color:rgba(251,191,36,.45);box-shadow:inset 3px 0 0 rgba(251,191,36,.75)}
+.pk.rsv{border-style:dashed;border-color:rgba(251,146,60,.45);box-shadow:inset 3px 0 0 rgba(251,146,60,.75)}
 .pk.rsv .pm b{color:#D8D2C4;font-weight:500}
-.pk-rn{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:#E7C77A;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-rn{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:#FDE68A;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pk.win .pm b{color:var(--pos)}.pk.loss .pm b{color:var(--neg);text-decoration:line-through;text-decoration-color:rgba(251,113,133,.5)}
 @media(max-width:480px){.pk-b{grid-template-columns:minmax(0,1fr) auto}.pk-b .mi{display:none}.pk-f{padding-left:12px}}
 .mk-strip{gap:6px}
@@ -417,7 +417,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .vd.v{background:var(--pos);box-shadow:0 0 0 3px var(--posb)}.vd.j{background:var(--warn)}.vd.x{background:var(--neg)}
 .h3{font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:16px 2px 4px}
 .cb{border:1px solid var(--line);border-radius:18px;background:var(--s1);margin-top:10px;overflow:hidden}
-.cb.slip{border-color:var(--gold);background:linear-gradient(160deg,#1A1810,var(--s1) 60%)}
+.cb.slip{border-color:var(--gold);background:linear-gradient(160deg,#1C1A0C,var(--s1) 60%)}
 .cb-l{padding:6px}
 .cb-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto 10px;gap:10px;align-items:center;width:100%;padding:8px;border-radius:11px;text-align:left}
 .cb-r:hover{background:var(--s2)}
@@ -430,7 +430,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .cb-x{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cb-x .chip{height:32px;font-size:12.5px}
 .cb-x .chip svg{width:13px;height:13px}
-.slipbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:36;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:99px;background:linear-gradient(180deg,#221d10,#15130c);border:1px solid var(--gold);box-shadow:var(--sh);font-size:13.5px;white-space:nowrap;max-width:calc(100vw - 24px)}
+.slipbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:36;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:99px;background:linear-gradient(180deg,#262109,#16140A);border:1px solid var(--gold);box-shadow:var(--sh);font-size:13.5px;white-space:nowrap;max-width:calc(100vw - 24px)}
 .slipbar b{color:var(--gold2)}
 .slipbar .n{font-size:17px;font-weight:700}
 @media(min-width:900px){.slipbar{bottom:22px}}
@@ -445,10 +445,10 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .rules li{position:relative;padding-left:16px}
 .rules li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .tbl tr.ko td{color:var(--neg);background:var(--negb)}
-.tipster{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:16px;border-radius:20px;border:1px solid #3a3220;background:radial-gradient(120% 140% at 100% 0%,rgba(226,184,78,.18),transparent 55%),linear-gradient(160deg,#0B0C10,#151821)}
+.tipster{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:16px;border-radius:20px;border:1px solid #4A3F10;background:radial-gradient(120% 140% at 100% 0%,rgba(250,204,21,.18),transparent 55%),linear-gradient(160deg,#0E0E11,#18181C)}
 .tipster img{width:64px;flex:none}
 .tipster small{font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
-.tipster h2{font:700 30px/1.05 var(--num);letter-spacing:.005em}
+.tipster h2{font:800 27px/1.1 var(--title);letter-spacing:.005em}
 .tipster p{font-size:13.5px;color:var(--mu);margin-top:4px}
 /* iconos de deporte */
 .ico *{transform-box:view-box}.ico .hop{transform-origin:24px 40px}.ico .rot{transform-origin:24px 23px}.ico .shd{transform-origin:24px 42.5px}
@@ -462,7 +462,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 /* barra lateral (≥ 1200): marca, secciones, boleto y sincronización siempre a la vista */
 .nav-side{display:none}
 @media(min-width:1200px){
-  .nav-side{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:240px;z-index:40;background:linear-gradient(180deg,#0C0D12,#08090C);border-right:1px solid var(--line);padding:18px 14px 16px;overflow-y:auto;scrollbar-width:none}
+  .nav-side{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:240px;z-index:40;background:linear-gradient(180deg,#101013,#0B0B0D);border-right:1px solid var(--line);padding:18px 14px 16px;overflow-y:auto;scrollbar-width:none}
   .main-col{margin-left:240px}
   .top{display:none}
   main.page{padding-top:26px}
@@ -477,7 +477,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .tabs-side .tab span{flex:1;text-align:left}
 .tabs-side .tab svg{width:19px;height:19px}
 .ns-foot{margin-top:auto;display:grid;gap:12px;padding-top:16px}
-.ns-slip{display:grid;gap:6px;text-align:left;border:1px solid var(--gold);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,#1E1A0F,var(--s1) 75%)}
+.ns-slip{display:grid;gap:6px;text-align:left;border:1px solid var(--gold);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,#201C0A,var(--s1) 75%)}
 .ns-slip:hover{border-color:var(--gold2)}
 .ns-slip .t{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu)}
 .ns-slip .t b{color:var(--gold2);font-weight:600;font-size:13.5px}
@@ -491,11 +491,11 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 /* encabezado de página */
 .phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px;margin:0 2px 14px}
 .phead small{display:block;font:600 11.5px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--gold2);margin-bottom:3px}
-.phead h1{font:700 clamp(22px,2.6vw,30px)/1.12 var(--body);letter-spacing:-.022em}
+.phead h1{font:800 clamp(23px,2.7vw,32px)/1.12 var(--title);letter-spacing:-.022em}
 .phead p{font-size:13.5px;color:var(--mu)}
 
 /* panel único de filtros: día → sección → deporte y mercado → buscar, mostrar y orden */
-.fpanel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--s1),#0C0E13);padding:6px 14px}
+.fpanel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--s1),#101013);padding:6px 14px}
 .fp-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px 0}
 .fp-row+.fp-row{border-top:1px solid var(--line)}
 .fp-g{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%}
@@ -596,8 +596,8 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .mfil .strip{flex:1 1 300px;margin:0}
 .dd{position:relative;flex:0 1 300px;min-width:0}
 .dd-btn{display:flex;align-items:center;gap:11px;width:100%;height:50px;padding:0 14px 0 10px;border:1px solid var(--line2);border-radius:14px;background:var(--s1);text-align:left;transition:border-color .15s,background .15s}
-.dd-btn:hover{border-color:#3a3220;background:var(--s2)}
-.dd.open .dd-btn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,184,78,.16)}
+.dd-btn:hover{border-color:#4A3F10;background:var(--s2)}
+.dd.open .dd-btn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.16)}
 .dd-ic{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--s2)}
 .dd-ic .ico{width:24px;height:24px}
 .dd-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
@@ -606,7 +606,7 @@ details.fold dd{font-size:14px;overflow-wrap:anywhere}
 .dd-n{min-width:26px;height:22px;padding:0 7px;display:grid;place-items:center;border-radius:99px;background:var(--s3);font:700 12px var(--num);color:var(--tx)}
 .dd-btn .chev{margin:0 2px 0 4px;transform:rotate(45deg)}
 .dd.open .dd-btn .chev{transform:rotate(-135deg);border-color:var(--gold2)}
-.dd-list{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;min-width:240px;padding:6px;border:1px solid var(--line2);border-radius:16px;background:#101218;box-shadow:0 18px 40px rgba(0,0,0,.55);animation:ddin .14s ease-out}
+.dd-list{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;min-width:240px;padding:6px;border:1px solid var(--line2);border-radius:16px;background:#141417;box-shadow:0 18px 40px rgba(0,0,0,.55);animation:ddin .14s ease-out}
 @keyframes ddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .dd-opt{display:flex;align-items:center;gap:11px;width:100%;padding:7px 10px 7px 6px;border-radius:11px;text-align:left}
 .dd-opt:hover,.dd-opt:focus-visible{background:var(--s2);outline:none}
@@ -627,7 +627,7 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .perf.tk{margin-top:12px}
 .tk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .tk-h span{font-size:12.5px;color:var(--mu)}
-.tkc.prem{border-color:#3a3220;background:radial-gradient(120% 140% at 100% 0%,rgba(226,184,78,.10),transparent 55%),var(--s1)}
+.tkc.prem{border-color:#4A3F10;background:radial-gradient(120% 140% at 100% 0%,rgba(250,204,21,.10),transparent 55%),var(--s1)}
 .tkc .big{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tk-m{margin-top:10px;font-size:13px;font-weight:600}
 .tk-dots{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px}
@@ -638,6 +638,13 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 /* Pruebas */
 .pru-c .big{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pru-c .tk-h{flex-wrap:wrap;row-gap:6px}
+.pru-c .tk-m small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mu)}
+.pru-adj{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--gsoft);font-size:13px;line-height:1.45}
+.pru-adj b{color:var(--gold2)}
+.pru-adj small{display:block;margin-top:2px;font-size:12.5px;color:var(--mu)}
+.pru-g{padding:14px 16px 8px;font:700 17px/1.2 var(--title);letter-spacing:.01em}
+.pru-g b{display:inline-block;min-width:22px;margin-left:4px;padding:3px 7px;border-radius:99px;background:var(--s3);font-size:13px;text-align:center}
+.pru-g.up{color:var(--pos)}.pru-g.dn{color:var(--neg)}.pru-g.mid,.pru-g.ctl{color:var(--mu)}
 .pru-c .tk-h .tag{white-space:nowrap;flex:none}
 .pbar{width:100%;height:6px;border-radius:99px;background:var(--s3);overflow:hidden;margin:2px 0 12px}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
@@ -666,14 +673,14 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pq-hl{padding:0 0 6px 10px;border-left:2px solid var(--gsoft);margin-left:6px;animation:pmxIn .2s ease-out}
 .pq-hl .pq:first-child{border-top:0}
 /* Pruebas 09/12: sección desplegable "Rendimiento por modelo" y filtro deporte → liga */
-.pmx{margin-top:14px;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(226,184,78,.11),transparent 55%),var(--s1);overflow:hidden}
-.pmx.open{border-color:#3a3220}
+.pmx{margin-top:14px;border:1px solid var(--line2);border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(250,204,21,.11),transparent 55%),var(--s1);overflow:hidden}
+.pmx.open{border-color:#4A3F10}
 .pmx-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
 .pmx-h:hover{background:rgba(255,255,255,.02)}
-.pmx-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 6px 18px rgba(226,184,78,.18)}
+.pmx-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 6px 18px rgba(250,204,21,.18)}
 .pmx-ic svg{width:23px;height:23px}
 .pmx-t{flex:1;display:flex;flex-direction:column;gap:3px}
-.pmx-t b{font:700 20px/1.05 var(--num);letter-spacing:.01em}
+.pmx-t b{font:700 18px/1.15 var(--title);letter-spacing:.01em}
 .pmx-t small{font-size:12.5px;color:var(--mu);line-height:1.35}
 .pmx-dots{flex:none;display:flex;flex-wrap:wrap;gap:4px;max-width:220px;justify-content:flex-end}
 .pmx-dots i{width:9px;height:9px;border-radius:50%;background:var(--s3);box-shadow:inset 0 0 0 1.5px var(--mu2)}
@@ -694,7 +701,7 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .psp-c{position:absolute;top:9px;right:12px;font:700 22px/1 var(--num);color:var(--mu)}
 .psp-n{font-weight:600;font-size:14px;color:var(--tx)}
 .psp-t small{font-size:11.5px;color:var(--mu)}
-.psp-t[aria-pressed=true]{border-color:var(--gold);background:radial-gradient(130% 120% at 100% 0%,rgba(226,184,78,.24),transparent 62%),var(--s2);box-shadow:inset 0 0 0 1px var(--gold),0 8px 22px rgba(226,184,78,.10)}
+.psp-t[aria-pressed=true]{border-color:var(--gold);background:radial-gradient(130% 120% at 100% 0%,rgba(250,204,21,.24),transparent 62%),var(--s2);box-shadow:inset 0 0 0 1px var(--gold),0 8px 22px rgba(250,204,21,.10)}
 .psp-t[aria-pressed=true] .psp-c{color:var(--gold2)}
 .psp-t[aria-pressed=true] .ico .hop,.psp-t:hover .ico .hop{animation:hop 1.05s ease-in-out infinite}
 .psp-t[aria-pressed=true] .ico .rot{animation:roll 2.4s linear infinite}
@@ -718,22 +725,22 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pday-r.e{background:transparent}
 .pday[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--ink)}
 .pday[aria-pressed=true] b{color:var(--ink)}
-.pday[aria-pressed=true] i{background:rgba(23,17,10,.85);color:var(--gold2)}
-.pday[aria-pressed=true] .pday-r{opacity:1;box-shadow:0 0 0 1px rgba(23,17,10,.35)}
+.pday[aria-pressed=true] i{background:rgba(11,11,13,.85);color:var(--gold2)}
+.pday[aria-pressed=true] .pday-r{opacity:1;box-shadow:0 0 0 1px rgba(11,11,13,.35)}
 .pday[aria-pressed=true] .pday-r.e{box-shadow:none}
 /* v5.7: jerarquía de la tarjeta de partido. Antes partido y picks tenían el mismo tamaño y todo se veía plano:
    ahora la cabecera del partido es una franja propia (fondo, raya dorada, liga arriba en versalitas y equipos grandes)
    y los picks quedan debajo, más livianos; más aire entre un partido y otro */
 .mc{border-color:var(--line2)}
-.mc-h{position:relative;padding:13px 16px 12px 18px;background:linear-gradient(180deg,rgba(226,184,78,.075),rgba(226,184,78,0) 90%),var(--s2);border-bottom:1px solid var(--line)}
+.mc-h{position:relative;padding:13px 16px 12px 18px;background:linear-gradient(180deg,rgba(250,204,21,.075),rgba(250,204,21,0) 90%),var(--s2);border-bottom:1px solid var(--line)}
 .mc-h::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--gold)}
-.mc-h:hover{background:linear-gradient(180deg,rgba(226,184,78,.12),rgba(226,184,78,.02) 90%),var(--s2)}
+.mc-h:hover{background:linear-gradient(180deg,rgba(250,204,21,.12),rgba(250,204,21,.02) 90%),var(--s2)}
 .teams{display:flex;flex-direction:column;gap:5px;min-width:0}
 .teams b{font:700 17px/1.25 var(--body);letter-spacing:-.005em;color:var(--tx)}
 .teams b span{font-size:13px;margin:0 3px;color:var(--gold2)!important;font-weight:600!important}
 .teams .lgl{order:-1;margin:0;font:600 11px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
 .teams .lgl .lg-flag{width:16px;height:11px}
-.grp-b .mc-h{background:linear-gradient(180deg,rgba(226,184,78,.06),rgba(226,184,78,0) 90%),var(--s3)}
+.grp-b .mc-h{background:linear-gradient(180deg,rgba(250,204,21,.06),rgba(250,204,21,0) 90%),var(--s3)}
 .prs{padding:8px 8px 8px}
 .pr-b .pm b{font-size:14px;font-weight:600;color:#E9E4D8}
 .slot-b,.mgrid{gap:16px}
@@ -756,11 +763,11 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pq-a{white-space:pre-wrap;font-size:12.5px}
 .pq-b a{color:var(--gold2);font-weight:600}
 /* puerta de miembros (solo en la web de miembros) */
-.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(120% 70% at 50% 0%,rgba(226,184,78,.10),rgba(226,184,78,0) 60%),var(--bg)}
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(120% 70% at 50% 0%,rgba(250,204,21,.10),rgba(250,204,21,0) 60%),var(--bg)}
 .gate form{width:min(380px,100%);background:var(--s1);border:1px solid var(--line2);border-radius:20px;padding:30px 24px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:var(--sh)}
 .gate .g-lion{width:64px;height:auto}
-.gate .g-wm{width:150px;height:auto;margin-top:-4px}
-.gate h1{margin:6px 0 0;font:700 24px/1.1 var(--num);letter-spacing:.02em;text-transform:uppercase;color:var(--gold2)}
+.gate .g-wm{width:170px;height:auto;margin-top:2px}
+.gate h1{margin:6px 0 0;font:800 23px/1.15 var(--title);letter-spacing:-.01em;color:var(--gold2)}
 .gate p{margin:0;color:var(--mu);font-size:14px}
 .gate input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);padding:0 14px;font:400 16px var(--body);-webkit-appearance:none;appearance:none;margin-top:6px}
 .gate input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
@@ -784,7 +791,7 @@ html:not(.embebida) .out-btn{display:none}
 .tour.free .tour-ring{display:none}
 .tour-card{position:fixed;background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:16px 16px 12px;box-shadow:var(--sh);transition:top .25s ease,left .25s ease}
 .tour-n{margin:0;font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.tour-card h2{margin:4px 0 6px;font:700 23px/1.1 var(--num);letter-spacing:.02em;color:var(--tx)}
+.tour-card h2{margin:4px 0 6px;font:800 21px/1.15 var(--title);letter-spacing:-.01em;color:var(--tx)}
 .tour-d{margin:0;color:var(--mu);font-size:14.5px;line-height:1.5}
 .tour-d b{color:var(--tx);font-weight:600}
 .tour-b{display:flex;align-items:center;gap:8px;margin-top:14px}
@@ -817,7 +824,7 @@ const TK_PUBLIC = false;
 const LION = window.__LION, WORD = window.__WORD, STATS = window.__STATS || null;
 const SPORTS = ['Fútbol', 'Tenis', 'E-sports', 'Básquet'];
 const DAYS_BACK = 2, DAYS_FWD = 3, OPINION_AT = '12:30 AM';
-/* Revisiones del Crítico Libra (hora Lima, desde 07/12): un pick se publica cuando lo aprueba. Si cambia el horario de la tarea 3, cambiar aquí. */
+/* Revisiones del Crítico Mavline (hora Lima, desde 07/12): un pick se publica cuando lo aprueba. Si cambia el horario de la tarea 3, cambiar aquí. */
 const CRIT_RUNS = ['09:47', '13:47', '19:47', '23:47'], UPD_NOTE = ' Esta página se actualiza cada 30 minutos.';
 const DEMO = false;
 
@@ -829,7 +836,7 @@ function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : null; }
 function f2(v){ return v == null ? '—' : v.toFixed(2); }
 function pc(v, d){ return v == null ? '—' : v.toFixed(d == null ? 0 : d).replace(/\.0$/, '') + '%'; }
 function sgn(v, d){ return v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d == null ? 1 : d).replace(/\.0$/, ''); }
-function marca(s){ return String(s || '').replace(/Cl[a]ude/g, 'Libra'); }
+function marca(s){ return String(s || '').replace(/Cl[a]ude|\bLibra\b(?! Stats)/g, 'Mavline'); }
 function plain(s){ return marca(String(s || '').replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1').replace(/\\([~*_`\[\]()#<>=+\-.!|$])/g, '$1').trim()); }
 function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
 function cap1(s){ return String(s).replace(/^./, function(c){ return c.toUpperCase(); }); }
@@ -1081,7 +1088,7 @@ function nRow(r){
   const ref = row.hist.filter(function(c){ return c.n >= 15 && c.k !== 'lg'; })[0];
   row.histRef = ref || null;
   row.capWarn = !!(ref && row.prob != null && ref.tasa < row.prob - 2);
-  /* valor real: la probabilidad que cuenta es la menor entre la de Libra y el acierto real de su mercado (el real manda);
+  /* valor real: la probabilidad que cuenta es la menor entre la de Mavline y el acierto real de su mercado (el real manda);
      se compara con 1/cuota. Margen ≥ 2 pts = con valor; 0–2 = justo; < 0 = sin valor (pierde dinero a la larga). */
   row.real = ref ? ref.tasa : null;
   row.pe = row.prob == null ? null : (row.real != null ? Math.min(row.prob, row.real) : row.prob);
@@ -1232,41 +1239,51 @@ async function loadCov(force){
 }
 
 /* ---------- Pruebas: modelos que se miden antes de publicarse ----------
-   Cada fila es Descartada (no llega a miembros). El modelo sale del Argumento:
-   "PRUEBA · TENDENCIA · <motivo> · …" (motor de tendencias v2), "SOMBRA NBA · familia …" (tarea NBA) y "… ESCÁNER · SOMBRA …". */
+   Cada fila es Descartada (no llega a miembros).
+   25/12 (Alejandro: "has creado modelos que son solamente un partido… o un jugador de tenis"): el nombre salía del texto libre del
+   Argumento y había 138 "modelos", más de 100 con un solo pick. Ahora la lista es CERRADA (Notion 01, revisión del 25/12): el modelo
+   sale del deporte, el mercado y la cuota. Partido, jugador y motivo quedan solo como detalle dentro del pick. */
 function pruModel(r){
-  const a = String(r.arg || '').trim();
-  let m;
-  if(/^SOMBRA NBA/i.test(a)) return /familia\s+JUGADOR/i.test(a) ? 'NBA · jugador' : 'NBA · partido';
-  if(/ESC[AÁ]NER/i.test(a)) return 'Escáner de valor';
-  if((m = /^PRUEBA\s*·\s*TENDENCIA\s*·\s*([^·\n]+)/i.exec(a))){
-    const t = m[1].trim();
-    if(/1[.,]22/.test(t)) return 'Tendencia 1.22–1.29';
-    if(/valor alto|1[.,]56/i.test(t)) return 'Valor alto 1.56–2.00';
-    if(/mercado en prueba/i.test(t)){ const f = famOf(r.market, r.sport, r.sel), nm = (FAMS.filter(function(x){ return x[0] === f; })[0] || [f, 'Otros'])[1]; return 'Mercado en prueba · ' + nm; }
-    if(/m[aá]s evidencia/i.test(t)) return 'Más evidencia';
-    return 'Tendencia · ' + t;
-  }
-  /* modelos de prueba del 07/12: "PRUEBA · CÓRNERS · <línea>", "PRUEBA · TENIS · <mercado>", "PRUEBA · ESPORTS · <juego> · <mercado>" */
-  if(/^PRUEBA\s*·\s*C[OÓ]RNERS\b/i.test(a)) return 'Córners alta probabilidad';
-  if(/^PRUEBA\s*·\s*TENIS\s*·\s*P-?T-?CH-?MED/i.test(a)) return 'Tenis · medición Challenger';
-  if((m = /^PRUEBA\s*·\s*TENIS\s*·\s*([^·\n]+)/i.exec(a))) return 'Tenis · ' + cap1(m[1].trim().toLowerCase().replace(/\s*\(p-[\w-]+\)/g, ''));
-  if((m = /^PRUEBA\s*·\s*E-?SPORTS?\s*·\s*([^·\n]+)(?:·\s*([^·\n]+))?/i.exec(a))){
-    const g = m[1].trim(), gn = /cs|counter/i.test(g) ? 'CS2' : /lol|league/i.test(g) ? 'LoL' : /dota/i.test(g) ? 'Dota 2' : g;
-    return gn + (m[2] ? ' · ' + m[2].trim().toLowerCase().replace(/\s*\(p-[\w-]+\)/g, '') : '');
-  }
-  if((m = /^PRUEBA\s*·\s*([^·\n]+)/i.exec(a))) return cap1(m[1].trim().toLowerCase().replace(/\s*-\s*/g, ' · '));
-  if(/SOMBRA/i.test(a)) return 'Sombra';
-  return 'Otro';
+  const a = String(r.arg || '').trim(), sp = String(r.sport || ''), sel = String(r.sel || ''), o = r.odds || 0;
+  if(/^SOMBRA NBA/i.test(a) || /b[aá]s(quet|ket)/i.test(sp)) return /familia\s+JUGADOR/i.test(a) ? 'NBA · jugador' : 'NBA · partido';
+  if(/tenis/i.test(sp)) return 'Tenis · favoritos';
+  if(/e-?sports?/i.test(sp)) return 'E-sports · mapas';
+  if(/^PRUEBA\s*·\s*COBERTURA/i.test(a)) return PRU_CTL;
+  /* solo el escáner de verdad: "el escáner no lo propone" dentro de otro texto no cuenta */
+  if(/ESC[AÁ]NER\s*(v\d|·\s*SOMBRA)/i.test(a) || /^(PRUEBA\s*·\s*)?ESC[AÁ]NER/i.test(a)) return 'Escáner de valor';
+  const f = famOf(r.market, r.sport, r.sel);
+  if(f === 'corners') return 'Córners';
+  if(f === 'tarjetas') return 'Tarjetas';
+  if(f === 'tiros') return 'Remates';
+  if(f === 'resultado') return 'Doble oportunidad';
+  if(f !== 'goles') return 'Otros';
+  if(/^goles$/i.test(r.market || '') && !/^(m[aá]s|menos) de/i.test(sel)) return /menos de/i.test(sel) ? 'Goles de equipo · Menos' : 'Goles de equipo · Más';
+  return o && o < 1.30 ? 'Goles 1.22–1.29' : o >= 1.56 ? 'Goles 1.56–2.00' : 'Goles 1.30–1.55';
 }
+const PRU_CTL = 'Cobertura (control)';
 const PRU_INFO = {
-  'Tendencia 1.22–1.29': 'Cuotas bajas que cumplen 80 % o más de los factores y 8 de 10 en los dos equipos.',
-  'Valor alto 1.56–2.00': 'Tendencias de cuota alta con probabilidad del modelo por encima del equilibrio.',
-  'Más evidencia': 'Doble oportunidad 12, remates Más y ligas que venían flojas: necesitan su propio récord.',
-  'NBA · partido': 'Ganador, spread y totales de NBA medidos antes de publicarse.',
-  'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.',
+  'Goles 1.22–1.29': 'Goles totales del partido a cuota baja, con 80 % o más de los factores a favor.',
+  'Goles 1.30–1.55': 'Goles totales y ambos anotan que casi cumplen todo para publicarse.',
+  'Goles 1.56–2.00': 'Goles totales y ambos anotan a cuota alta, con probabilidad por encima del equilibrio.',
+  'Goles de equipo · Menos': 'Un equipo marca pocos goles (por ejemplo, Menos de 1.5 del visitante).',
+  'Goles de equipo · Más': 'Un equipo marca al menos cierta cantidad de goles.',
+  'Córners': 'Líneas de córners del partido o de un equipo.',
+  'Tarjetas': 'Total de tarjetas, según los equipos y el árbitro.',
+  'Doble oportunidad': 'Doble oportunidad y resultado del partido.',
+  'Remates': 'Remates totales o a puerta.',
   'Escáner de valor': 'Celdas del escáner que se miden sin publicarse.',
-  'Córners alta probabilidad': 'Líneas bajas de córners (6.5, 7.5, 8.5… y de equipo) que los patrones de los dos equipos y la liga sostienen.'
+  'Cobertura (control)': 'Un pick en cada partido que ningún modelo eligió. No busca ganar: sirve para comparar si los demás eligen mejor.',
+  'Tenis · favoritos': 'Favoritos claros: ganador, sets o hándicap de juegos.',
+  'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
+  'NBA · partido': 'Ganador, hándicap y totales de NBA.',
+  'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.'
+};
+/* ajustes de cada modelo (Notion 01, A17–A20): el récord completo se queda a la vista y aparte se cuenta lo que va desde el ajuste */
+const PRU_ADJ_D = '2026-12-28', PRU_ADJ = {
+  'Córners': 'solo cuota 1.30 o más, y con el modelo de córners de acuerdo.',
+  'Goles de equipo · Más': 'cuota 1.30 o más, máximo 3 al día y con el goleador disponible.',
+  'Goles de equipo · Menos': 'solo cuota 1.30 o más; por debajo perdía.',
+  'Cobertura (control)': 'la probabilidad se pega más a la cuota, porque la anterior prometía de más.'
 };
 /* nombre de liga unificado para agrupar: "UEFA Champions League", "Champions League" y "Liga de Campeones" son la misma */
 /* ojo: "Championship" contiene "champions"; por eso se busca "champions league" o "liga de campeones" completos.
@@ -1323,16 +1340,24 @@ function pruStatus(rows, s){
   if(l10 >= 4) return ['no', 'Revisar: ' + l10 + ' fallos en los primeros 10'];
   return [s.done ? 'rv' : 'wt', 'Midiendo · ' + s.done + ' de ' + PRU_N];
 }
+/* margen de error del acierto (90 %): si la distancia al equilibrio es menor, todavía puede ser suerte */
+function pruErrM(s){ return s.done >= 10 && s.rate != null ? 1.645 * Math.sqrt(Math.max(0.0001, s.rate / 100 * (1 - s.rate / 100)) / s.done) * 100 : null; }
+/* grupos de la lista: ganando, perdiendo, con poca muestra y el grupo de control */
+function pruGroup(name, s){ return name === PRU_CTL ? 'ctl' : s.done < 10 ? 'mid' : s.u >= 0 ? 'up' : 'dn'; }
+const PRU_GR = [['up', 'Van ganando', 'ok'], ['dn', 'Van perdiendo', 'no'], ['mid', 'Con poca muestra', 'rv'], ['ctl', 'Grupo de control', 'wt']];
 function pruCard(name, rows){
-  const s = tkStats(rows), st = pruStatus(rows, s), m = s.rate != null && s.be != null ? s.rate - s.be : null;
+  const s = tkStats(rows), ctl = name === PRU_CTL, st = ctl ? ['wt', 'Solo para comparar'] : pruStatus(rows, s), m = s.rate != null && s.be != null ? s.rate - s.be : null, er = pruErrM(s);
   const last = rows.filter(function(r){ return /Gan|Perd|Nulo/.test(r.res); }).sort(function(a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 15).reverse();
+  const ad = PRU_ADJ[name], as = ad ? tkStats(rows.filter(function(r){ return r.date >= PRU_ADJ_D; })) : null;
   return '<section class="card pru-c"><div class="tk-h"><h3>' + esc(name) + '</h3><span class="tag ' + st[0] + '">' + esc(st[1]) + '</span></div>' +
     (PRU_INFO[name] ? '<p class="sub">' + esc(PRU_INFO[name]) + '</p>' : '') +
     '<div class="pbar" title="' + s.done + ' de ' + PRU_N + ' resueltos"><i style="width:' + Math.min(100, Math.round(100 * s.done / PRU_N)) + '%"></i></div>' +
     '<dl class="big"><div><dt>Acierto</dt><dd class="n gold">' + (s.rate == null ? '—' : pc(s.rate, 1)) + '<small>' + s.w + ' G · ' + s.l + ' P' + (s.v ? ' · ' + s.v + ' nulos' : '') + (s.pend ? ' · ' + s.pend + ' pend.' : '') + '</small></dd></div>' +
     '<div><dt>Unidades</dt><dd class="n ' + (s.u > 0.005 ? 'pos' : s.u < -0.005 ? 'neg' : '') + '">' + (s.nu ? fmtU(s.u) : '—') + '<small>' + (s.yield == null ? 'a 1u por pick' : 'yield ' + sgn(s.yield) + '%') + '</small></dd></div>' +
     '<div><dt>Cuota media</dt><dd class="n">' + (s.avg ? s.avg.toFixed(2) : '—') + '<small>' + (s.be ? 'equilibrio ' + pc(s.be, 0) : '') + '</small></dd></div></dl>' +
-    (m != null ? '<p class="tk-m ' + (m >= 0 ? 'pos' : 'neg') + '">' + (m >= 0 ? 'Por encima' : 'Por debajo') + ' del equilibrio: ' + sgn(m) + ' pts.</p>' : '') +
+    (m != null ? '<p class="tk-m ' + (m >= 0 ? 'pos' : 'neg') + '">' + (m >= 0 ? 'Por encima' : 'Por debajo') + ' del equilibrio: ' + sgn(m) + ' pts.' +
+      (er == null ? '' : '<small>' + (Math.abs(m) < er ? 'Todavía puede ser suerte: margen de error ±' + er.toFixed(0) + ' pts.' : 'Supera el margen de error (±' + er.toFixed(0) + ' pts).') + '</small>') + '</p>' : '') +
+    (ad ? '<p class="pru-adj"><b>Ajuste del 25/12:</b> ' + esc(ad) + '<small>Desde el 28/12: ' + (as.done ? as.w + ' G · ' + as.l + ' P' + (as.nu ? ' · ' + fmtU(as.u) : '') : 'aún sin resueltos') + '</small></p>' : '') +
     (last.length ? '<div class="tk-dots" aria-label="Últimos ' + last.length + ' resueltos">' + last.map(function(r){ const c = /Gan/.test(r.res) ? 'w' : /Perd/.test(r.res) ? 'l' : 'v'; return '<i class="' + c + '" title="' + esc(dayShort(r.date) + ' · ' + r.sel + ' · ' + r.res + (r.odds ? ' @' + f2(r.odds) : '')) + '"></i>'; }).join('') + '<small>últimos ' + last.length + '</small></div>' : '') + '</section>';
 }
 function vPru(){
@@ -1345,23 +1370,25 @@ function vPru(){
   all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); });
   const models = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length || a.localeCompare(b, 'es'); });
   if(state.pMod !== 'all' && !by[state.pMod]) state.pMod = 'all';
-  const tot = tkStats(all);
+  const tot = tkStats(all), ctlS = by[PRU_CTL] ? tkStats(by[PRU_CTL]) : null, own = tkStats(all.filter(function(r){ return r.model !== PRU_CTL; }));
   let html = head + err + '<p class="note">Cada modelo se mide hasta ' + PRU_N + ' picks resueltos. Pasa a publicarse solo si acierta al menos 2 puntos por encima del equilibrio y se aprueba. Con 4 fallos en los primeros 10 se revisa qué factor falló.</p>' +
-    '<dl class="kpis k3"><div><dt>Picks en prueba</dt><dd class="n">' + tot.n + '<small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</small></dd></div>' +
+    '<dl class="kpis k4"><div><dt>Picks en prueba</dt><dd class="n">' + tot.n + '<small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</small></dd></div>' +
     '<div><dt>Resueltos</dt><dd class="n">' + tot.done + '<small>' + tot.w + ' G · ' + tot.l + ' P</small></dd></div>' +
+    '<div><dt>Unidades</dt><dd class="n ' + (own.u > 0.005 ? 'pos' : own.u < -0.005 ? 'neg' : '') + '">' + (own.nu ? fmtU(own.u) : '—') + '<small>' + (ctlS && ctlS.nu ? 'aparte, el control: ' + fmtU(ctlS.u) : 'a 1u por pick') + '</small></dd></div>' +
     '<div><dt>Pendientes</dt><dd class="n">' + tot.pend + '</dd></div></dl>';
   /* 09/12 (Alejandro): las tarjetas de cada modelo van dentro de una sección desplegable (cerrada de entrada) para que la
      página no sea tan larga; las tarjetas no cambian. La cabecera resume cuántos modelos hay y en qué estado está cada uno. */
-  const sts = models.map(function(k){ return pruStatus(by[k], tkStats(by[k]))[0]; });
-  const nSt = function(c){ return sts.filter(function(x){ return x === c; }).length; };
-  const stTxt = [[nSt('ok'), ' listo para graduar', ' listos para graduar'], [nSt('rv') + nSt('wt'), ' midiendo', ' midiendo'], [nSt('no'), ' a revisar', ' a revisar']]
-    .filter(function(x){ return x[0]; }).map(function(x){ return x[0] + (x[0] === 1 ? x[1] : x[2]); }).join(' · ');
+  const sOf = {}, gOf = {};
+  models.forEach(function(k){ sOf[k] = tkStats(by[k]); gOf[k] = pruGroup(k, sOf[k]); });
+  const groups = PRU_GR.map(function(g){ return [g, models.filter(function(k){ return gOf[k] === g[0]; }).sort(function(a, b){ return g[0] === 'mid' ? sOf[b].done - sOf[a].done : sOf[b].u - sOf[a].u; })]; }).filter(function(x){ return x[1].length; });
+  const sts = groups.reduce(function(a, x){ return a.concat(x[1].map(function(){ return x[0][2]; })); }, []);
+  const stTxt = groups.filter(function(x){ return x[0][0] !== 'ctl'; }).map(function(x){ return x[1].length + ({ up: ' ganando', dn: ' perdiendo', mid: ' con poca muestra' })[x[0][0]]; }).join(' · ');
   const cOpen = !!state.pCards;
   html += '<section class="pmx' + (cOpen ? ' open' : '') + '"><button type="button" class="pmx-h" data-act="pcards" data-fid="pcards" aria-expanded="' + cOpen + '">' +
     '<span class="pmx-ic">' + svgI('pruebas', 1.8) + '</span><span class="pmx-t"><b>Rendimiento por modelo</b><small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + (stTxt ? ' · ' + esc(stTxt) : '') + '</small></span>' +
     '<span class="pmx-dots" aria-hidden="true">' + sts.slice(0, 18).map(function(c){ return '<i class="' + c + '"></i>'; }).join('') + '</span>' +
     '<span class="pmx-a"><span class="lb">' + (cOpen ? 'Ocultar' : 'Ver modelos') + '</span><span class="chev"></span></span></button>' +
-    (cOpen ? '<div class="perf">' + models.map(function(k){ return pruCard(k, by[k]); }).join('') + '</div>' : '') + '</section>';
+    (cOpen ? groups.map(function(x){ return '<h4 class="pru-g ' + x[0][0] + '">' + x[0][1] + ' <b>' + x[1].length + '</b></h4><div class="perf">' + x[1].map(function(k){ return pruCard(k, by[k]); }).join('') + '</div>'; }).join('') : '') + '</section>';
   /* lista: deporte → liga de ese deporte, y modelo (los conteos de cada botón respetan los otros filtros); agrupada por día y hora:
      primero hoy y lo que viene (en orden), después lo ya jugado (lo más reciente primero) */
   const spOf = function(r){ return r.sport || 'Otros'; };
@@ -1563,7 +1590,7 @@ const MK = {
 function mkKind(market, sport, sel){
   const t = norm(market + ' ' + sel);
   return /doble/.test(t) ? 'dc' : /corner|esquina/.test(t) ? 'corner' : /tarjeta/.test(t) ? 'card' : /remate|tiro|disparo/.test(t) ? 'shot' : /ambos|btts/.test(t) ? 'both' :
-    /handicap|hcp/.test(t) ? 'hcap' : /mapa|ronda|sangre|torre|dragon/.test(t) ? 'map' : /\bsets?\b|game/.test(t) ? 'tennis' : /punto/.test(t) ? 'bars' : /gol/.test(t) ? 'goal' :
+    /handicap|hcp/.test(t) ? 'hcap' : /mapa|ronda|sangre|\btorres?\b|dragon/.test(t) ? 'map' : /\bsets?\b|game/.test(t) ? 'tennis' : /punto/.test(t) ? 'bars' : /gol/.test(t) ? 'goal' :
     /gana|ganador|1x2/.test(t) ? 'win' : sport === 'Tenis' ? 'tennis' : sport === 'E-sports' ? 'map' : sport === 'Básquet' ? 'bars' : 'dot';
 }
 function mkIcon(m, s, sel){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + MK[mkKind(m, s, sel)] + '</svg>'; }
@@ -1599,7 +1626,7 @@ function vSideNav(){
     if(c.legs.length) slip = '<button type="button" class="ns-slip" data-act="tab" data-val="combinadas" data-fid="ns-slip"><span class="t"><b>Tu boleto</b>' + c.legs.length + (c.legs.length === 1 ? ' pick' : ' picks') + '</span>' +
       '<span class="v"><span class="n">@' + f2(c.odds) + '</span><small>prob. ' + pc(c.p, 0) + '</small><span class="evp ' + (c.ev == null ? 'na' : c.ev >= 0.02 ? 'v' : c.ev >= 0 ? 'j' : 'x') + '">EV ' + (c.ev == null ? '—' : sgn(c.ev * 100, 0) + '%') + '</span></span></button>';
   }
-  return '<aside class="nav-side" aria-label="Navegación"><div class="ns-brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster"><small>Libra Picks</small></div></div>' +
+  return '<aside class="nav-side" aria-label="Navegación"><div class="ns-brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Mavline"><small>Análisis deportivo</small></div></div>' +
     '<p class="ns-cap">Secciones</p>' + vTabs('tabs-side') +
     '<div class="ns-foot">' + slip + '<div class="ns-sync"><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="ns-refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><span>' + esc(cap1(stampText())) + '</span><button type="button" class="ibtn tour-btn" data-tour="1" data-fid="ns-tour" aria-label="Guía: qué es cada sección" title="Guía">?</button></div></div></aside>';
 }
@@ -1610,11 +1637,11 @@ function stampText(){
 }
 function stampSmall(){
   const st = stampText(), core = st.replace(/ · Lima$/, ''), syncing = state.loading || state.mineBusy > 0 || state.covBusy > 0;
-  return '<small><i class="sdot' + (syncing ? ' busy' : '') + '" aria-hidden="true"></i><span><span class="st-long">Libra Picks · ' + esc(st) + '</span><span class="st-short">' + esc(cap1(core)) + '</span><span class="st-tiny">' + esc(cap1(core.replace(/^actualizado /, 'act. '))) + '</span></span></small>';
+  return '<small><i class="sdot' + (syncing ? ' busy' : '') + '" aria-hidden="true"></i><span><span class="st-long">Mavline Picks · ' + esc(st) + '</span><span class="st-short">' + esc(cap1(core)) + '</span><span class="st-tiny">' + esc(cap1(core.replace(/^actualizado /, 'act. '))) + '</span></span></small>';
 }
 function vTop(){
   const busy = state.loading || state.mineBusy > 0;
-  return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Libra Tipster">' + stampSmall() + '</div></div>' +
+  return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Mavline">' + stampSmall() + '</div></div>' +
     vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><button type="button" class="ibtn out-btn" data-salir="1" aria-label="Cerrar sesión" title="Cerrar sesión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></header>';
 }
 function vDays(countFn){
@@ -1633,8 +1660,8 @@ function vSports(all, cur, act, inPanel){
     list.map(function(s){ const n = all.filter(function(r){ return r.sport === s; }).length; return '<button type="button" class="chip' + (n ? '' : ' z') + '" data-act="' + act + '" data-val="' + esc(s) + '" data-fid="' + act + '-' + esc(s) + '" aria-pressed="' + (cur === s) + '">' + sportIcon(s) + esc(s) + ' <b>' + n + '</b></button>'; }).join('') + '</div>';
 }
 /* deporte como menú desplegable propio (Tipster). No se usa <select>: dentro del artefacto de la app el menú nativo no se abre.
-   Muestra siempre los deportes de Libra (con 0 si no hay picks ese día) y los que traiga el día. */
-const ALL_ICON = '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="#E2B84E"><rect x="9" y="9" width="12" height="12" rx="3.5"/><rect x="27" y="9" width="12" height="12" rx="3.5" opacity=".75"/><rect x="9" y="27" width="12" height="12" rx="3.5" opacity=".75"/><rect x="27" y="27" width="12" height="12" rx="3.5" opacity=".5"/></g></svg>';
+   Muestra siempre los deportes de Mavline (con 0 si no hay picks ese día) y los que traiga el día. */
+const ALL_ICON = '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="#FACC15"><rect x="9" y="9" width="12" height="12" rx="3.5"/><rect x="27" y="9" width="12" height="12" rx="3.5" opacity=".75"/><rect x="9" y="27" width="12" height="12" rx="3.5" opacity=".75"/><rect x="27" y="27" width="12" height="12" rx="3.5" opacity=".5"/></g></svg>';
 function sportMenu(all, cur, act){
   const list = SPORTS.slice();
   all.forEach(function(r){ if(r.sport && list.indexOf(r.sport) < 0) list.push(r.sport); });
@@ -1827,22 +1854,22 @@ function valorLine(){
 function gauge(prob, imp){
   const C = 2 * Math.PI * 52, c2 = 2 * Math.PI * 40;
   const a = Math.max(0, Math.min(100, prob || 0)), b = Math.max(0, Math.min(100, imp || 0));
-  return '<svg viewBox="0 0 132 132" role="img" aria-label="Libra ' + pc(prob, 1) + ' frente a ' + pc(imp, 1) + ' que exige la cuota"><g transform="rotate(-90 66 66)">' +
+  return '<svg viewBox="0 0 132 132" role="img" aria-label="Mavline ' + pc(prob, 1) + ' frente a ' + pc(imp, 1) + ' que exige la cuota"><g transform="rotate(-90 66 66)">' +
     '<circle class="trk" cx="66" cy="66" r="52"/><circle class="lib" cx="66" cy="66" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - a / 100)).toFixed(1) + '"/>' +
     (imp != null ? '<circle cx="66" cy="66" r="40" fill="none" stroke="var(--s3)" stroke-width="5"/><circle class="cas" cx="66" cy="66" r="40" stroke-dasharray="' + c2.toFixed(1) + '" stroke-dashoffset="' + (c2 * (1 - b / 100)).toFixed(1) + '"/>' : '') +
-    '</g><text class="gt" x="66" y="70">' + pc(prob, 1) + '</text><text class="gs" x="66" y="88">Libra</text></svg>';
+    '</g><text class="gt" x="66" y="70">' + pc(prob, 1) + '</text><text class="gs" x="66" y="88">Mavline</text></svg>';
 }
 function verdict(r){
   const imp = r.implied;
   if(r.level === 'none') return '<p class="verd none"><b>Sin precio verificado.</b>' + (r.min != null ? ' Para tener ventaja la casa debería pagar ' + f2(r.min) + ' o más.' : '') + '</p>';
-  const base = 'La cuota ' + f2(r.odds) + ' exige acertar ' + pc(imp, 1) + ' y Libra estima ' + pc(r.prob, 1) + '.';
+  const base = 'La cuota ' + f2(r.odds) + ' exige acertar ' + pc(imp, 1) + ' y Mavline estima ' + pc(r.prob, 1) + '.';
   if(r.level === 'good') return '<p class="verd good"><b>Con ventaja.</b> ' + base + '</p>';
   if(r.level === 'fair') return '<p class="verd fair"><b>Ventaja justa.</b> ' + base + ' No llega al colchón de la cuota mínima (' + f2(r.min) + ').</p>';
   return '<p class="verd bad"><b>Sin ventaja de precio.</b> ' + base + (r.min != null ? ' Con esa probabilidad debería pagar ' + f2(r.min) + '.' : '') + '</p>';
 }
 function realVerdict(r){
   if(r.vm == null) return verdict(r);
-  const src = r.real != null && r.real < r.prob ? 'Con el acierto real de su mercado (' + pc(r.real, 0) + ', menor que el ' + pc(r.prob, 1) + ' de Libra)' : 'Con la probabilidad de Libra (' + pc(r.pe, 1) + ')';
+  const src = r.real != null && r.real < r.prob ? 'Con el acierto real de su mercado (' + pc(r.real, 0) + ', menor que el ' + pc(r.prob, 1) + ' de Mavline)' : 'Con la probabilidad de Mavline (' + pc(r.pe, 1) + ')';
   const base = src + ' y la cuota ' + f2(r.odds) + ', que pide ' + pc(r.be, 1) + ' para no perder';
   if(r.vt === 'v') return '<p class="verd good"><b>Valor real: ' + sgn(r.vm) + ' pts.</b> ' + base + ', el pick gana a la larga (EV ' + sgn(r.evr * 100, 1) + '%). Bueno para jugar solo o combinar.</p>';
   if(r.vt === 'j') return '<p class="verd fair"><b>Justo: ' + sgn(r.vm) + ' pts.</b> ' + base + ', queda casi en cero. Combínalo solo con picks que sí tengan valor.</p>';
@@ -1891,12 +1918,12 @@ function vDetail(){
     '<h3 class="psel">' + esc(r.sel) + '</h3><div class="pmeta"><span class="mi" style="width:24px;height:24px">' + mkIcon(r.market, r.sport, r.sel) + '</span>' + esc(r.market || 'Mercado') +
     ' <span class="tag ' + r.tier + '">' + (r.tier === 'alta' ? 'ALTA' : r.tier === 'valor' ? 'VALOR' : 'MEDIA') + '</span>' + (r.hot ? '<span class="fire">Destacado</span>' : '') + (r.res !== 'Pendiente' ? '<span class="tag ' + resCls(r.res) + '">' + esc(r.res) + (r.profit != null ? ' · ' + fmtU(r.profit) : '') + '</span>' : '') +
     '<span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="chip" style="height:30px" data-act="slip" data-val="' + r.id + '" data-fid="ds-' + r.id + '" aria-pressed="' + (state.slip.indexOf(r.id) >= 0) + '">' + (state.slip.indexOf(r.id) >= 0 ? 'En el boleto' : '+ Boleto') + '</button>' + '</span></div>' +
-    '<div class="gauge">' + gauge(r.prob, r.implied) + '<div class="cmp"><div>Libra<i style="--w:' + (r.prob || 0) + '%"></i><b>' + pc(r.prob, 1) + '</b></div>' +
+    '<div class="gauge">' + gauge(r.prob, r.implied) + '<div class="cmp"><div>Mavline<i style="--w:' + (r.prob || 0) + '%"></i><b>' + pc(r.prob, 1) + '</b></div>' +
     '<div>La casa exige<i style="--w:' + (r.implied || 0) + '%;--c:var(--mu2)"></i><b>' + pc(r.implied, 1) + '</b></div>' +
     (r.histRef ? '<div>Histórico real<i style="--w:' + r.histRef.tasa + '%;--c:' + (r.capWarn ? 'var(--warn)' : 'var(--pos)') + '"></i><b>' + pc(r.histRef.tasa, 0) + '</b></div>' : '') + '</div></div>' + realVerdict(r) +
     '<dl class="mets"><div><dt>Cuota (' + esc(r.oddsFrom) + ')</dt><dd class="n">' + f2(r.odds) + '</dd></div><div><dt>Cuota mínima</dt><dd class="n">' + f2(r.min) + '</dd></div>' +
     '<div><dt>Valor esperado</dt><dd class="n ' + (r.ev == null ? '' : r.ev >= 0 ? 'pos' : 'neg') + '">' + (r.ev == null ? '—' : sgn(r.ev * 100) + '%') + '<small>por unidad apostada</small></dd></div>' +
-    '<div><dt>Ventaja</dt><dd class="n ' + (r.edge == null ? '' : r.edge >= 0 ? 'pos' : 'neg') + '">' + (r.edge == null ? '—' : sgn(r.edge) + ' pts') + '<small>Libra menos la casa</small></dd></div></dl>' +
+    '<div><dt>Ventaja</dt><dd class="n ' + (r.edge == null ? '' : r.edge >= 0 ? 'pos' : 'neg') + '">' + (r.edge == null ? '—' : sgn(r.edge) + ' pts') + '<small>Mavline menos la casa</small></dd></div></dl>' +
     critBox(r) + fichaHtml(r) +
     '<div class="sec"><h3>Historial real de este mercado</h3>' + histHtml(r.hist, r.prob) + (r.capWarn ? '<p class="warnbox">El acierto real de este mercado (' + pc(r.histRef.tasa, 0) + ' en ' + r.histRef.n + ' picks) está por debajo de la probabilidad publicada. Según las reglas, el real manda: tómalo como techo.</p>' : '') + '</div>' +
     (why ? '<div class="sec"><h3>Por qué</h3>' + why + '</div>' : '') +
@@ -1921,12 +1948,12 @@ function vMine(){
   const nOp = s.n - s.cnt.n;
   html += '<dl class="kpis' + (nOp ? '' : ' k3') + '"><div><dt>Picks de Alejandro</dt><dd class="n">' + s.n + '<small>' + (Math.round(s.st * 100) / 100) + 'u en juego</small></dd></div><div><dt>Cuota media</dt><dd class="n">' + (s.on ? (s.os / s.on).toFixed(2) : '—') + '</dd></div>' +
     '<div><dt>Resultado</dt><dd class="n ' + (s.pl > 0.005 ? 'pos' : s.pl < -0.005 ? 'neg' : '') + '">' + (s.done ? fmtU(s.pl) : '—') + '<small>' + s.w + ' G · ' + s.l + ' P</small></dd></div>' +
-    (nOp ? '<div><dt>Opinión de Libra</dt><dd><div class="bar">' + ['r', 'c', 'e', 's'].filter(function(k){ return s.cnt[k]; }).map(function(k){ return '<i class="' + k + '" style="flex:' + s.cnt[k] + '"></i>'; }).join('') + '</div><small style="font:400 11.5px var(--body);color:var(--mu)">' + [['r', 'respaldo'], ['c', 'con reservas'], ['e', 'evitar'], ['s', 'sin datos']].filter(function(k){ return s.cnt[k[0]]; }).map(function(k){ return s.cnt[k[0]] + ' ' + k[1]; }).join(' · ') + '</small></dd></div>' : '') + '</dl>';
+    (nOp ? '<div><dt>Opinión de Mavline</dt><dd><div class="bar">' + ['r', 'c', 'e', 's'].filter(function(k){ return s.cnt[k]; }).map(function(k){ return '<i class="' + k + '" style="flex:' + s.cnt[k] + '"></i>'; }).join('') + '</div><small style="font:400 11.5px var(--body);color:var(--mu)">' + [['r', 'respaldo'], ['c', 'con reservas'], ['e', 'evitar'], ['s', 'sin datos']].filter(function(k){ return s.cnt[k[0]]; }).map(function(k){ return s.cnt[k[0]] + ' ' + k[1]; }).join(' · ') + '</small></dd></div>' : '') + '</dl>';
   if(state.mStatus === 'n' || (state.mStatus !== 'all' && !s.cnt[state.mStatus])) state.mStatus = 'all';
   const sp = all.filter(function(r){ return state.mSport === 'all' || r.sport === state.mSport; });
   const opts = [['all', 'Todas'], ['r', 'Respaldo'], ['c', 'Con reservas'], ['e', 'Evitar'], ['s', 'Sin datos']].filter(function(o){ return o[0] === 'all' || s.cnt[o[0]]; });
   html += '<div class="mfil">' + sportMenu(all, state.mSport, 'msport') +
-    (opts.length > 1 ? '<div class="strip" role="group" aria-label="Opinión de Libra">' + opts.map(function(o){ return '<button type="button" class="chip" data-act="mstatus" data-val="' + o[0] + '" data-fid="ms-' + o[0] + '" aria-pressed="' + (state.mStatus === o[0]) + '">' + (o[0] === 'all' ? '' : '<i class="dot ' + o[0] + '"></i>') + o[1] + ' <b>' + (o[0] === 'all' ? s.n : s.cnt[o[0]]) + '</b></button>'; }).join('') + '</div>' : '') + '</div>';
+    (opts.length > 1 ? '<div class="strip" role="group" aria-label="Opinión de Mavline">' + opts.map(function(o){ return '<button type="button" class="chip" data-act="mstatus" data-val="' + o[0] + '" data-fid="ms-' + o[0] + '" aria-pressed="' + (state.mStatus === o[0]) + '">' + (o[0] === 'all' ? '' : '<i class="dot ' + o[0] + '"></i>') + o[1] + ' <b>' + (o[0] === 'all' ? s.n : s.cnt[o[0]]) + '</b></button>'; }).join('') + '</div>' : '') + '</div>';
   const rows = sp.filter(function(r){ return state.mStatus === 'all' || vk(r) === state.mStatus; });
   if(!rows.length) return html + '<div class="empty"><b>Nada con este filtro.</b></div>';
   const map = {}, order = [];
@@ -1956,7 +1983,7 @@ function vMineDetail(){
   if(!op) vd = '';
   else if(k === 's') vd = '<p class="verd none"><b>Sin datos.</b> No se pudo verificar este pick o no hay modelo para este mercado.</p>';
   else {
-    const base = 'La cuota ' + f2(r.odds) + ' exige ' + pc(imp, 1) + ' y Libra estima ' + pc(prob, 1) + '.';
+    const base = 'La cuota ' + f2(r.odds) + ' exige ' + pc(imp, 1) + ' y Mavline estima ' + pc(prob, 1) + '.';
     vd = k === 'r' ? '<p class="verd good"><b>Respaldo.</b> ' + base + (fair ? ' Precio justo ' + f2(fair) + ': la cuota lo supera.' : '') + '</p>' :
       k === 'c' ? '<p class="verd fair"><b>Con reservas.</b> ' + base + (fair ? ' Precio justo ' + f2(fair) + ': casi sin colchón.' : '') + '</p>' :
       '<p class="verd bad"><b>Evitar.</b> ' + base + (fair ? ' Tendría que pagar ' + f2(fair) + ' o más.' : '') + '</p>';
@@ -1965,10 +1992,10 @@ function vMineDetail(){
   return '<div class="det">' + hero(r.match, chips) + '<div class="dbody">' +
     (sibs.length > 1 ? '<div class="pks">' + sibs.map(function(p){ return '<button type="button" class="chip" data-act="mopen" data-val="' + p.id + '" data-fid="ms2-' + p.id + '" aria-pressed="' + (p.id === r.id) + '"><i class="dot ' + vk(p) + '"></i>' + esc(p.market || p.selH) + '</button>'; }).join('') + '</div>' : '') +
     '<h3 class="psel">' + esc(r.selH) + '</h3><div class="pmeta">' + esc(r.market || '') + (k === 'n' ? '' : ' <span class="op ' + k + '">' + VK_NAME[k] + '</span>') + (r.res !== 'Pendiente' ? '<span class="tag ' + resCls(r.res) + '">' + esc(r.res) + (r.profit != null ? ' · ' + fmtU(r.profit) : '') + '</span>' : '') + '</div>' +
-    '<div class="gauge">' + gauge(prob, imp) + '<div class="cmp"><div>Libra<i style="--w:' + (prob || 0) + '%"></i><b>' + pc(prob, 1) + '</b></div><div>La cuota exige<i style="--w:' + (imp || 0) + '%;--c:var(--mu2)"></i><b>' + pc(imp, 1) + '</b></div></div></div>' + vd +
+    '<div class="gauge">' + gauge(prob, imp) + '<div class="cmp"><div>Mavline<i style="--w:' + (prob || 0) + '%"></i><b>' + pc(prob, 1) + '</b></div><div>La cuota exige<i style="--w:' + (imp || 0) + '%;--c:var(--mu2)"></i><b>' + pc(imp, 1) + '</b></div></div></div>' + vd +
     '<dl class="mets"><div><dt>Cuota</dt><dd class="n">' + f2(r.odds) + '</dd></div><div><dt>Cuota justa</dt><dd class="n">' + f2(fair) + '<small>según el modelo</small></dd></div>' +
     '<div><dt>Ventaja</dt><dd class="n ' + (adv == null ? '' : adv >= 0 ? 'pos' : 'neg') + '">' + (adv == null ? '—' : sgn(adv) + '%') + '</dd></div><div><dt>Stake</dt><dd class="n">' + String(r.stake).replace(/\.0+$/, '') + 'u</dd></div></dl>' +
-    (op && op.comment ? '<div class="sec"><h3>Comentario de Libra</h3><p>' + esc(op.comment) + '</p></div>' : '') +
+    (op && op.comment ? '<div class="sec"><h3>Comentario de Mavline</h3><p>' + esc(op.comment) + '</p></div>' : '') +
     (op && op.risks ? '<ul class="risk">' + op.risks.split(/;\s+/).map(function(x){ return '<li>' + esc(cap1(x.replace(/[.\s]+$/, ''))) + '</li>'; }).join('') + '</ul>' : '') +
     (op && op.arg ? '<details class="fold"><summary>Análisis' + (op.chk ? ' · chequeo ' + esc(op.chk.toLowerCase()) : '') + '</summary>' + argList(op.arg) + '</details>' : '') +
     (op && op.method ? '<details class="fold"><summary>Método</summary><dl><dt>Cómo se calculó</dt><dd>' + esc(op.method) + '</dd>' + links + '</dl></details>' : '') + '</div></div>';
@@ -2003,7 +2030,7 @@ function vFav(){
 
 /* ---------- Combinadas ---------- */
 /* Probabilidad de una combinada = producto de las probabilidades de cada pick (supone partidos distintos: independencia).
-   Cada pick cuenta con su probabilidad "real" (pe = mín(Libra, acierto real de su mercado)). EV = P × cuota − 1. */
+   Cada pick cuenta con su probabilidad "real" (pe = mín(Mavline, acierto real de su mercado)). EV = P × cuota − 1. */
 function comboOf(legs){
   let o = 1, p = 1, okP = true;
   legs.forEach(function(l){ o *= l.odds; if(l.pe == null) okP = false; else p *= l.pe / 100; });
@@ -2100,7 +2127,7 @@ function vCap(){
     rows.map(function(x){ const over = x.acc > +c.bank; return '<tr' + (over ? ' class="ko"' : '') + '><td>' + x.i + '</td><td class="r">' + money(x.st) + '</td><td class="r">' + money(x.acc) + '</td><td class="r ' + (x.acc / c.bank > 0.25 ? 'neg' : '') + '">' + pc(100 * x.acc / c.bank, 1) + (over ? ' · quiebra' : '') + '</td><td class="r">' + pc(100 * x.pLoseAll, x.pLoseAll < 0.01 ? 2 : 1) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
     '<p class="verd ' + (evCycle >= 0 ? 'fair' : 'bad') + '" style="margin-top:12px"><b>Lo que no se ve:</b> cada ciclo gana ' + money(goal) + ' con ' + pc(100 * (1 - q), 2) + ' de probabilidad, pero pierde ' + money(lost) + ' (' + pc(100 * lost / c.bank, 0) + ' de la banca) con ' + pc(100 * q, 2) + '. En ' + cyc + ' ciclos, la probabilidad de vivir esa racha al menos una vez es <b>' + pc(100 * ruin, 1) + '</b>. ' +
     (ev < 0 ? 'Con probabilidad ' + pc(p * 100, 0) + ' y cuota ' + f2(o) + ' cada apuesta ya pierde (EV ' + sgn(ev * 100, 1) + '%): la martingala no lo arregla, solo junta la pérdida en un mal día.' : 'La martingala no crea ventaja: si el pick tiene valor, el stake fijo gana lo mismo con mucho menos riesgo.') + '</p></section>' +
-    '<section class="card wide"><h3>Reglas de oro de Libra</h3><ul class="rules"><li><b>Solo picks con valor real</b> (verde). Los justos, solo dentro de una combinada con otro que tenga valor.</li><li><b>Combinadas de 2, máximo 3</b>, de partidos distintos, cuota total 1.50–2.20.</li><li><b>Tope diario:</b> no más del 5% de la banca en juego el mismo día.</li><li><b>Stop-loss:</b> si la banca cae 20% en el mes, se baja la unidad a la mitad.</li><li><b>Nunca perseguir pérdidas</b> el mismo día ni subir stake por "corazonada".</li><li>Registra cada apuesta: es la única forma de medir tu yield real.</li></ul></section></div>';
+    '<section class="card wide"><h3>Reglas de oro de Mavline</h3><ul class="rules"><li><b>Solo picks con valor real</b> (verde). Los justos, solo dentro de una combinada con otro que tenga valor.</li><li><b>Combinadas de 2, máximo 3</b>, de partidos distintos, cuota total 1.50–2.20.</li><li><b>Tope diario:</b> no más del 5% de la banca en juego el mismo día.</li><li><b>Stop-loss:</b> si la banca cae 20% en el mes, se baja la unidad a la mitad.</li><li><b>Nunca perseguir pérdidas</b> el mismo día ni subir stake por "corazonada".</li><li>Registra cada apuesta: es la única forma de medir tu yield real.</li></ul></section></div>';
   return html;
 }
 
@@ -2168,7 +2195,7 @@ function vPerf(){
   const S = STATS || {};
   const mk = perfRows(S.mercado_dir, 15), lg = perfRows(S.ligas, 8);
   let html = seg + '<div class="perf">';
-  html += '<section class="card wide"><h3>Por mercado y dirección</h3><p class="sub">Picks resueltos' + (S.actualizado ? ' al ' + esc(S.actualizado) : '') + ', mercados con 15 o más. Barra = acierto real; marca blanca = prometido. Verde OK, ámbar TOPE (el real manda), rojo BLOQUEADA (no se publica). Se ajusta solo con cada resultado.</p>' +
+  html += '<section class="card wide"><h3>Por mercado y dirección</h3><p class="sub">Picks resueltos' + (S.actualizado ? ' al ' + esc(S.actualizado) : '') + ', mercados con 15 o más. Barra = acierto real; marca blanca = prometido. Verde OK, naranja TOPE (el real manda), rojo BLOQUEADA (no se publica). Se ajusta solo con cada resultado.</p>' +
     (mk.length ? '<div class="hist">' + mk.map(function(c){ const p = c.k.split('|'); return histHtml([Object.assign({}, c, { t: cellName(p[0], p[1]) })]).replace('<div class="hist">', '').replace(/<\/div>$/, ''); }).join('') + '</div>' : '<p class="sub">Aún no hay mercados con 15 picks resueltos.</p>') + '</section>';
   html += '<section class="card wide"><h3>Por liga</h3><p class="sub">Ligas con 8 picks resueltos o más.</p>' +
     (lg.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Liga</th><th class="r">Picks</th><th class="r">Real</th><th class="r">Prometido</th><th class="r">Brecha</th><th>Estado</th></tr></thead><tbody>' +
@@ -2208,7 +2235,7 @@ function render(){
   Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ if(s.scrollLeft) sx[s.getAttribute('aria-label')] = s.scrollLeft; });
   app.style.minHeight = app.offsetHeight + 'px';
   app.innerHTML = vSideNav() + '<div class="main-col">' + vTop() + '<main class="page"><div class="wrap"><div class="layout' + (selOn ? ' det-on' : '') + '"><div class="content">' + body +
-    '<footer class="foot"><p>Probabilidad conservadora de Libra (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
+    '<footer class="foot"><p>Probabilidad conservadora de Mavline (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
   const sd = app.querySelector('.side'); if(sd && keep) sd.scrollTop = keep;
   Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ const v = sx[s.getAttribute('aria-label')]; if(v) s.scrollLeft = v; });
   /* la franja de días de Pruebas, la primera vez, se abre con el día elegido a la vista */
@@ -2368,8 +2395,8 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
   function start(){ if(started) return; started = true; window.__startApp(); }
   function gate(msg){
     var app = document.getElementById('app');
-    app.innerHTML = '<div class="gate"><form><img class="g-lion" src="' + window.__LION + '" alt=""><img class="g-wm" src="' + window.__WORD + '" alt="Libra Tipster">' +
-      '<h1>LibraTips Premium</h1><p>Escribe tu clave de miembro para ver los picks.</p>' +
+    app.innerHTML = '<div class="gate"><form><img class="g-lion" src="' + window.__LION + '" alt=""><img class="g-wm" src="' + window.__WORD + '" alt="Mavline">' +
+      '<h1>Área Premium</h1><p>Escribe tu clave de miembro para ver los picks.</p>' +
       '<input type="password" id="gk" autocomplete="current-password" placeholder="Clave de miembro" aria-label="Clave de miembro">' +
       '<button type="submit">Entrar</button><div class="err" role="alert">' + (msg || '') + '</div></form></div>';
     var f = app.querySelector('.gate form'), inp = document.getElementById('gk');
@@ -2391,7 +2418,7 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     var b = ev.target.closest && ev.target.closest('[data-salir]');
     if(!b) return;
     ev.preventDefault();
-    if(!window.confirm('¿Cerrar sesión en Libra Picks?')) return;
+    if(!window.confirm('¿Cerrar sesión en Mavline Picks?')) return;
     keep(null);
     try{ window.parent.postMessage({ libra: 'salir' }, '*'); }catch(e){}
   });
@@ -2411,7 +2438,7 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
   'use strict';
   var KEY = 'libra.tour.v1', box = null, list = [], i = 0, timer = null, back = null;
   var STEPS = [
-    { t: 'Bienvenido a Libra Picks', d: 'En un minuto te mostramos qué es cada parte de la app. Puedes volver a verlo cuando quieras con el botón <b>?</b> de arriba.' },
+    { t: 'Bienvenido a Mavline Picks', d: 'En un minuto te mostramos qué es cada parte de la app. Puedes volver a verlo cuando quieras con el botón <b>?</b> de arriba.' },
     { s: '.tab[data-val=picks]', t: 'Picks', d: 'Los pronósticos del día, partido por partido. Es la sección principal.' },
     { s: '.fpanel .strip', t: 'Elige el día', d: 'El número de cada día es cuántos picks hay. En los días pasados ves si cada pick ganó o perdió.' },
     { s: '.sec2', t: 'Normal y Valor', d: '<b>Normal</b>: cuotas bajas (1.22 a 1.39) con probabilidad alta. <b>Valor</b>: cuotas desde 1.40; pagan más pero fallan más, por eso van con media unidad.' },
