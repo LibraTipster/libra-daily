@@ -237,7 +237,7 @@ def encrypt(obj, passphrase):
 # --- Marca: en la app de miembros no se menciona a Claude ---
 def marca(x):
     if isinstance(x, str):
-        return re.sub(r"Claude", "Libra", x.replace("claude.ai", "la app"))
+        return re.sub(r"Claude|\bLibra\b(?! Stats)", "Mavline", x.replace("claude.ai", "la app"))
     if isinstance(x, list):
         return [marca(i) for i in x]
     if isinstance(x, dict):
@@ -352,9 +352,9 @@ def _modelo_mercado(l, row):
     if mm:
         partes.append(f"El modelo le da {_pct(_num(mm.group(1)))} de probabilidad")
         if prob is not None and abs(prob - _num(mm.group(1))) >= 0.8:
-            partes[-1] += f" y, tras prudencia, Libra la deja en {_pct(prob)}"
+            partes[-1] += f" y, tras prudencia, Mavline la deja en {_pct(prob)}"
     elif prob is not None:
-        partes.append(f"Libra estima {_pct(prob)} de probabilidad")
+        partes.append(f"Mavline estima {_pct(prob)} de probabilidad")
     if odds:
         txt = f"la casa paga {odds:.2f}"
         if imp:
@@ -764,9 +764,14 @@ def main():
     v5 = os.path.join(here, "site", "app-v5.html")
     nuevo = MIEMBROS_V5 and os.path.exists(v5)
     page = open(v5 if nuevo else os.path.join(here, "site", "index.html"), encoding="utf8").read()
-    for ph, name in (("__LION__", "lion"), ("__WORD__", "word")):
-        with open(os.path.join(here, "assets", name + ".b64")) as f:
-            page = page.replace(ph, "data:image/png;base64," + f.read().strip())
+    # 25/12/2026: marca Mavline (SVG). Los .b64 de Libra quedan para la página vieja y las imágenes de Telegram.
+    for ph, name, viejo in (("__LION__", "mavline-simbolo.svg", "lion"), ("__WORD__", "mavline-nombre.svg", "word")):
+        if nuevo:
+            with open(os.path.join(here, "assets", name), "rb") as f:
+                page = page.replace(ph, "data:image/svg+xml;base64," + base64.b64encode(f.read()).decode())
+        else:
+            with open(os.path.join(here, "assets", viejo + ".b64")) as f:
+                page = page.replace(ph, "data:image/png;base64," + f.read().strip())
     if not nuevo:
         page = parchea(page)
         page = parchea_listas(page)
@@ -788,17 +793,17 @@ def main():
 # "Agregar a inicio"). Manifiesto + íconos + service worker. El service worker va primero a la red en todo
 # (así cada apertura trae la versión y los datos nuevos) y solo usa la copia guardada si no hay conexión.
 PWA_HEAD = """<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#0B0B0D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Libra Picks">
+<meta name="apple-mobile-web-app-title" content="Mavline">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 """
 PWA_JS = "if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}"
-PWA_SW = """// Libra Picks: red primero; la copia guardada solo sirve sin conexión.
-var CACHE = 'libra-picks-v1';
+PWA_SW = """// Mavline Picks: red primero; la copia guardada solo sirve sin conexión.
+var CACHE = 'mavline-picks-v2';
 self.addEventListener('install', function(e){ self.skipWaiting(); });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){
@@ -820,16 +825,16 @@ self.addEventListener('fetch', function(e){
 });
 """
 PWA_MANIFEST = {
-    "name": "Libra Picks",
-    "short_name": "Libra Picks",
-    "description": "Picks del día de Libra Tipster",
+    "name": "Mavline Picks",
+    "short_name": "Mavline",
+    "description": "Picks del día de Mavline",
     "lang": "es",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#07080B",
-    "theme_color": "#07080B",
+    "background_color": "#0B0B0D",
+    "theme_color": "#0B0B0D",
     "icons": [
         {"src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

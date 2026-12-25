@@ -192,6 +192,69 @@ def cargar():
     return rows
 
 
+# ---- pestaña Pruebas (25/12/2026): récord ACUMULADO de cada modelo. Misma lista cerrada que pruModel() en la app y Notion 01.
+PRU_AJUSTE = "2026-12-28"   # fecha desde la que cuenta el ajuste A17-A20
+PRU_CTL = "Cobertura (control)"
+
+
+def modelo_prueba(arg, dep, merc, sel, cuota):
+    """un modelo es deporte + mercado (+ cuota en goles); nunca un partido, un jugador ni un motivo de descarte"""
+    a, d, m, s = (arg or "").strip(), (dep or "").lower(), (merc or "").strip().lower(), (sel or "").strip().lower()
+    if re.match(r"SOMBRA NBA", a, re.I) or re.search(r"b[aá]s(quet|ket)", d):
+        return "NBA · jugador" if re.search(r"familia\s+JUGADOR", a, re.I) else "NBA · partido"
+    if "tenis" in d: return "Tenis · favoritos"
+    if re.search(r"e-?sports?", d): return "E-sports · mapas"
+    if re.match(r"PRUEBA\s*·\s*COBERTURA", a, re.I): return PRU_CTL
+    if re.search(r"ESC[AÁ]NER\s*(v\d|·\s*SOMBRA)", a, re.I) or re.match(r"(PRUEBA\s*·\s*)?ESC[AÁ]NER", a, re.I): return "Escáner de valor"
+    if re.search(r"c[oó]rner", m + " " + s): return "Córners"
+    if "tarjeta" in m + " " + s: return "Tarjetas"
+    if re.search(r"remate|tiro", m + " " + s): return "Remates"
+    if m == "goles" or "ambos" in m + " " + s or re.search(r"\bgol(es)?\b", s):
+        if m == "goles" and not re.match(r"(m[aá]s|menos) de", s):
+            return "Goles de equipo · Menos" if "menos de" in s else "Goles de equipo · Más"
+        c = cuota or 0
+        return "Goles 1.22–1.29" if c and c < 1.30 else "Goles 1.56–2.00" if c >= 1.56 else "Goles 1.30–1.55"
+    if re.search(r"doble|ganador|resultado|h[aá]ndicap|1x2", m) or re.search(r"\bgana\b|empate| o ", s): return "Doble oportunidad"
+    return "Otros"
+
+
+def cargar_pruebas():
+    flt = {"and": [{"property": "Decisión", "select": {"equals": "Descartada"}},
+                   {"or": [{"property": "Argumento", "rich_text": {"starts_with": "PRUEBA"}}, {"property": "Argumento", "rich_text": {"contains": "SOMBRA"}}]},
+                   {"or": [{"property": "Resultado", "select": {"equals": "Ganó"}}, {"property": "Resultado", "select": {"equals": "Perdió"}}]}]}
+    rows = []
+    for r in query_all(PROP_DS, flt):
+        p = r["properties"]
+        cu = cuota_ok(val(p.get("Cuota casa"))) or cuota_ok(val(p.get("Cuota referencia")))
+        rows.append({"modelo": modelo_prueba(val(p.get("Argumento")), val(p.get("Deporte")), val(p.get("Mercado")), val(p.get("Selección")), cu),
+                     "win": val(p.get("Resultado")) == "Ganó", "cuota": cu, "fecha": (val(p.get("Fecha")) or "")[:10]})
+    return rows
+
+
+def tabla_pruebas(rows, hoy):
+    """sección 8 de CALIBRACION.md y bloque 'pruebas' de estadisticas.json (solo conteos por modelo)"""
+    d7 = (hoy - dt.timedelta(days=7)).isoformat()
+    corto = lambda rs: "—" if not rs else "%d-%d (%+.1fu)" % (sum(x["win"] for x in rs), sum(not x["win"] for x in rs), sum((x["cuota"] - 1 if x["win"] else -1.0) for x in rs if x["cuota"]))
+    L = ["", "## 8. Modelos en prueba (acumulado)", "",
+         f"Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Desde el ajuste' cuenta lo jugado desde el {PRU_AJUSTE} (A17–A20 de Notion 01). "
+         "Error = margen de error del acierto (90 %): si la distancia al equilibrio es menor, todavía puede ser suerte. Las decisiones salen de esta tabla, no de los últimos días.", "",
+         "| Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Desde el ajuste | Últimos 7 días | Estado |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    by, st = collections.defaultdict(list), {}
+    for r in rows: by[r["modelo"]].append(r)
+    c_all = agrupa([dict(r, prob=None, slack=None) for r in rows], lambda r: r["modelo"])
+    for k in sorted(by, key=lambda k: -c_all[k].uds):
+        c, rs = c_all[k], by[k]
+        eq = c.equilibrio
+        err = 164.5 * math.sqrt(max(0.0001, c.rate / 100 * (1 - c.rate / 100)) / c.n)
+        dif = None if eq is None else c.rate - eq
+        est = ("grupo de control" if k == PRU_CTL else f"midiendo {c.n}/30" if c.n < 30 else "sin cuota" if dif is None else
+               "supera (fuera del error)" if dif >= max(2, err) else "supera, puede ser suerte" if dif >= 2 else "PIERDE (fuera del error)" if dif <= -err else "no supera")
+        L.append(f"| {k} | {c.n} | {c.g}-{c.p} | {c.rate:.0f}% | {'' if eq is None else f'{eq:.0f}%'} | {f"±{err:.0f}" if c.n >= 10 else "—"} | {c.uds:+.1f} | {'' if c.yld is None else f'{c.yld:+.1f}%'} | "
+                 f"{corto([x for x in rs if x['fecha'] >= PRU_AJUSTE])} | {corto([x for x in rs if x['fecha'] >= d7])} | {est} |")
+        st[k] = {"n": c.n, "g": c.g, "p": c.p, "tasa": round(c.rate, 1), "equilibrio": None if eq is None else round(eq, 1), "unidades": round(c.uds, 2), "estado": est}
+    return L, st
+
+
 def agrupa(rows, keyf):
     c = collections.defaultdict(Cell)
     for r in rows: c[keyf(r)].add(r["win"], r["prob"], r["slack"], r.get("cuota"), r.get("stake", 1.0))
@@ -304,6 +367,11 @@ def main():
     L += ["", f"## 7. Últimos {DAYS_RECENT} días (mercado y dirección, n ≥ 8)", "", HEAD]
     for k in sorted(crc, key=lambda k: -crc[k].n):
         if crc[k].n >= 8: L.append(fila(f"{k[0]} · {k[1]}", crc[k]))
+    try:                       # si Pruebas fallara, el resto de la calibración sale igual
+        pru, stat["pruebas"] = tabla_pruebas(cargar_pruebas(), hoy)
+        L += pru
+    except Exception as e:
+        print("AVISO: sin tabla de Pruebas:", e)
     escribe("CALIBRACION.md", "\n".join(L) + "\n")
 
     # LIGAS.md
