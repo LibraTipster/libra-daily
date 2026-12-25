@@ -28,6 +28,11 @@
    Evidencia (prueba con los picks de Alejandro 01/11–06/12, research_notes/Metodo Alejandro/prueba_v2.md): v1 aceptaba 35
    (77 %, +1,3 %); v2 acepta 71 (82 %, +6,9 %); lo rechazado va −7,4 %. Dentro de muestra: se mide en vivo y con 4 perdidas
    de las primeras 10 una sección vuelve a prueba.
+   AJUSTE 25/12/2026 (A17, revisión de las Pruebas pedida por Alejandro; 1.671 resueltas del 07 al 25/12). Solo cambia el
+     nivel PRUEBA, no lo que se publica:
+       · córners y goles de equipo ya no entran a Pruebas con cuota menor de 1.30 (iban 150-81: 65 % cuando hacía falta 80 %);
+       · los goles de equipo salen siempre como PRUEBA con el motivo "goles de equipo Más/Menos" (A9/A10 no los dejan publicar).
+         Se cambia la etiqueta DESPUÉS de elegir, para que la selección de lo publicable quede igual que antes.
    Uso (pestaña de betano.pe, javascript_tool):
      eval(localStorage.getItem('tendcode'));
      window.__tend=null; window.__tendencias({desde:'AAAA-MM-DD', dias:2}).then(x=>{window.__tend=x}); 'started'
@@ -124,10 +129,11 @@ window.__tendencias = async function(o){
       else if(l.c>1.55){ if(P>=eq){ nivel='PRUEBA'; motivo='valor alto 1.56-2.00'; } }
       else nivel='TENDENCIA';
       if(!nivel) continue;
+      if(nivel==='PRUEBA'&&l.c<1.30&&/^(cor|goles[LV])/.test(l.fam)) continue; // A17 (25/12)
       if(nivel==='TENDENCIA'&&est){ nivel='PRUEBA'; motivo='mercado en prueba ('+l.mercado+')'; }
       if(nivel==='TENDENCIA'&&masEvid&&!evidOk){ nivel='PRUEBA'; motivo='más evidencia'+(ligaEvid?' (liga)':''); }
       const punt=(L10.p-U)+(V10.p-U)+0.5*((Lc.p-U)+(Vc.p-U))+(P-eq)+((/^goles[LV]$/.test(l.fam)&&l.dir==='Menos')?5:0)+((l.c>=1.30&&l.c<1.50)?5:0)-(masEvid?10:0);
-      pas.push({nivel,motivo,fecha,hora,liga:ligaN,partido:home+' vs '+away,mercado:l.mercado,fam:l.fam,seleccion:l.sel,cuota:l.c,
+      pas.push({nivel,motivo,fecha,hora,liga:ligaN,partido:home+' vs '+away,mercado:l.mercado,fam:l.fam,dir:l.dir,seleccion:l.sel,cuota:l.c,
         prob:+P.toFixed(1),equilibrio:+eq.toFixed(1),Lc:Lc.h+'/'+Lc.n,Vc:Vc.h+'/'+Vc.n,L6:L6.h+'/6',V6:V6.h+'/6',L10:L10.h+'/'+L10.n,V10:V10.h+'/'+V10.n,
         factores:fac+'/'+facN,modelo:mod==null?'s/m':mod.toFixed(0),puntaje:+punt.toFixed(1),seccion:l.c>=1.40?'Valor':'Normal',url:e.url});
     }
@@ -136,6 +142,8 @@ window.__tendencias = async function(o){
       for(const p of pas){ if(p.nivel!==nv) continue; const fb=p.fam.replace(/[LV]$/,''); if(c<2&&!fams.has(fb)){ cand.push(p); fams.add(fb); c++; } } }
   }catch(err){ log.push(e.name+': ERR '+err); } } }
   await Promise.all(Array.from({length:o.conc},wp));
+  // A9/A10: goles de equipo, siempre a Pruebas (solo cambia la etiqueta, después de elegir)
+  for(const c of cand){ if(/^goles[LV]$/.test(c.fam)){ c.motivo='goles de equipo '+c.dir+(c.motivo?' · '+c.motivo:''); c.nivel='PRUEBA'; } }
   cand.sort((a,b)=>((a.nivel==='PRUEBA')-(b.nivel==='PRUEBA'))||(b.puntaje-a.puntaje));
   window.__tendJ=cand; window.__tendLog=log;
   const nT=cand.filter(c=>c.nivel==='TENDENCIA').length, nP=cand.length-nT;
