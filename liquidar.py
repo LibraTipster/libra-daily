@@ -139,6 +139,29 @@ def http(url):
 
 
 # ---------------------------------------------------------------- selección -> regla
+AFIJOS = {"fc", "cf", "ac", "sc", "cd", "fk", "sv", "afc", "club", "sk", "ssc", "de", "the", "la", "el", "los", "del", "y"}
+
+
+def mismo_equipo(a, b):
+    """Mismo nombre completo (sin afijos como FC o SC). "Real Madrid Castilla" y "Atlético Madrid" NO lo son."""
+    x, y = [w for w in words(a) if w not in AFIJOS], [w for w in words(b) if w not in AFIJOS]
+    return bool(x) and x == y and is_res(a) == is_res(b)
+
+
+def lado(n, home, away):
+    """¿De qué equipo habla la selección? 'home', 'away', '' (de ninguno) o '?' (no se puede saber: no se liquida).
+    Compara palabras enteras: "ham" de West Ham no está en "birmingham". Si los dos equipos comparten palabra
+    (Hapoel, Zagreb, Paris), decide la palabra que solo tiene uno de ellos."""
+    N = n.split()
+    def hit(w): return any(x == w or (len(w) >= 5 and x.startswith(w)) for x in N)
+    H, A = set(words(home)) - AFIJOS, set(words(away)) - AFIJOS
+    h, a = sum(hit(w) for w in H - A), sum(hit(w) for w in A - H)
+    if h and not a: return "home"
+    if a and not h: return "away"
+    if h and a: return "home" if h / len(H - A) > a / len(A - H) else "away" if a / len(A - H) > h / len(H - A) else "?"
+    return "?" if any(hit(w) for w in H & A) else ""
+
+
 def parse(sel, home, away):
     n = norm(sel); r = {}
     if re.search(r"ambos anotan|btts|ambos equipos", n): r["stat"] = "btts"
@@ -168,12 +191,9 @@ def parse(sel, home, away):
             elif re.search(r"menos", n): r["dir"] = "menos"
     if "anota" in n and "line" not in r:
         r["dir"] = "mas"; r["line"] = 0.5
-    ht, at = toks(home), toks(away)
-    hs = any(w in n for w in ht); as_ = any(w in n for w in at)
-    if re.search(r"totales|total", n) and not (hs or as_): r["scope"] = "tot"
-    elif hs and not as_: r["scope"] = "home"
-    elif as_ and not hs: r["scope"] = "away"
-    else: r["scope"] = "tot"
+    r["scope"] = {"home": "home", "away": "away", "?": "?"}.get(lado(n, home, away), "tot")
+    if r["scope"] == "tot" and re.match(r"(?!mas |menos |ambos |ambas |total|partido|goles|corners|tarjetas|remates|tiros|faltas|fueras |offsides|over |under |al |en |hay |habra |primer|segund|1 |2 |1t|2t|1er|2do|gol )[a-z]", n):
+        r["scope"] = "?"   # empieza por un nombre que no es de ninguno de los dos: mejor no liquidar que contar el partido entero
     return r
 
 
@@ -223,7 +243,8 @@ def find_event(home, away, d, hora=""):
             best = (s, e, s_swap > s_direct)
         else:
             h = max(sim(home, names[0]), sim(home, names[1])); a = max(sim(away, names[0]), sim(away, names[1]))
-            if max(h, a) >= 0.85 and (is_res(home) == is_res(away)) and gap is not None and gap <= 1200:
+            # ancla: vale si UNO de los dos equipos es exactamente el mismo a la misma hora (25/12: con "Madrid" en común tomó otro partido)
+            if any(mismo_equipo(x, y) for x in (home, away) for y in names) and gap is not None and gap <= 1200:
                 anchor.append((e, sim(home, names[1]) > sim(home, names[0]) if h >= a else sim(away, names[0]) > sim(away, names[1])))
     if best: return best
     if len(anchor) == 1:
@@ -463,7 +484,9 @@ def eval_football(p):
     T = m["teams"]
     if p["mercado"] == "Doble oportunidad" or "doble oportunidad" in n:
         body = n.replace("doble oportunidad", " ")
-        hs_ = any(w in body for w in toks(home)); as__ = any(w in body for w in toks(away))
+        ld = lado(body, home, away); N_ = body.split()
+        hs_ = ld == "home" or any(w in N_ for w in toks(home)); as__ = ld == "away" or any(w in N_ for w in toks(away))
+        if hs_ and as__ and ld in ("home", "away") and "empate" in body and "sin empate" not in body: hs_, as__ = ld == "home", ld == "away"
         draw_ = bool(re.search(r"empate|empata", body)) and "sin empate" not in body
         s0, s1 = T[0]["score"], T[1]["score"]
         if draw_ and hs_ and not as__: cond = s0 >= s1
@@ -481,6 +504,7 @@ def eval_football(p):
         if re.search(r"\bno\b", n) and "sí" not in p["seleccion"].lower(): cond = not cond
         return ("Ganó" if cond else "Perdió"), f"marcador {T[0]['score']}-{T[1]['score']}"
     if "line" not in r or "dir" not in r or r["stat"] == "?": return None, "selección no interpretada"
+    if r["scope"] == "?": return None, "equipo de la selección no identificado"
     need = {"corners": ["corners"], "cards": ["yellow", "red"], "shots": ["shots"], "sot": ["sot"], "offsides": ["offsides"], "fouls": ["fouls"]}.get(r["stat"], [])
     if any(x in m.get("missing", set()) for x in need): return None, "estadística no disponible en FotMob"
     v, txt_, ok = football_value(m, r)
@@ -658,7 +682,53 @@ def liquidar_tickets():
     log(f"Tickets liquidados: {ok}; sin liquidar: {quedan} de {len(pages)}")
 
 
+def revisar(dias):
+    """Segunda vuelta (25/12/2026): vuelve a mirar los picks de fútbol YA liquidados por este script y corrige los que no
+    coincidan con el partido real. Nació porque la regla vieja tomó otro partido (por una palabra en común) y contó los goles
+    de los dos equipos en una línea de equipo. El log solo lleva los últimos 6 signos del id (repo público)."""
+    import concurrent.futures as cf
+    today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
+    flt = {"and": [{"or": [{"property": "Resultado", "select": {"equals": x}} for x in ("Ganó", "Perdió")]},
+                   {"property": "Deporte", "select": {"equals": "Fútbol"}},
+                   {"property": "Fecha", "date": {"on_or_after": (today - dt.timedelta(days=dias)).isoformat()}},
+                   {"property": "Fecha", "date": {"before": today.isoformat()}}]}
+    filas = []
+    for pg in query_all(PROP_DS, flt):
+        pr = pg["properties"]; dr = txt(pr.get("Dato real")) or ""
+        if not re.match(r"(goles|c[oó]rners|tarjetas|remates|faltas|fueras de juego|marcador) ", dr) or "corregido" in dr: continue   # las de SofaScore ya llevan su fuente
+        filas.append(({"id": pg["id"], "partido": txt(pr.get("Partido")) or "", "seleccion": txt(pr.get("Selección")) or "", "mercado": txt(pr.get("Mercado")),
+                       "fecha": txt(pr.get("Fecha")), "hora": txt(pr.get("Hora"))}, txt(pr.get("Resultado")), dr))
+    dias_ = sorted({dt.date.fromisoformat(p["fecha"][:10]) + dt.timedelta(days=o) for p, _, _ in filas for o in (-1, 0, 1)})
+    with cf.ThreadPoolExecutor(8) as ex: list(ex.map(scoreboard, dias_))
+    igual, cambia, dudosos = 0, {}, 0
+    def ev_de(p):
+        if " vs " not in p["partido"]: return None
+        h, a = p["partido"].split(" vs ", 1); return find_event(h, a, dt.date.fromisoformat(p["fecha"][:10]), p["hora"] or "")
+    evs = {p["id"]: ev_de(p) for p, _, _ in filas}
+    with cf.ThreadPoolExecutor(8) as ex: list(ex.map(detail, {f[1]["id"] for f in evs.values() if f}))
+    for p, viejo, dr in filas:
+        if not evs[p["id"]]:
+            dudosos += 1; log(f"  ? ...{p['id'][-6:]} {p['fecha'][:10]} {viejo}: ese partido no está en ESPN; revisar con otra fuente"); continue
+        try: res, info = eval_football(p)
+        except Exception as e: res, info = None, f"error: {e}"
+        if res is None: dudosos += 1; log(f"  ? ...{p['id'][-6:]} {p['fecha'][:10]} {viejo}: {info}"); continue
+        if res == viejo: igual += 1; continue
+        cambia[p["id"].replace("-", "")] = (res, info + f" (corregido: antes {viejo}, \"{dr}\")")
+        log(f"  CAMBIA ...{p['id'][-6:]} {p['fecha'][:10]} {viejo} -> {res}")
+        if not DRY: notion("PATCH", f"pages/{p['id']}", {"properties": {"Resultado": {"select": {"name": res}}, "Dato real": {"rich_text": rt(cambia[p["id"].replace("-", "")][1])}}})
+    log(f"REVISIÓN de {dias} días: {len(filas)} filas; iguales {igual}; cambian {len(cambia)}; dudosas {dudosos}" + (" · prueba, sin escribir" if DRY else ""))
+    if not cambia: return
+    esp = 0
+    for pg in query_all(LEDGER_DS, {"or": [{"property": "Resultado", "select": {"equals": x}} for x in ("Ganó", "Perdió")]}):
+        mt = re.search(r"([0-9a-f]{32})", (txt(pg["properties"].get("Propuesta origen")) or "").replace("-", ""))
+        if mt and mt.group(1) in cambia:
+            esp += 1
+            if not DRY: notion("PATCH", f"pages/{pg['id']}", {"properties": {"Resultado": {"select": {"name": cambia[mt.group(1)][0]}}}})
+    log(f"REVISIÓN: {esp} filas espejo en el registro publicado")
+
+
 def main():
+    if int(os.environ.get("REVISAR") or 0): return revisar(int(os.environ["REVISAR"]))
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
     # 06/12/2026: tambien se liquidan las filas de la pestana Pruebas (Descartada con Argumento "PRUEBA..." o "SOMBRA..."),
