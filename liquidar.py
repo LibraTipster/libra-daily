@@ -66,7 +66,7 @@ def rt(s):
 
 # ---------------------------------------------------------------- utilidades de nombres
 _TR = str.maketrans({"ø": "o", "æ": "ae", "ð": "d", "þ": "th", "ł": "l", "đ": "d", "ß": "ss", "œ": "oe"})
-ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "kobenhavn", "copenhague": "kobenhavn", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
+ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "kobenhavn", "copenhague": "kobenhavn", "friburgo": "freiburg", "hamkam": "hamarkameratene", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
          "man": "manchester", "utd": "united", "sporting cp": "sporting", "malmo ff": "malmo", "gothenburg": "goteborg",
          "spurs": "tottenham", "wolves": "wolverhampton", "sheffield utd": "sheffield united",
          "belgica": "belgium", "italia": "italy", "paises bajos": "netherlands", "holanda": "netherlands", "alemania": "germany",
@@ -146,6 +146,16 @@ def http(url):
 # ---------------------------------------------------------------- selección -> regla
 AFIJOS = {"fc", "cf", "ac", "sc", "cd", "fk", "sv", "afc", "sk", "ssc", "de", "of", "the", "la", "el", "los", "del", "y"}
 
+# palabras del mercado que también pueden estar en un nombre: "remates a puerta" con "Deportivo de A Coruña", "al arco" con "Al-Khaleej"
+MERCADO = set("a al en e o u no si por mas menos total totales gol goles tiro tiros remate remates puerta arco tiempo primer primera segundo segunda mitad equipo equipos ambos anotan partido corners tarjetas faltas".split())
+
+
+def equipos(partido):
+    """"A vs B" (o "A – B", como en filas de noviembre) -> (A, B); None si no hay dos equipos."""
+    p = re.split(r"\s+vs\.?\s+", partido or "", maxsplit=1, flags=re.I)
+    if len(p) != 2: p = re.split(r"\s+[–—-]\s+", partido or "")
+    return (p[0].strip(), p[1].strip()) if len(p) == 2 and p[0].strip() and p[1].strip() else None
+
 
 def mismo_equipo(a, b):
     """Mismo nombre completo (sin afijos como FC o SC). "Real Madrid Castilla" y "Atlético Madrid" NO lo son."""
@@ -159,7 +169,7 @@ def lado(n, home, away):
     (Hapoel, Zagreb, Paris), decide la palabra que solo tiene uno de ellos."""
     N = n.split()
     def hit(w): return any(x == w or (len(w) >= 5 and x.startswith(w)) for x in N)
-    H, A = set(words(home)) - AFIJOS, set(words(away)) - AFIJOS
+    H, A = ({w for w in words(x) if w not in AFIJOS and w not in MERCADO and not w.isdigit()} for x in (home, away))
     h, a = sum(hit(w) for w in H - A), sum(hit(w) for w in A - H)
     if h and not a: return "home"
     if a and not h: return "away"
@@ -480,8 +490,8 @@ def eval_football_fm(p, home, away, d):
 
 def eval_football(p):
     d = dt.date.fromisoformat(p["fecha"][:10])
-    if " vs " not in p["partido"]: return None, "partido sin formato"
-    home, away = p["partido"].split(" vs ", 1)
+    if not equipos(p["partido"]): return None, "partido sin formato"
+    home, away = equipos(p["partido"])
     f = find_event(home, away, d, p.get("hora", ""))
     if f:
         _, ev, swapped = f
@@ -567,8 +577,8 @@ def cname(x):
 
 def eval_tennis(p):
     d = dt.date.fromisoformat(p["fecha"][:10])
-    if " vs " not in p["partido"]: return None, "partido sin formato"
-    a, b = p["partido"].split(" vs ", 1)
+    if not equipos(p["partido"]): return None, "partido sin formato"
+    a, b = equipos(p["partido"])
     for c in tennis_matches(d):
         cs = c.get("competitors", [])
         if len(cs) != 2: continue
@@ -725,8 +735,8 @@ def revisar(dias):
     with cf.ThreadPoolExecutor(8) as ex: list(ex.map(scoreboard, dias_))
     igual, cambia, dudosos = 0, {}, 0
     def ev_de(p):
-        if " vs " not in p["partido"]: return None
-        h, a = p["partido"].split(" vs ", 1); return find_event(h, a, dt.date.fromisoformat(p["fecha"][:10]), p["hora"] or "")
+        if not equipos(p["partido"]): return None
+        h, a = equipos(p["partido"]); return find_event(h, a, dt.date.fromisoformat(p["fecha"][:10]), p["hora"] or "")
     evs = {p["id"]: ev_de(p) for p, _, _ in filas}
     with cf.ThreadPoolExecutor(8) as ex: list(ex.map(detail, {f[1]["id"] for f in evs.values() if f}))
     for p, viejo, dr in filas:
