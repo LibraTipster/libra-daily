@@ -215,14 +215,14 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Desde el ajuste' cuenta lo jug
 | Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Desde el ajuste | Últimos 7 días | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Goles 1.56–2.00 | 44 | 29-15 | 66% | 60% | ±12 | +5.4 | +12.3% | — | 14-5 (+5.7u) | supera, puede ser suerte |
-| NBA · jugador | 39 | 22-17 | 56% | 54% | ±13 | +1.9 | +4.8% | — | 8-5 (+1.9u) | supera, puede ser suerte |
 | Goles 1.22–1.29 | 99 | 80-19 | 81% | 80% | ±7 | +0.7 | +0.7% | — | 37-7 (+2.1u) | no supera |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | 9-1 (+2.6u) | midiendo 15/30 |
 | Remates | 1 | 1-0 | 100% | 74% | — | +0.4 | +35.0% | — | 1-0 (+0.4u) | midiendo 1/30 |
+| NBA · jugador | 41 | 22-19 | 54% | 54% | ±13 | -0.1 | -0.3% | — | 8-7 (-0.1u) | no supera |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | 4-5 (-3.0u) | no supera |
+| NBA · partido | 61 | 32-29 | 52% | 53% | ±11 | -0.8 | -1.3% | — | 17-11 (+4.1u) | no supera |
 | E-sports · mapas | 16 | 8-8 | 50% | 55% | ±21 | -1.2 | -7.6% | — | 3-2 (+0.4u) | midiendo 16/30 |
 | Tarjetas | 79 | 58-21 | 73% | 74% | ±8 | -1.3 | -1.6% | — | 25-14 (-6.1u) | no supera |
-| NBA · partido | 60 | 31-29 | 52% | 53% | ±11 | -1.7 | -2.8% | — | 16-11 (+3.2u) | no supera |
 | Doble oportunidad | 115 | 87-28 | 76% | 77% | ±7 | -2.5 | -2.2% | — | 37-17 (-5.7u) | no supera |
 | Goles 1.30–1.55 | 119 | 82-37 | 69% | 72% | ±7 | -5.9 | -5.0% | — | 46-19 (-1.7u) | no supera |
 | Goles de equipo · Menos | 285 | 198-87 | 69% | 73% | ±4 | -13.3 | -4.7% | — | 91-41 (-8.8u) | no supera |
