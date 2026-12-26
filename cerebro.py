@@ -6,7 +6,7 @@ Lee todos los picks publicados (Decisión = Aceptada) ya resueltos (Ganó / Perd
   estadisticas.json  los mismos números para máquinas
 No lleva nombres de partidos ni de jugadores (el repositorio es público): solo ligas, mercados, líneas y conteos.
 Env: NOTION_TOKEN. DRY=1 imprime sin escribir archivos."""
-import collections, datetime as dt, json, math, os, re, time, urllib.error, urllib.request
+import collections, datetime as dt, json, math, os, re, time, unicodedata, urllib.error, urllib.request
 
 PROP_DS = "3355f707-917c-48ef-b5bc-0fe8c66fcd89"
 TOKEN = os.environ.get("NOTION_TOKEN", "")
@@ -193,7 +193,7 @@ def cargar():
 
 
 # ---- pestaña Pruebas (25/12/2026): récord ACUMULADO de cada modelo. Misma lista cerrada que pruModel() en la app y Notion 01.
-PRU_AJUSTE = "2026-12-28"   # fecha desde la que cuenta el ajuste A17-A20
+PRU_AJUSTE = "2026-12-26"   # desde aquí cuentan las versiones ajustadas (A17-A22), con la regla ya fijada
 PRU_CTL = "Cobertura (control)"
 
 
@@ -205,6 +205,8 @@ def modelo_prueba(arg, dep, merc, sel, cuota):
     if "tenis" in d: return "Tenis · favoritos"
     if re.search(r"e-?sports?", d): return "E-sports · mapas"
     if re.match(r"PRUEBA\s*·\s*COBERTURA", a, re.I): return PRU_CTL
+    cn = re.match(r"PRUEBA\s*·\s*(?:TENDENCIA\s*·\s*)?CONTRARIO\s+(gol|c[oó]rner)", a, re.I)
+    if cn: return "Contrario · Gol del local" if cn.group(1).lower() == "gol" else "Contrario · Córners"
     if re.search(r"ESC[AÁ]NER\s*(v\d|·\s*SOMBRA)", a, re.I) or re.match(r"(PRUEBA\s*·\s*)?ESC[AÁ]NER", a, re.I): return "Escáner de valor"
     if re.search(r"c[oó]rner", m + " " + s): return "Córners"
     if "tarjeta" in m + " " + s: return "Tarjetas"
@@ -218,6 +220,28 @@ def modelo_prueba(arg, dep, merc, sel, cuota):
     return "Otros"
 
 
+def _k(x):
+    x = "".join(ch for ch in unicodedata.normalize("NFD", x or "") if not 0x300 <= ord(ch) <= 0x36f).lower()
+    return re.sub(r"[^a-z0-9]+", " ", x).strip()
+
+
+def version_ajustada(modelo, arg, sel, partido, liga, cuota):
+    """True/False si el pick cumple la versión ajustada de su modelo; None si el modelo no tiene. Mismas reglas que PRU_ADJ en la app."""
+    c, h = cuota or 0, _k((partido or "").split(" vs ")[0])
+    local = bool(h) and h[:8] in _k(sel)
+    if modelo.startswith("Goles 1"):
+        l = _k(liga)
+        return not (re.search(r"champions league|europa|conference|\bucl\b|\buecl\b", l) or re.match(
+            r"(premier league( inglaterra)?|laliga( ea sports)?( espana)?|serie a( italia)?|bundesliga( alemania)?|ligue 1.*|primeira liga.*|liga portugal( betclic)?|eredivisie.*|belgian pro.*)$", l))
+    if modelo == "Goles de equipo · Menos": return local and c >= 1.30
+    if modelo == "Goles de equipo · Más":
+        m = re.search(r"factores (\d+)/(\d+)", arg or "")
+        return bool(m) and int(m.group(2)) > 0 and int(m.group(1)) / int(m.group(2)) < 0.8 and c >= 1.30
+    if modelo == "Doble oportunidad": return local and bool(re.search(r"empate|\b1x\b", sel or "", re.I))
+    if modelo == "Córners": return c >= 1.30 and bool(re.search(r"CYT P_?aj", (arg or "").replace("\\", ""), re.I))
+    return None
+
+
 def cargar_pruebas():
     flt = {"and": [{"property": "Decisión", "select": {"equals": "Descartada"}},
                    {"or": [{"property": "Argumento", "rich_text": {"starts_with": "PRUEBA"}}, {"property": "Argumento", "rich_text": {"contains": "SOMBRA"}}]},
@@ -226,7 +250,8 @@ def cargar_pruebas():
     for r in query_all(PROP_DS, flt):
         p = r["properties"]
         cu = cuota_ok(val(p.get("Cuota casa"))) or cuota_ok(val(p.get("Cuota referencia")))
-        rows.append({"modelo": modelo_prueba(val(p.get("Argumento")), val(p.get("Deporte")), val(p.get("Mercado")), val(p.get("Selección")), cu),
+        mod = modelo_prueba(val(p.get("Argumento")), val(p.get("Deporte")), val(p.get("Mercado")), val(p.get("Selección")), cu)
+        rows.append({"modelo": mod, "aj": version_ajustada(mod, val(p.get("Argumento")), val(p.get("Selección")), val(p.get("Partido")), val(p.get("Liga")), cu),
                      "win": val(p.get("Resultado")) == "Ganó", "cuota": cu, "fecha": (val(p.get("Fecha")) or "")[:10]})
     return rows
 
@@ -236,9 +261,10 @@ def tabla_pruebas(rows, hoy):
     d7 = (hoy - dt.timedelta(days=7)).isoformat()
     corto = lambda rs: "—" if not rs else "%d-%d (%+.1fu)" % (sum(x["win"] for x in rs), sum(not x["win"] for x in rs), sum((x["cuota"] - 1 if x["win"] else -1.0) for x in rs if x["cuota"]))
     L = ["", "## 8. Modelos en prueba (acumulado)", "",
-         f"Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Desde el ajuste' cuenta lo jugado desde el {PRU_AJUSTE} (A17–A20 de Notion 01). "
+         f"Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los picks que cumplen la regla nueva de su modelo (A17–A22 de Notion 01): 'antes' es mirar hacia atrás y solo orienta; "
+         f"lo que decide es 'desde {PRU_AJUSTE}', con la regla ya fijada. "
          "Error = margen de error del acierto (90 %): si la distancia al equilibrio es menor, todavía puede ser suerte. Las decisiones salen de esta tabla, no de los últimos días.", "",
-         "| Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Desde el ajuste | Últimos 7 días | Estado |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Versión ajustada, antes | Versión ajustada, desde el ajuste | Últimos 7 días | Estado |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     by, st = collections.defaultdict(list), {}
     for r in rows: by[r["modelo"]].append(r)
     c_all = agrupa([dict(r, prob=None, slack=None) for r in rows], lambda r: r["modelo"])
@@ -250,7 +276,7 @@ def tabla_pruebas(rows, hoy):
         est = ("grupo de control" if k == PRU_CTL else f"midiendo {c.n}/30" if c.n < 30 else "sin cuota" if dif is None else
                "supera (fuera del error)" if dif >= max(2, err) else "supera, puede ser suerte" if dif >= 2 else "PIERDE (fuera del error)" if dif <= -err else "no supera")
         L.append(f"| {k} | {c.n} | {c.g}-{c.p} | {c.rate:.0f}% | {'' if eq is None else f'{eq:.0f}%'} | {f"±{err:.0f}" if c.n >= 10 else "—"} | {c.uds:+.1f} | {'' if c.yld is None else f'{c.yld:+.1f}%'} | "
-                 f"{corto([x for x in rs if x['fecha'] >= PRU_AJUSTE])} | {corto([x for x in rs if x['fecha'] >= d7])} | {est} |")
+                 f"{corto([x for x in rs if x.get('aj') and x['fecha'] < PRU_AJUSTE])} | {corto([x for x in rs if x.get('aj') and x['fecha'] >= PRU_AJUSTE])} | {corto([x for x in rs if x['fecha'] >= d7])} | {est} |")
         st[k] = {"n": c.n, "g": c.g, "p": c.p, "tasa": round(c.rate, 1), "equilibrio": None if eq is None else round(eq, 1), "unidades": round(c.uds, 2), "estado": est}
     return L, st
 
