@@ -2136,6 +2136,15 @@
    "unidades": -0.38,
    "estado": "no supera"
   },
+  "Tarjetas": {
+   "n": 80,
+   "g": 59,
+   "p": 21,
+   "tasa": 73.8,
+   "equilibrio": 74.4,
+   "unidades": -0.87,
+   "estado": "no supera"
+  },
   "E-sports · mapas": {
    "n": 16,
    "g": 8,
@@ -2144,15 +2153,6 @@
    "equilibrio": 54.8,
    "unidades": -1.21,
    "estado": "midiendo 16/30"
-  },
-  "Tarjetas": {
-   "n": 79,
-   "g": 58,
-   "p": 21,
-   "tasa": 73.4,
-   "equilibrio": 74.4,
-   "unidades": -1.29,
-   "estado": "no supera"
   },
   "NBA · jugador": {
    "n": 44,
