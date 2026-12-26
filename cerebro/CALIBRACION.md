@@ -15,7 +15,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Goles · Menos | 504 | 378-126 | 75% | 77% | -2 | +0.9 | OK | 1.31 | 77% | -3.1% (-14.5u) | PIERDE |
 | Goles · Más | 421 | 320-101 | 76% | 77% | -1 | +1.0 | OK | 1.30 | 77% | -3.0% (-11.7u) | PIERDE |
-| Corners · Más | 287 | 203-84 | 71% | 76% | -5 | +2.0 | OK | 1.32 | 76% | -7.4% (-20.2u) | PIERDE |
+| Corners · Más | 287 | 203-84 | 71% | 76% | -5 | +2.1 | OK | 1.32 | 76% | -7.4% (-20.2u) | PIERDE |
 | Corners · Menos | 197 | 135-62 | 69% | 76% | -7 | +1.7 | TOPE | 1.31 | 77% | -10.7% (-20.7u) | PIERDE |
 | Doble oportunidad · Otro | 107 | 83-24 | 78% | 75% | +2 |  | OK | 1.28 | 78% | -0.8% (-0.7u) | PIERDE |
 | Goles · Otro | 89 | 57-32 | 64% | 76% | -12 |  | TOPE | 1.30 | 77% | -15.6% (-13.5u) | PIERDE |
@@ -43,7 +43,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con
 | Corners · Más 6.5 | 18 | 12-6 | 67% | 77% | -10 | +1.3 | BLOQUEADA | 1.24 | 81% | -16.9% (-3.0u) | muestra chica |
 | Corners · Más 7.5 | 109 | 82-27 | 75% | 75% | -0 | +2.5 | OK | 1.28 | 78% | -3.9% (-4.2u) | PIERDE |
 | Corners · Más 8.5 | 75 | 55-20 | 73% | 75% | -2 | +2.9 | OK | 1.33 | 76% | -1.7% (-1.2u) | PIERDE |
-| Corners · Más 9.5 | 11 | 5-6 | 45% | 73% | -27 | -0.3 | muestra chica | 1.45 | 70% | -40.4% (-3.2u) | muestra chica |
+| Corners · Más 9.5 | 11 | 5-6 | 45% | 73% | -27 | +0.3 | muestra chica | 1.45 | 70% | -40.4% (-3.2u) | muestra chica |
 | Goles · Menos 1.5 | 21 | 15-6 | 71% | 76% | -4 | +0.3 | OK | 1.33 | 75% | -4.7% (-1.0u) | muestra chica |
 | Goles · Menos 2.5 | 115 | 90-25 | 78% | 77% | +1 | +0.6 | OK | 1.28 | 78% | -0.6% (-0.7u) | PIERDE |
 | Goles · Menos 3.5 | 122 | 92-30 | 75% | 77% | -2 | +1.1 | OK | 1.36 | 74% | +0.1% (+0.1u) | GANA |
@@ -66,7 +66,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Goles · Total · Menos | 401 | 309-92 | 77% | 77% | -0 | +0.9 | OK | 1.31 | 77% | -0.7% (-2.8u) | PIERDE |
 | Goles · Total · Más | 355 | 278-77 | 78% | 76% | +2 | +1.0 | OK | 1.30 | 77% | +0.4% (+1.2u) | GANA |
-| Corners · Total · Más | 217 | 155-62 | 71% | 75% | -4 | +2.2 | OK | 1.31 | 77% | -6.2% (-12.8u) | PIERDE |
+| Corners · Total · Más | 217 | 155-62 | 71% | 75% | -4 | +2.3 | OK | 1.31 | 77% | -6.2% (-12.8u) | PIERDE |
 | Corners · Total · Menos | 177 | 120-57 | 68% | 75% | -8 | +1.7 | TOPE | 1.31 | 77% | -11.9% (-20.7u) | PIERDE |
 | Goles · Equipo · Menos | 103 | 69-34 | 67% | 78% | -11 | +0.7 | TOPE | 1.31 | 77% | -11.8% (-11.7u) | PIERDE |
 | Corners · Equipo · Más | 70 | 48-22 | 69% | 77% | -9 | +1.3 | TOPE | 1.32 | 76% | -11.0% (-7.4u) | PIERDE |
@@ -88,7 +88,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con
 | Brasileirão A · Goles · Más | 17 | 14-3 | 82% | 76% | +7 | +0.4 | OK | 1.27 | 79% | -7.6% (-0.8u) | muestra chica |
 | Brasileirão A · Corners · Más | 17 | 11-6 | 65% | 75% | -10 | +2.8 | BLOQUEADA | 1.32 | 77% | -16.4% (-2.5u) | muestra chica |
 | Brasileirão B · Goles · Menos | 14 | 11-3 | 79% | 75% | +3 | +1.4 | muestra chica | 1.28 | 78% | +1.8% (+0.2u) | muestra chica |
-| Brasileirão B · Corners · Más | 9 | 6-3 | 67% | 74% | -8 | -0.4 | muestra chica | 1.38 | 73% | -10.2% (-0.8u) | muestra chica |
+| Brasileirão B · Corners · Más | 9 | 6-3 | 67% | 74% | -8 | +0.7 | muestra chica | 1.38 | 73% | -10.2% (-0.8u) | muestra chica |
 | Bundesliga · Goles · Menos | 22 | 19-3 | 86% | 78% | +9 | +0.9 | OK | 1.30 | 77% | +10.5% (+2.1u) | muestra chica |
 | Bundesliga · Corners · Más | 20 | 16-4 | 80% | 76% | +4 | +2.2 | OK | 1.27 | 79% | +0.8% (+0.2u) | muestra chica |
 | Bundesliga · Goles · Más | 13 | 11-2 | 85% | 76% | +8 | +1.6 | muestra chica | 1.28 | 78% | +6.3% (+0.8u) | muestra chica |
@@ -165,7 +165,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.2 | BLOQUEADA | 1.74 | 58% | -14.7% (-3.3u) | PIERDE |
+| prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.0 | BLOQUEADA | 1.74 | 58% | -14.7% (-3.3u) | PIERDE |
 | prometida 72-74.9 | 788 | 576-212 | 73% | 74% | -0 | +1.3 | OK | 1.32 | 76% | -4.5% (-33.0u) | PIERDE |
 | prometida 75-77.9 | 732 | 533-199 | 73% | 76% | -3 | +1.5 | OK | 1.29 | 78% | -6.7% (-47.6u) | PIERDE |
 | prometida 78-79.9 | 318 | 230-88 | 72% | 79% | -6 | +1.1 | TOPE | 1.26 | 79% | -9.1% (-28.0u) | PIERDE |
@@ -185,14 +185,14 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Normal · cuota 1.22-1.29 | 1175 | 882-293 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.0% (-70.8u) | PIERDE |
-| Normal · cuota 1.30-1.39 | 699 | 493-206 | 71% | 76% | -5 | +1.3 | OK | 1.33 | 75% | -6.1% (-42.9u) | PIERDE |
+| Normal · cuota 1.30-1.39 | 699 | 493-206 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -6.1% (-42.9u) | PIERDE |
 | Normal · cuota 1.40-1.49 | 81 | 62-19 | 77% | 74% | +2 | +1.1 | OK | 1.43 | 70% | +9.2% (+7.4u) | GANA |
 | Normal · cuota 1.50-1.55 | 15 | 6-9 | 40% | 74% | -34 | -0.7 | BLOQUEADA | 1.51 | 66% | -39.7% (-5.9u) | muestra chica |
 | Valor · cuota 1.40-1.49 | 28 | 18-10 | 64% | 81% | -16 | +0.9 | TOPE | 1.44 | 70% | -7.8% (-1.1u) | muestra chica |
 | Valor · cuota 1.50-1.55 | 32 | 21-11 | 66% | 75% | -10 | +2.0 | TOPE | 1.52 | 66% | -0.2% (-0.0u) | PIERDE |
 | Valor · cuota 1.56-1.65 | 16 | 7-9 | 44% | 70% | -27 | +0.1 | BLOQUEADA | 1.59 | 63% | -30.2% (-2.4u) | muestra chica |
 | Valor · cuota 1.66-1.80 | 17 | 7-10 | 41% | 64% | -23 | -0.5 | BLOQUEADA | 1.75 | 57% | -27.9% (-2.4u) | muestra chica |
-| Valor · cuota 1.81+ | 14 | 8-6 | 57% | 61% | -3 | -1.0 | muestra chica | 1.87 | 53% | +7.4% (+0.5u) | muestra chica |
+| Valor · cuota 1.81+ | 14 | 8-6 | 57% | 61% | -3 | -0.6 | muestra chica | 1.87 | 53% | +7.4% (+0.5u) | muestra chica |
 
 ## 7. Últimos 30 días (mercado y dirección, n ≥ 8)
 
