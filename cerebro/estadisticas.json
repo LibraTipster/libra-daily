@@ -2092,12 +2092,12 @@
  },
  "pruebas": {
   "Goles 1.22–1.29": {
-   "n": 117,
-   "g": 95,
+   "n": 118,
+   "g": 96,
    "p": 22,
-   "tasa": 81.2,
+   "tasa": 81.4,
    "equilibrio": 80.2,
-   "unidades": 1.36,
+   "unidades": 1.6,
    "estado": "no supera"
   },
   "Tarjetas": {
@@ -2191,30 +2191,30 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 312,
-   "g": 219,
-   "p": 93,
-   "tasa": 70.2,
+   "n": 314,
+   "g": 220,
+   "p": 94,
+   "tasa": 70.1,
    "equilibrio": 73.7,
-   "unidades": -12.95,
+   "unidades": -13.48,
    "estado": "no supera"
   },
   "Córners": {
-   "n": 169,
-   "g": 108,
+   "n": 171,
+   "g": 110,
    "p": 61,
-   "tasa": 63.9,
+   "tasa": 64.3,
    "equilibrio": 76.0,
-   "unidades": -27.19,
+   "unidades": -26.57,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
-   "n": 209,
-   "g": 131,
+   "n": 210,
+   "g": 132,
    "p": 78,
-   "tasa": 62.7,
+   "tasa": 62.9,
    "equilibrio": 73.1,
-   "unidades": -30.23,
+   "unidades": -29.58,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
