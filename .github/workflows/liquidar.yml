@@ -11,6 +11,9 @@ on:
       dry:
         description: "1 = probar sin escribir en Notion"
         default: "0"
+      revisar:
+        description: "Días hacia atrás para volver a comprobar lo ya liquidado (0 = no)"
+        default: "0"
 
 concurrency:
   group: liquidar
@@ -32,6 +35,13 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           DRY: ${{ github.event.inputs.dry || '0' }}
+      - name: Segunda vuelta de lo ya liquidado (solo si se pide)
+        if: ${{ github.event.inputs.revisar && github.event.inputs.revisar != '0' }}
+        run: python liquidar.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DRY: ${{ github.event.inputs.dry || '0' }}
+          REVISAR: ${{ github.event.inputs.revisar }}
       - name: Descartar duplicados de Propuestas Claude
         if: always()
         continue-on-error: true
