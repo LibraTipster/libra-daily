@@ -79,7 +79,8 @@ ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "koben
          "suecia": "sweden", "dinamarca": "denmark", "noruega": "norway", "rumania": "romania", "grecia": "greece", "eslovenia": "slovenia",
          "macedonia del norte": "north macedonia", "azerbaiyan": "azerbaijan", "bosnia y herzegovina": "bosnia herzegovina",
          "bosnia and herzegovina": "bosnia herzegovina",
-         "athletic bilbao": "athletic club", "athletic de bilbao": "athletic club", "betis balompie": "betis"}
+         "athletic bilbao": "athletic club", "athletic de bilbao": "athletic club", "betis balompie": "betis",
+         "aarhus gf": "agf", "aarhus": "agf", "estrella roja": "red star belgrade", "crvena zvezda": "red star belgrade"}
 
 
 @functools.lru_cache(None)
@@ -689,7 +690,7 @@ def liquidar_tickets():
 def revisar(dias):
     """Segunda vuelta (25/12/2026): vuelve a mirar los picks de fútbol YA liquidados por este script y corrige los que no
     coincidan con el partido real. Nació porque la regla vieja tomó otro partido (por una palabra en común) y contó los goles
-    de los dos equipos en una línea de equipo. El log solo lleva los últimos 6 signos del id (repo público)."""
+    de los dos equipos en una línea de equipo. El log solo lleva códigos de fila (repo público)."""
     import concurrent.futures as cf
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     flt = {"and": [{"or": [{"property": "Resultado", "select": {"equals": x}} for x in ("Ganó", "Perdió")]},
