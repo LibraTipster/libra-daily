@@ -10,7 +10,7 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Liga Profesional Argentina | 68 | 68% | 75% | -7 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
 | MLS | 68 | 69% | 76% | -6 | Goles · Más (11-5, 69%) | Corners · Más (7-2, 78%) |
 | WTA 250 Hong Kong (cuartos) | 13 | 69% | 76% | -7 |  |  |
-| Eerste Divisie | 76 | 70% | 76% | -6 | Corners · Más (8-4, 67%) | Goles · Más (16-5, 76%) |
+| Eerste Divisie | 76 | 71% | 76% | -5 | Corners · Más (8-4, 67%) | Goles · Más (16-5, 76%) |
 | Conference League | 45 | 71% | 77% | -6 | Doble oportunidad · Otro (3-3, 50%) | Goles · Más (11-3, 79%) |
 | Allsvenskan | 42 | 71% | 77% | -5 | Goles · Más (5-2, 71%) | Goles · Menos (18-1, 95%) |
 | Europa League | 57 | 72% | 76% | -4 | Corners · Menos (4-5, 44%) | Corners · Más (9-1, 90%) |
@@ -30,4 +30,4 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | LaLiga 2 | 101 | 78% | 76% | +2 | Doble oportunidad · Otro (4-2, 67%) | Goles · Menos (19-1, 95%) |
 | Super League Suiza | 25 | 80% | 76% | +4 | Goles · Más (4-2, 67%) | Corners · Menos (6-0, 100%) |
 | Brasileirão B | 37 | 81% | 75% | +6 | Corners · Más (6-3, 67%) | Goles · Más (7-0, 100%) |
-| Liga MX | 70 | 81% | 76% | +6 | Corners · Más (17-5, 77%) | Goles · Menos (8-0, 100%) |
+| Liga MX | 70 | 83% | 76% | +7 | Corners · Más (17-5, 77%) | Goles · Menos (8-0, 100%) |

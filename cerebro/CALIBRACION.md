@@ -1,6 +1,6 @@
 # Calibración real (actualizada 2026-12-25, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.8% con 76.2% prometido (brecha -3.3). Dinero (2077 con cuota): cuota media 1.31, equilibrio 76.9%, yield -5.9% (-120.1 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.9% con 76.2% prometido (brecha -3.2). Dinero (2077 con cuota): cuota media 1.31, equilibrio 76.9%, yield -5.8% (-117.6 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -27,7 +27,7 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.8% con
 | Tarjetas · Más | 43 | 32-11 | 74% | 76% | -2 | +1.1 | OK | 1.28 | 78% | -5.6% (-2.1u) | PIERDE |
 | Ganador · Otro | 43 | 33-10 | 77% | 75% | +2 |  | OK | 1.28 | 78% | -2.8% (-1.0u) | PIERDE |
 | Ganar un set · Otro | 39 | 30-9 | 77% | 75% | +2 |  | OK | 1.27 | 79% | -5.3% (-1.9u) | PIERDE |
-| Ambos anotan · Otro | 22 | 14-8 | 64% | 74% | -10 |  | BLOQUEADA | 1.40 | 72% | -13.9% (-2.6u) | muestra chica |
+| Ambos anotan · Otro | 22 | 16-6 | 73% | 74% | -1 |  | OK | 1.40 | 72% | -0.2% (-0.0u) | muestra chica |
 | Tarjetas · Menos | 21 | 14-7 | 67% | 77% | -10 | +1.7 | TOPE | 1.32 | 76% | -13.0% (-2.7u) | muestra chica |
 | Tarjetas · Otro | 17 | 14-3 | 82% | 76% | +6 |  | OK | 1.33 | 76% | +7.2% (+1.2u) | muestra chica |
 | Total de games · Más | 17 | 12-5 | 71% | 76% | -5 |  | OK | 1.25 | 80% | -13.9% (-2.2u) | muestra chica |
@@ -167,15 +167,15 @@ Todos los picks publicados y resueltos (sin nulos): 2165, acierto real 72.8% con
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | prometida <72 | 45 | 22-23 | 49% | 65% | -16 | -0.2 | BLOQUEADA | 1.74 | 58% | -14.7% (-3.3u) | PIERDE |
 | prometida 72-74.9 | 788 | 576-212 | 73% | 74% | -0 | +1.3 | OK | 1.32 | 76% | -4.5% (-33.0u) | PIERDE |
-| prometida 75-77.9 | 732 | 532-200 | 73% | 76% | -4 | +1.5 | OK | 1.29 | 78% | -6.9% (-48.9u) | PIERDE |
-| prometida 78-79.9 | 318 | 229-89 | 72% | 79% | -7 | +1.1 | TOPE | 1.26 | 79% | -9.5% (-29.3u) | PIERDE |
+| prometida 75-77.9 | 732 | 533-199 | 73% | 76% | -3 | +1.5 | OK | 1.29 | 78% | -6.7% (-47.6u) | PIERDE |
+| prometida 78-79.9 | 318 | 230-88 | 72% | 79% | -6 | +1.1 | TOPE | 1.26 | 79% | -9.1% (-28.0u) | PIERDE |
 | prometida 80+ | 282 | 218-64 | 77% | 82% | -5 | +1.3 | OK | 1.29 | 78% | -2.2% (-5.6u) | PIERDE |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Normal | 2058 | 1516-542 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.8% (-114.7u) | PIERDE |
+| Normal | 2058 | 1518-540 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.7% (-112.2u) | PIERDE |
 | Valor | 107 | 61-46 | 57% | 72% | -15 | +0.5 | BLOQUEADA | 1.59 | 63% | -10.1% (-5.4u) | PIERDE |
 
 ## 6b. Dinero por rango de cuota (yield = ganancia neta / lo apostado; Normal 1u, Valor 0.5u)
@@ -184,7 +184,7 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Normal · cuota 1.22-1.29 | 1175 | 880-295 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.2% (-73.3u) | PIERDE |
+| Normal · cuota 1.22-1.29 | 1175 | 882-293 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.0% (-70.8u) | PIERDE |
 | Normal · cuota 1.30-1.39 | 699 | 493-206 | 71% | 76% | -5 | +1.3 | OK | 1.33 | 75% | -6.1% (-42.9u) | PIERDE |
 | Normal · cuota 1.40-1.49 | 81 | 62-19 | 77% | 74% | +2 | +1.1 | OK | 1.43 | 70% | +9.2% (+7.4u) | GANA |
 | Normal · cuota 1.50-1.55 | 15 | 6-9 | 40% | 74% | -34 | -0.7 | BLOQUEADA | 1.51 | 66% | -39.7% (-5.9u) | muestra chica |
