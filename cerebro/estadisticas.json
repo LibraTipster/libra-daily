@@ -2127,15 +2127,6 @@
    "unidades": 0.35,
    "estado": "midiendo 1/30"
   },
-  "NBA · jugador": {
-   "n": 41,
-   "g": 22,
-   "p": 19,
-   "tasa": 53.7,
-   "equilibrio": 54.2,
-   "unidades": -0.13,
-   "estado": "no supera"
-  },
   "Tenis · favoritos": {
    "n": 37,
    "g": 26,
@@ -2143,15 +2134,6 @@
    "tasa": 70.3,
    "equilibrio": 70.2,
    "unidades": -0.38,
-   "estado": "no supera"
-  },
-  "NBA · partido": {
-   "n": 61,
-   "g": 32,
-   "p": 29,
-   "tasa": 52.5,
-   "equilibrio": 53.0,
-   "unidades": -0.8,
    "estado": "no supera"
   },
   "E-sports · mapas": {
@@ -2170,6 +2152,24 @@
    "tasa": 73.4,
    "equilibrio": 74.4,
    "unidades": -1.29,
+   "estado": "no supera"
+  },
+  "NBA · jugador": {
+   "n": 44,
+   "g": 23,
+   "p": 21,
+   "tasa": 52.3,
+   "equilibrio": 54.3,
+   "unidades": -1.32,
+   "estado": "no supera"
+  },
+  "NBA · partido": {
+   "n": 62,
+   "g": 32,
+   "p": 30,
+   "tasa": 51.6,
+   "equilibrio": 53.0,
+   "unidades": -1.8,
    "estado": "no supera"
   },
   "Doble oportunidad": {
