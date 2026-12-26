@@ -23,7 +23,7 @@ import send_daily as sd  # reutiliza lectura de Notion, imagen y marca de la ima
 # ---------------------------------------------------------------- CONFIGURACION (editable)
 FREE_CHAT = "-1002008608519"      # canal Free LIBRATIPSTER
 PRUEBA_CHAT = "-1004487273513"    # canal de trabajo "LibraBot - Claude - Picks"
-LINK_PREMIUM = "https://www.libratipster.online/premium"
+LINK_PREMIUM = "https://www.mavline.club/premium"
 # Planes del Premium (03/12, pedido de Alejandro): SOLO dos. (nombre, precio, precio anterior tachado)
 # El mes con rebaja del 50 % ($30 -> $15) y 1 dia por tiempo limitado. Ya no se muestran 15 dias ni "planes premium".
 PLAN_MES = ("1 mes", "$15", "$30")
