@@ -213,8 +213,8 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 
 | Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Versión ajustada, antes | Versión ajustada, desde el ajuste | Últimos 7 días | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles 1.22–1.29 | 118 | 96-22 | 81% | 80% | ±6 | +1.6 | +1.4% | 65-13 (+2.9u) | 14-2 (+1.5u) | 48-10 (+1.7u) | no supera |
-| Tarjetas | 84 | 63-21 | 75% | 74% | ±8 | +0.4 | +0.5% | — | — | 29-13 (-3.8u) | no supera |
+| Goles 1.22–1.29 | 119 | 97-22 | 82% | 80% | ±6 | +1.9 | +1.6% | 65-13 (+2.9u) | 14-2 (+1.5u) | 49-10 (+2.0u) | no supera |
+| Tarjetas | 86 | 65-21 | 76% | 75% | ±8 | +1.0 | +1.2% | — | — | 31-13 (-3.2u) | no supera |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 7-1 (+1.9u) | midiendo 15/30 |
 | Remates | 1 | 1-0 | 100% | 74% | — | +0.4 | +35.0% | — | — | 1-0 (+0.4u) | midiendo 1/30 |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | 3-3 (-1.3u) | no supera |
@@ -224,7 +224,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles 1.56–2.00 | 51 | 29-22 | 57% | 60% | ±11 | -1.9 | -3.7% | 24-12 (+4.7u) | 1-6 (-5.4u) | 14-12 (-1.6u) | no supera |
 | Doble oportunidad | 122 | 91-31 | 75% | 77% | ±6 | -4.4 | -3.6% | 12-0 (+3.0u) | 0-2 (-2.0u) | 37-17 (-5.9u) | no supera |
 | Goles 1.30–1.55 | 125 | 86-39 | 69% | 72% | ±7 | -6.3 | -5.0% | 70-28 (-1.6u) | 2-2 (-1.1u) | 43-17 (-0.7u) | no supera |
-| Goles de equipo · Menos | 314 | 220-94 | 70% | 74% | ±4 | -13.5 | -4.3% | 97-33 (+10.6u) | 5-3 (-1.0u) | 103-45 (-9.1u) | no supera |
+| Goles de equipo · Menos | 315 | 221-94 | 70% | 74% | ±4 | -13.1 | -4.2% | 97-33 (+10.6u) | 5-3 (-1.0u) | 104-45 (-8.7u) | no supera |
 | Córners | 171 | 110-61 | 64% | 76% | ±6 | -26.6 | -15.5% | — | — | 56-22 (-5.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 210 | 132-78 | 63% | 73% | ±5 | -29.6 | -14.1% | 49-17 (+2.7u) | 4-2 (-0.1u) | 57-33 (-11.4u) | PIERDE (fuera del error) |
-| Cobertura (control) | 418 | 255-163 | 61% | 70% | ±4 | -54.4 | -13.0% | — | — | 140-83 (-33.3u) | grupo de control |
+| Cobertura (control) | 419 | 256-163 | 61% | 70% | ±4 | -53.8 | -12.8% | — | — | 141-83 (-32.6u) | grupo de control |
