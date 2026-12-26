@@ -223,8 +223,8 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | NBA · jugador | 44 | 23-21 | 52% | 54% | ±12 | -1.3 | -3.0% | — | — | 9-9 (-1.3u) | no supera |
 | NBA · partido | 62 | 32-30 | 52% | 53% | ±10 | -1.8 | -2.9% | — | — | 13-10 (+1.5u) | no supera |
 | Doble oportunidad | 115 | 87-28 | 76% | 77% | ±7 | -2.5 | -2.2% | 12-0 (+3.0u) | — | 33-14 (-4.0u) | no supera |
-| Goles 1.30–1.55 | 119 | 82-37 | 69% | 72% | ±7 | -5.9 | -5.0% | 70-28 (-1.6u) | — | 39-15 (-0.3u) | no supera |
+| Goles 1.30–1.55 | 120 | 83-37 | 69% | 72% | ±7 | -5.6 | -4.7% | 70-28 (-1.6u) | — | 40-15 (-0.0u) | no supera |
 | Goles de equipo · Menos | 285 | 198-87 | 69% | 73% | ±4 | -13.3 | -4.7% | 97-33 (+10.6u) | — | 81-38 (-8.9u) | no supera |
 | Goles de equipo · Más | 194 | 124-70 | 64% | 73% | ±6 | -25.4 | -13.1% | 49-17 (+2.7u) | — | 49-25 (-7.2u) | PIERDE (fuera del error) |
-| Córners | 157 | 98-59 | 62% | 76% | ±6 | -28.1 | -17.9% | — | — | 44-20 (-6.9u) | PIERDE (fuera del error) |
-| Cobertura (control) | 411 | 252-159 | 61% | 70% | ±4 | -52.7 | -12.8% | — | — | 137-79 (-31.5u) | grupo de control |
+| Córners | 158 | 98-60 | 62% | 76% | ±6 | -29.1 | -18.4% | — | — | 44-21 (-7.9u) | PIERDE (fuera del error) |
+| Cobertura (control) | 412 | 253-159 | 61% | 70% | ±4 | -52.0 | -12.6% | — | — | 138-79 (-30.8u) | grupo de control |
