@@ -4,7 +4,7 @@ Lee las propuestas con Resultado = Pendiente en Notion, busca el resultado real 
 terminados, evalúa la selección y escribe Ganó / Perdió / Nulo + el dato real, en Propuestas Claude y en Picks de Claude.
 Solo liquida partidos TERMINADOS. Si el dato no es verificable (las partes no cuadran con el total) no liquida y lo deja anotado.
 Env: NOTION_TOKEN. Opcionales: DRY=1 (no escribe), DAYS_BACK (por defecto 14)."""
-import datetime as dt, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+import functools, datetime as dt, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
 PROP_DS = "3355f707-917c-48ef-b5bc-0fe8c66fcd89"
 LEDGER_DS = "35554701-4df3-4a2c-942b-f25654585ead"
@@ -78,9 +78,11 @@ ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "koben
          "republica de irlanda": "ireland", "republic of ireland": "ireland", "irlanda": "ireland", "gales": "wales", "polonia": "poland",
          "suecia": "sweden", "dinamarca": "denmark", "noruega": "norway", "rumania": "romania", "grecia": "greece", "eslovenia": "slovenia",
          "macedonia del norte": "north macedonia", "azerbaiyan": "azerbaijan", "bosnia y herzegovina": "bosnia herzegovina",
-         "bosnia and herzegovina": "bosnia herzegovina"}
+         "bosnia and herzegovina": "bosnia herzegovina",
+         "athletic bilbao": "athletic club", "athletic de bilbao": "athletic club", "betis balompie": "betis"}
 
 
+@functools.lru_cache(None)
 def norm(s):
     s = (s or "").lower().translate(_TR)
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
@@ -98,6 +100,7 @@ STOP = {"fc", "cf", "ac", "as", "sc", "cd", "ca", "us", "ud", "rc", "sv", "fk", 
 RES = re.compile(r"\b(ii|iii|b|u17|u18|u19|u20|u21|u23|jong|reserves?|youth|women|w|res)\b")
 
 
+@functools.lru_cache(None)
 def is_res(n):
     return bool(RES.search(norm(n)))
 
@@ -110,6 +113,7 @@ def toks(name):
     return [w for w in words(name) if len(w) >= 3 and w not in STOP]
 
 
+@functools.lru_cache(None)
 def sim(a, b):
     if is_res(a) != is_res(b): return 0.0
     ta, tb = set(toks(a)), set(toks(b))
@@ -139,7 +143,7 @@ def http(url):
 
 
 # ---------------------------------------------------------------- selección -> regla
-AFIJOS = {"fc", "cf", "ac", "sc", "cd", "fk", "sv", "afc", "club", "sk", "ssc", "de", "the", "la", "el", "los", "del", "y"}
+AFIJOS = {"fc", "cf", "ac", "sc", "cd", "fk", "sv", "afc", "sk", "ssc", "de", "of", "the", "la", "el", "los", "del", "y"}
 
 
 def mismo_equipo(a, b):
@@ -708,7 +712,7 @@ def revisar(dias):
     with cf.ThreadPoolExecutor(8) as ex: list(ex.map(detail, {f[1]["id"] for f in evs.values() if f}))
     for p, viejo, dr in filas:
         if not evs[p["id"]]:
-            dudosos += 1; log(f"  ? ...{p['id'][-6:]} {p['fecha'][:10]} {viejo}: ese partido no está en ESPN; revisar con otra fuente"); continue
+            dudosos += 1; log(f"  ? {p['id'].replace('-', '')} {p['fecha'][:10]} {viejo}: ese partido no está en ESPN; revisar con otra fuente"); continue
         try: res, info = eval_football(p)
         except Exception as e: res, info = None, f"error: {e}"
         if res is None: dudosos += 1; log(f"  ? ...{p['id'][-6:]} {p['fecha'][:10]} {viejo}: {info}"); continue
