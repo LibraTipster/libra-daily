@@ -129,11 +129,11 @@ jobs:
           FLECHA, DINERO, RAYO = CE(5346105514575025401, '➡️'), CE(5409048419211682843, '💵'), CE(5373066076558996568, '⚡')
           AVISO, LINK, MOVIL = CE(5364241851500997604, '⚠️'), CE(5271604874419647061, '🔗'), CE(5319160079465857105, '📱')
           def free_ticket_caption(p):
-              return (AZUL + '<i><b>STAKE ' + p['stake'] + ' | RESPONSABILIDAD</b> </i>🔞' + BAR + '\n\n🔗<a https://www.libratipster.online/recomendadas><b>Haz esta apuesta en las mismas casas que yo y gana un bono de 100%</b></a>')
+              return (AZUL + '<i><b>STAKE ' + p['stake'] + ' | RESPONSABILIDAD</b> </i>🔞' + BAR + '\n\n🔗<a https://www.mavline.club/recomendadas><b>Haz esta apuesta en las mismas casas que yo y gana un bono de 100%</b></a>')
           def free_apuesta_texto(p):
               ev = '\n\n'.join('<i>🏆<b> ' + e['liga'] + '</b></i>\n' + CHECK + '<i><u>' + e['partido'] + '</u></i>\n' + FLECHA + '<i> ' + e['pick'] + '</i>' for e in p['eventos'])
               return (AZUL + '<b><i><u>' + p.get('orden', '1era') + ' Inversión del día</u></i></b>\n\n' + ev + '\n\n' + DINERO + '<i><u>CUOTA <b>' + p['cuota'] + '</b></u></i><b>' + BAR + '</b><i><u> STAKE <b>' + p['stake'] + '</b></u></i><i>' + RAYO + '</i>\n\n'
-                      '<i>🔞 <b>Responsabilidad al apostar, respeten el stake y su bank</b></i>\n\n' + LINK + '<a https://www.libratipster.online/casasrecomendadas>Haz esta apuesta acá, seguro</a>\n\n'
+                      '<i>🔞 <b>Responsabilidad al apostar, respeten el stake y su bank</b></i>\n\n' + LINK + '<a https://www.mavline.club/recomendadas>Haz esta apuesta acá, seguro</a>\n\n'
                       + MOVIL + '<a https://instagram.com/_alejandrobermudez>Sígueme en Instagram, siempre hay regalos en las historias🎁</a>')
           def picks_block(p):
               return '\n\n'.join(CORONA + '<i> <u>' + e['partido'] + '</u>\n</i>' + CHECK + '<i> ' + e['pick'] + '</i>' for e in p['eventos'])
