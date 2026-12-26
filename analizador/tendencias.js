@@ -33,6 +33,13 @@
        · córners y goles de equipo ya no entran a Pruebas con cuota menor de 1.30 (iban 150-81: 65 % cuando hacía falta 80 %);
        · los goles de equipo salen siempre como PRUEBA con el motivo "goles de equipo Más/Menos" (A9/A10 no los dejan publicar).
          Se cambia la etiqueta DESPUÉS de elegir, para que la selección de lo publicable quede igual que antes.
+   AJUSTE 25/12/2026 noche (A21 y A22, pedido de Alejandro: "cámbiale aspectos" y "si aplicamos lo contrario"). Solo nivel PRUEBA; las líneas
+     que ya salían no cambian, estas se AÑADEN:
+       · A21 "versión ajustada": hasta 1 más por partido (12 por corrida) que cumpla la regla que mejor fue en las dos mitades de diciembre:
+         equipo Menos del LOCAL, equipo Más con menos del 80 % de los factores (sin racha perfecta) y doble oportunidad del local (1X); cuota ≥ 1.30 en goles.
+       · A22 "CONTRARIO": cuando sale una racha de córners (1.22–1.55) o "local Más 0.5", se mide el lado opuesto con su cuota REAL de Betano
+         (máx. 1 por partido y tipo; 8 de córners y 4 del local por corrida). Es un experimento: en 18.952 partidos de historial la racha de
+         córners acertó 76–78 %, así que lo normal es que el contrario pierda. Se cierra o se queda con 60 resueltos.
    Uso (pestaña de betano.pe, javascript_tool):
      eval(localStorage.getItem('tendcode'));
      window.__tend=null; window.__tendencias({desde:'AAAA-MM-DD', dias:2}).then(x=>{window.__tend=x}); 'started'
@@ -59,7 +66,7 @@ const LIGAS_EVID_N=/^(UEFA Champions League|Serie A|Eredivisie|La ?Liga ?2|LaLig
 window.__tendencias = async function(o){
   o=Object.assign({dias:2, min:1.22, max:2.00, u:70, uEstricto:80, maxPartidos:200, conc:4}, o||{});
   const [Y,M,D]=o.desde.split('-').map(Number); const t0=Date.UTC(Y,M-1,D,5,0,0), t1=t0+o.dias*86400000;
-  const log=[], cand=[], resumen={ligas:0, partidos:0, conDatos:0, sinDatos:0, lineas:0};
+  const log=[], cand=[], extra=[], contra=[], resumen={ligas:0, partidos:0, conDatos:0, sinDatos:0, lineas:0};
   // 1) descubrir todos los partidos de adultos
   const lj=await api('/sport/futbol/ligas/'); const urls=[...new Set((JSON.stringify(lj.data).match(/\/sport\/futbol\/[a-z0-9\-]+\/[a-z0-9\-]+\/\d+\//g)||[]))].filter(u=>!BAD.test(u));
   const evs=new Map(); let i=0;
@@ -81,7 +88,8 @@ window.__tendencias = async function(o){
     // líneas de Betano
     const L=[]; const by=n=>ms.find(m=>m.name===n);
     const ou=(m,fam,mercado,tpl,fnH,fnA,mod,total)=>{ if(!m) return; for(const s of m.selections||[]){ const d=/^M[aá]s/i.test(s.name)?'Más':(/^Menos/i.test(s.name)?'Menos':null); if(!d||!s.price) continue; const ln=+s.handicap;
-      const ok=x=>d==='Más'?x>ln:x<ln; const pm=mod?mod(ln):null; L.push({fam,mercado,dir:d,total:!!total,sel:tpl.replace('{d}',d).replace('{L}',ln),c:s.price,fH:r=>ok(fnH(r)),fA:r=>ok(fnA(r)),mod:pm==null?null:(d==='Más'?pm:1-pm)}); } };
+      const ok=x=>d==='Más'?x>ln:x<ln; const pm=mod?mod(ln):null; const dx=d==='Más'?'Menos':'Más', op=(m.selections||[]).find(z=>+z.handicap===ln&&z.price&&(dx==='Más'?/^M[aá]s/i:/^Menos/i).test(z.name));
+      L.push({fam,mercado,dir:d,ln,cx:op?op.price:null,selx:tpl.replace('{d}',dx).replace('{L}',ln),total:!!total,sel:tpl.replace('{d}',d).replace('{L}',ln),c:s.price,fH:r=>ok(fnH(r)),fA:r=>ok(fnA(r)),mod:pm==null?null:(d==='Más'?pm:1-pm)}); } };
     const tot=lam=>ln=>lam==null?null:1-pois(lam,Math.floor(ln));
     ou(by('Goles totales Más/Menos'),'goles','Goles','{d} de {L} goles',r=>r.g[0]+r.g[1],r=>r.g[0]+r.g[1],(xl!=null&&xv!=null)?tot(xl+xv):null,true);
     ou(by(home+' - Goles totales Más/Menos'),'golesL','Goles',home+' {d} de {L} goles',r=>r.g[0],r=>r.g[1],tot(xl));
@@ -103,7 +111,7 @@ window.__tendencias = async function(o){
       else if(n===away+' o Empate'){ fH=r=>r.g[0]<=r.g[1]; fA=r=>r.g[0]>=r.g[1]; mod=G.pDCX2; d='X2'; }
       else if(n===home+' o '+away){ fH=r=>r.g[0]!==r.g[1]; fA=fH; mod=G.pDC12; d='12'; } else return;
       L.push({fam:'dc',mercado:'Doble oportunidad',dir:d,sel:n,c:s.price,fH,fA,mod:mod==null?null:mod}); });
-    const pas=[];
+    const pas=[], cons=[];
     for(const l of L){
       if(!(l.c>=o.min&&l.c<=o.max)) continue; resumen.lineas++;
       const est=ESTRICTO.includes(l.mercado), U=est?o.uEstricto:o.u;
@@ -129,6 +137,12 @@ window.__tendencias = async function(o){
       else if(l.c>1.55){ if(P>=eq){ nivel='PRUEBA'; motivo='valor alto 1.56-2.00'; } }
       else nivel='TENDENCIA';
       if(!nivel) continue;
+      // A22: lado contrario, con la cuota real de la otra selección
+      if(l.cx&&l.cx<=6&&l.c<=1.55&&(/^cor/.test(l.fam)||(l.fam==='golesL'&&l.dir==='Más'&&l.ln===0.5))){
+        const q=100*(1/l.cx)/(1/l.cx+1/l.c);
+        cons.push({nivel:'PRUEBA',motivo:'CONTRARIO '+(l.fam==='golesL'?'gol del local':'córners')+' · contra '+l.sel+' @'+l.c,tipo:l.fam==='golesL'?'gol':'cor',fuerza:media-eq,fecha,hora,liga:ligaN,partido:home+' vs '+away,mercado:l.mercado,fam:l.fam,dir:l.dir==='Más'?'Menos':'Más',seleccion:l.selx,cuota:l.cx,
+          prob:+q.toFixed(1),equilibrio:+(100/l.cx).toFixed(1),Lc:Lc.h+'/'+Lc.n,Vc:Vc.h+'/'+Vc.n,L6:L6.h+'/6',V6:V6.h+'/6',L10:L10.h+'/'+L10.n,V10:V10.h+'/'+V10.n,factores:fac+'/'+facN,modelo:'s/m',puntaje:0,seccion:'Valor',url:e.url});
+      }
       if(nivel==='PRUEBA'&&l.c<1.30&&/^(cor|goles[LV])/.test(l.fam)) continue; // A17 (25/12)
       if(nivel==='TENDENCIA'&&est){ nivel='PRUEBA'; motivo='mercado en prueba ('+l.mercado+')'; }
       if(nivel==='TENDENCIA'&&masEvid&&!evidOk){ nivel='PRUEBA'; motivo='más evidencia'+(ligaEvid?' (liga)':''); }
@@ -140,10 +154,20 @@ window.__tendencias = async function(o){
     pas.sort((a,b)=>b.puntaje-a.puntaje);
     for(const nv of ['TENDENCIA','PRUEBA']){ const fams=new Set(); let c=0;
       for(const p of pas){ if(p.nivel!==nv) continue; const fb=p.fam.replace(/[LV]$/,''); if(c<2&&!fams.has(fb)){ cand.push(p); fams.add(fb); c++; } } }
+    // A21: una más por partido que cumpla la versión ajustada (si no salió ya)
+    const fr=p=>{const [a,b]=p.factores.split('/').map(Number); return a/b;};
+    const aj=pas.filter(p=>!cand.includes(p)&&((p.fam==='golesL'&&p.dir==='Menos'&&p.cuota>=1.30)||(/^goles[LV]$/.test(p.fam)&&p.dir==='Más'&&p.cuota>=1.30&&fr(p)<0.8)||(p.fam==='dc'&&p.dir==='1X')));
+    if(aj.length) extra.push(aj[0]);
+    // A22: un contrario por partido y tipo, el de la racha que más se aparta de la cuota
+    for(const tp of ['cor','gol']){ const x=cons.filter(c=>c.tipo===tp).sort((a,b)=>b.fuerza-a.fuerza)[0]; if(x) contra.push(x); }
   }catch(err){ log.push(e.name+': ERR '+err); } } }
   await Promise.all(Array.from({length:o.conc},wp));
+  // topes por corrida (en lista aparte: no quitan sitio a lo que ya salía)
+  const orden=(a,b)=>b.puntaje-a.puntaje||(b.fuerza||0)-(a.fuerza||0)||(a.partido<b.partido?-1:1);
+  for(const p of extra.sort(orden).slice(0,12)){ p.motivo='versión ajustada'+(p.motivo?' · '+p.motivo:''); p.nivel='PRUEBA'; cand.push(p); }
+  for(const [tp,mx] of [['cor',8],['gol',4]]) cand.push(...contra.filter(c=>c.tipo===tp).sort(orden).slice(0,mx));
   // A9/A10: goles de equipo, siempre a Pruebas (solo cambia la etiqueta, después de elegir)
-  for(const c of cand){ if(/^goles[LV]$/.test(c.fam)){ c.motivo='goles de equipo '+c.dir+(c.motivo?' · '+c.motivo:''); c.nivel='PRUEBA'; } }
+  for(const c of cand){ if(/^goles[LV]$/.test(c.fam)&&!c.tipo){ c.motivo='goles de equipo '+c.dir+(c.motivo?' · '+c.motivo:''); c.nivel='PRUEBA'; } }
   cand.sort((a,b)=>((a.nivel==='PRUEBA')-(b.nivel==='PRUEBA'))||(b.puntaje-a.puntaje));
   window.__tendJ=cand; window.__tendLog=log;
   const nT=cand.filter(c=>c.nivel==='TENDENCIA').length, nP=cand.length-nT;
