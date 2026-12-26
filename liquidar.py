@@ -333,6 +333,12 @@ def build_match(ev, summ, home, away):
             per["shots"][h][s] += 1
             if t.startswith("Attempt saved") or t.startswith("Goal!") or t.startswith("Penalty - Scored"): per["sot"][h][s] += 1
     m["tot"], m["per"] = tot, per
+    # ESPN escribe 0-0 cuando NO tiene la estadística (25/12/2026: dos picks de córners salieron "0 vs 7.5"). Eso no es un cero real.
+    hay = {x.get("name") for k in range(2) for x in teams[k]["st"]}
+    falta = {s for s in key if key[s] not in hay}
+    falta |= {s for s in ("corners", "shots", "fouls") if tot[s] == [0, 0]}
+    if "shots" in falta and "corners" in falta: falta |= set(key)
+    m["missing"] = falta
     # verificación: mitades suman el total
     for s in key:
         okk = all(per[s]["FH"][k] + per[s]["SH"][k] == tot[s][k] for k in range(2))
@@ -500,18 +506,24 @@ def eval_football(p):
         else: return None, "selección no interpretada"
         return ("Ganó" if cond else "Perdió"), f"marcador {s0}-{s1} (doble oportunidad)"
     if r["stat"] == "btts":
-        if ("tarjeta" in n or p["mercado"] == "Tarjetas") and {"yellow", "red"} & m.get("missing", set()): return None, "estadística no disponible en FotMob"
+        if ("tarjeta" in n or p["mercado"] == "Tarjetas") and {"yellow", "red"} & m.get("missing", set()): return None, "estadística no disponible (ni ESPN ni FotMob)"
         if "tarjeta" in n or p["mercado"] == "Tarjetas":
             ch = m["tot"]["yellow"][0] + m["tot"]["red"][0]; ca = m["tot"]["yellow"][1] + m["tot"]["red"][1]
             cond = (not (ch >= 2 and ca >= 2)) if re.search(r"no reciben", n) else (ch >= 1 and ca >= 1)
             return ("Ganó" if cond else "Perdió"), f"tarjetas {ch}-{ca}"
-        cond = T[0]["score"] >= 1 and T[1]["score"] >= 1
+        mi = r.get("per", "All")
+        if mi != "All" and not (m["ok"].get("goals") and all(len(x["ls"]) >= 2 for x in T)): return None, "marcador por mitad no verificable"
+        g = [x["score"] if mi == "All" else x["ls"][0 if mi == "FH" else 1] for x in T]
+        cond = g[0] >= 1 and g[1] >= 1
         if re.search(r"\bno\b", n) and "sí" not in p["seleccion"].lower(): cond = not cond
-        return ("Ganó" if cond else "Perdió"), f"marcador {T[0]['score']}-{T[1]['score']}"
+        return ("Ganó" if cond else "Perdió"), f"marcador {'' if mi == 'All' else '1T ' if mi == 'FH' else '2T '}{g[0]}-{g[1]}"
     if "line" not in r or "dir" not in r or r["stat"] == "?": return None, "selección no interpretada"
     if r["scope"] == "?": return None, "equipo de la selección no identificado"
     need = {"corners": ["corners"], "cards": ["yellow", "red"], "shots": ["shots"], "sot": ["sot"], "offsides": ["offsides"], "fouls": ["fouls"]}.get(r["stat"], [])
-    if any(x in m.get("missing", set()) for x in need): return None, "estadística no disponible en FotMob"
+    if f and any(x in m.get("missing", set()) for x in need):   # ESPN no la tiene: probar FotMob, y solo si el marcador es el mismo
+        m2 = eval_football_fm(p, home, away, d)[1]
+        if m2 and [x["score"] for x in m2["teams"]] == [x["score"] for x in T]: m = m2
+    if any(x in m.get("missing", set()) for x in need): return None, "estadística no disponible (ni ESPN ni FotMob)"
     v, txt_, ok = football_value(m, r)
     if v is None: return None, "selección no interpretada"
     if not ok: return None, "dato por mitad no verificable en ESPN"
@@ -716,10 +728,10 @@ def revisar(dias):
             dudosos += 1; log(f"  ? {p['id'].replace('-', '')} {p['fecha'][:10]} {viejo}: ese partido no está en ESPN; revisar con otra fuente"); continue
         try: res, info = eval_football(p)
         except Exception as e: res, info = None, f"error: {e}"
-        if res is None: dudosos += 1; log(f"  ? ...{p['id'][-6:]} {p['fecha'][:10]} {viejo}: {info}"); continue
+        if res is None: dudosos += 1; log(f"  ? {p['id'].replace('-', '')} {p['fecha'][:10]} {viejo}: {info}"); continue
         if res == viejo: igual += 1; continue
         cambia[p["id"].replace("-", "")] = (res, info + f" (corregido: antes {viejo}, \"{dr}\")")
-        log(f"  CAMBIA ...{p['id'][-6:]} {p['fecha'][:10]} {viejo} -> {res}")
+        log(f"  CAMBIA {p['id'].replace('-', '')} {p['fecha'][:10]} {viejo} -> {res}")
         if not DRY: notion("PATCH", f"pages/{p['id']}", {"properties": {"Resultado": {"select": {"name": res}}, "Dato real": {"rich_text": rt(cambia[p["id"].replace("-", "")][1])}}})
     log(f"REVISIÓN de {dias} días: {len(filas)} filas; iguales {igual}; cambian {len(cambia)}; dudosas {dudosos}" + (" · prueba, sin escribir" if DRY else ""))
     if not cambia: return
