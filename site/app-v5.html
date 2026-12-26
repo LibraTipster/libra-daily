@@ -640,7 +640,11 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .pru-c .tk-h{flex-wrap:wrap;row-gap:6px}
 .pru-c .tk-m small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mu)}
 .pru-adj{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--gsoft);font-size:13px;line-height:1.45}
-.pru-adj b{color:var(--gold2)}
+.pru-adj p{margin:0 0 3px}
+.pru-adj p b{color:var(--gold2)}
+.pru-adj small b.n{font-size:14.5px}
+.pru-adj small b.pos{color:var(--pos)}
+.pru-adj small b.neg{color:var(--neg)}
 .pru-adj small{display:block;margin-top:2px;font-size:12.5px;color:var(--mu)}
 .pru-g{padding:14px 16px 8px;font:700 17px/1.2 var(--title);letter-spacing:.01em}
 .pru-g b{display:inline-block;min-width:22px;margin-left:4px;padding:3px 7px;border-radius:99px;background:var(--s3);font-size:13px;text-align:center}
@@ -1249,6 +1253,8 @@ function pruModel(r){
   if(/tenis/i.test(sp)) return 'Tenis · favoritos';
   if(/e-?sports?/i.test(sp)) return 'E-sports · mapas';
   if(/^PRUEBA\s*·\s*COBERTURA/i.test(a)) return PRU_CTL;
+  const cn = /^PRUEBA\s*·\s*(?:TENDENCIA\s*·\s*)?CONTRARIO\s+(gol|c[oó]rner)/i.exec(a);
+  if(cn) return /^gol/i.test(cn[1]) ? 'Contrario · Gol del local' : 'Contrario · Córners';
   /* solo el escáner de verdad: "el escáner no lo propone" dentro de otro texto no cuenta */
   if(/ESC[AÁ]NER\s*(v\d|·\s*SOMBRA)/i.test(a) || /^(PRUEBA\s*·\s*)?ESC[AÁ]NER/i.test(a)) return 'Escáner de valor';
   const f = famOf(r.market, r.sport, r.sel);
@@ -1276,14 +1282,27 @@ const PRU_INFO = {
   'Tenis · favoritos': 'Favoritos claros: ganador, sets o hándicap de juegos.',
   'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
   'NBA · partido': 'Ganador, hándicap y totales de NBA.',
-  'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.'
+  'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.',
+  'Contrario · Córners': 'Cuando los dos equipos llegan con racha de córners, se mide el lado opuesto con su cuota real.',
+  'Contrario · Gol del local': 'Cuando el local llega con racha de marcar, se mide que no marque, con su cuota real.'
 };
-/* ajustes de cada modelo (Notion 01, A17–A20): el récord completo se queda a la vista y aparte se cuenta lo que va desde el ajuste */
-const PRU_ADJ_D = '2026-12-28', PRU_ADJ = {
-  'Córners': 'solo cuota 1.30 o más, y con el modelo de córners de acuerdo.',
-  'Goles de equipo · Más': 'cuota 1.30 o más, máximo 3 al día y con el goleador disponible.',
-  'Goles de equipo · Menos': 'solo cuota 1.30 o más; por debajo perdía.',
-  'Cobertura (control)': 'la probabilidad se pega más a la cuota, porque la anterior prometía de más.'
+/* Versión ajustada de cada modelo (Notion 01, A17–A22).
+   por: por qué falla · reg: qué cambia · ok(r): qué picks cumplen la versión ajustada. El récord completo se queda a la vista; la versión
+   ajustada muestra cómo le habría ido antes (orienta, no prueba nada) y lo que cuenta: lo jugado desde el 26/12, con la regla ya fijada.
+   Las mismas reglas están en version_ajustada() de cerebro.py: cambiar las dos a la vez. */
+const PRU_ADJ_D = '2026-12-26';
+const pruKey = function(x){ return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+function pruLocal(r){ const h = pruKey(String(r.match || '').split(' vs ')[0]); return !!h && pruKey(r.sel).indexOf(h.slice(0, 8)) >= 0; }
+function pruFac(r){ const m = /factores (\d+)\/(\d+)/.exec(r.arg || ''); return m && +m[2] ? m[1] / m[2] : null; }
+function pruGrande(r){ const l = pruKey(r.league);
+  return /champions league|europa|conference|\bucl\b|\buecl\b/.test(l) || /^(premier league( inglaterra)?|laliga( ea sports)?( espana)?|serie a( italia)?|bundesliga( alemania)?|ligue 1.*|primeira liga.*|liga portugal( betclic)?|eredivisie.*|belgian pro.*)$/.test(l); }
+const PRU_GOL = { por: 'en las ligas grandes y las copas de Europa la cuota ya está muy ajustada.', reg: 'solo ligas fuera de las grandes de Europa.', ok: function(r){ return !pruGrande(r); } };
+const PRU_ADJ = {
+  'Goles 1.22–1.29': PRU_GOL, 'Goles 1.30–1.55': PRU_GOL, 'Goles 1.56–2.00': PRU_GOL,
+  'Goles de equipo · Menos': { por: 'el visitante y las cuotas menores de 1.30.', reg: 'solo el equipo local y cuota 1.30 o más.', ok: function(r){ return pruLocal(r) && r.odds >= 1.30; } },
+  'Goles de equipo · Más': { por: 'elegía equipos en racha perfecta, y eso la cuota ya lo cobra.', reg: 'cuota 1.30 o más y sin racha perfecta (menos del 80 % de los factores).', ok: function(r){ const f = pruFac(r); return r.odds >= 1.30 && f != null && f < 0.8; } },
+  'Doble oportunidad': { por: 'el visitante y el «gana cualquiera», que pierde con cada empate.', reg: 'solo local o empate.', ok: function(r){ return /empate|\b1x\b/i.test(r.sel) && pruLocal(r); } },
+  'Córners': { por: 'la racha casi no dice nada de los córners del próximo partido.', reg: 'cuota 1.30 o más y con el modelo de córners de acuerdo.', ok: function(r){ return r.odds >= 1.30 && /CYT P_?aj/i.test(String(r.arg || '').replace(/\\/g, '')); } }
 };
 /* nombre de liga unificado para agrupar: "UEFA Champions League", "Champions League" y "Liga de Campeones" son la misma */
 /* ojo: "Championship" contiene "champions"; por eso se busca "champions league" o "liga de campeones" completos.
@@ -1336,7 +1355,8 @@ async function loadPru(force){
 function pruStatus(rows, s){
   const done = rows.filter(function(r){ return /Gan|Perd/.test(r.res); }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   const l10 = done.slice(0, 10).filter(function(r){ return /Perd/.test(r.res); }).length;
-  if(s.done >= PRU_N) return s.rate != null && s.be != null && s.rate >= s.be + 2 ? ['ok', 'Lista para graduar'] : ['no', 'No supera el equilibrio + 2'];
+  if(s.done >= PRU_N && s.rate != null && s.be != null && s.rate >= s.be + 2) return s.rate - s.be >= pruErrM(s) ? ['ok', 'Lista para graduar'] : ['rv', 'Va bien, falta muestra'];
+  if(s.done >= PRU_N) return ['no', 'No supera el equilibrio + 2'];
   if(l10 >= 4) return ['no', 'Revisar: ' + l10 + ' fallos en los primeros 10'];
   return [s.done ? 'rv' : 'wt', 'Midiendo · ' + s.done + ' de ' + PRU_N];
 }
@@ -1348,7 +1368,8 @@ const PRU_GR = [['up', 'Van ganando', 'ok'], ['dn', 'Van perdiendo', 'no'], ['mi
 function pruCard(name, rows){
   const s = tkStats(rows), ctl = name === PRU_CTL, st = ctl ? ['wt', 'Solo para comparar'] : pruStatus(rows, s), m = s.rate != null && s.be != null ? s.rate - s.be : null, er = pruErrM(s);
   const last = rows.filter(function(r){ return /Gan|Perd|Nulo/.test(r.res); }).sort(function(a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 15).reverse();
-  const ad = PRU_ADJ[name], as = ad ? tkStats(rows.filter(function(r){ return r.date >= PRU_ADJ_D; })) : null;
+  const ad = PRU_ADJ[name], av = ad ? rows.filter(ad.ok) : [], a0 = tkStats(av.filter(function(r){ return r.date < PRU_ADJ_D; })), a1 = tkStats(av.filter(function(r){ return r.date >= PRU_ADJ_D; }));
+  const rec = function(x){ return x.done ? '<b class="n">' + x.w + ' G · ' + x.l + ' P</b>' + (x.nu ? ' <b class="n ' + (x.u > 0.005 ? 'pos' : x.u < -0.005 ? 'neg' : '') + '">' + fmtU(x.u) + '</b>' : '') : 'sin resueltos'; };
   return '<section class="card pru-c"><div class="tk-h"><h3>' + esc(name) + '</h3><span class="tag ' + st[0] + '">' + esc(st[1]) + '</span></div>' +
     (PRU_INFO[name] ? '<p class="sub">' + esc(PRU_INFO[name]) + '</p>' : '') +
     '<div class="pbar" title="' + s.done + ' de ' + PRU_N + ' resueltos"><i style="width:' + Math.min(100, Math.round(100 * s.done / PRU_N)) + '%"></i></div>' +
@@ -1357,7 +1378,7 @@ function pruCard(name, rows){
     '<div><dt>Cuota media</dt><dd class="n">' + (s.avg ? s.avg.toFixed(2) : '—') + '<small>' + (s.be ? 'equilibrio ' + pc(s.be, 0) : '') + '</small></dd></div></dl>' +
     (m != null ? '<p class="tk-m ' + (m >= 0 ? 'pos' : 'neg') + '">' + (m >= 0 ? 'Por encima' : 'Por debajo') + ' del equilibrio: ' + sgn(m) + ' pts.' +
       (er == null ? '' : '<small>' + (Math.abs(m) < er ? 'Todavía puede ser suerte: margen de error ±' + er.toFixed(0) + ' pts.' : 'Supera el margen de error (±' + er.toFixed(0) + ' pts).') + '</small>') + '</p>' : '') +
-    (ad ? '<p class="pru-adj"><b>Ajuste del 25/12:</b> ' + esc(ad) + '<small>Desde el 28/12: ' + (as.done ? as.w + ' G · ' + as.l + ' P' + (as.nu ? ' · ' + fmtU(as.u) : '') : 'aún sin resueltos') + '</small></p>' : '') +
+    (ad ? '<div class="pru-adj"><p><b>Dónde falla:</b> ' + esc(ad.por) + '</p><p><b>Versión ajustada:</b> ' + esc(ad.reg) + '</p><small>Antes, con esa regla: ' + rec(a0) + '</small><small>Desde el 26/12: ' + rec(a1) + (a1.pend ? ' · ' + a1.pend + ' pend.' : '') + '</small></div>' : '') +
     (last.length ? '<div class="tk-dots" aria-label="Últimos ' + last.length + ' resueltos">' + last.map(function(r){ const c = /Gan/.test(r.res) ? 'w' : /Perd/.test(r.res) ? 'l' : 'v'; return '<i class="' + c + '" title="' + esc(dayShort(r.date) + ' · ' + r.sel + ' · ' + r.res + (r.odds ? ' @' + f2(r.odds) : '')) + '"></i>'; }).join('') + '<small>últimos ' + last.length + '</small></div>' : '') + '</section>';
 }
 function vPru(){
@@ -1371,7 +1392,7 @@ function vPru(){
   const models = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length || a.localeCompare(b, 'es'); });
   if(state.pMod !== 'all' && !by[state.pMod]) state.pMod = 'all';
   const tot = tkStats(all), ctlS = by[PRU_CTL] ? tkStats(by[PRU_CTL]) : null, own = tkStats(all.filter(function(r){ return r.model !== PRU_CTL; }));
-  let html = head + err + '<p class="note">Cada modelo se mide hasta ' + PRU_N + ' picks resueltos. Pasa a publicarse solo si acierta al menos 2 puntos por encima del equilibrio y se aprueba. Con 4 fallos en los primeros 10 se revisa qué factor falló.</p>' +
+  let html = head + err + '<p class="note">Cada modelo se mide hasta ' + PRU_N + ' picks resueltos. Pasa a publicarse solo si supera el equilibrio por 2 puntos o más, fuera del margen de error, y se aprueba. Con 4 fallos en los primeros 10 se revisa qué factor falló.</p>' +
     '<dl class="kpis k4"><div><dt>Picks en prueba</dt><dd class="n">' + tot.n + '<small>' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</small></dd></div>' +
     '<div><dt>Resueltos</dt><dd class="n">' + tot.done + '<small>' + tot.w + ' G · ' + tot.l + ' P</small></dd></div>' +
     '<div><dt>Unidades</dt><dd class="n ' + (own.u > 0.005 ? 'pos' : own.u < -0.005 ? 'neg' : '') + '">' + (own.nu ? fmtU(own.u) : '—') + '<small>' + (ctlS && ctlS.nu ? 'aparte, el control: ' + fmtU(ctlS.u) : 'a 1u por pick') + '</small></dd></div>' +
