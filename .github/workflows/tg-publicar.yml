@@ -18,7 +18,8 @@ jobs:
           from telethon.sync import TelegramClient
           from telethon.sessions import StringSession
           from telethon.tl.types import (MessageEntityBold, MessageEntityItalic, MessageEntityUnderline,
-              MessageEntityCustomEmoji, MessageEntityTextUrl, PeerChannel)
+              MessageEntityCustomEmoji, MessageEntityTextUrl, PeerChannel,
+              DocumentAttributeVideo, DocumentAttributeAnimated, DocumentAttributeFilename)
           from cryptography.fernet import Fernet
           from PIL import Image
           import numpy as np
@@ -147,7 +148,17 @@ jobs:
           stg = ent(STG)
           dest = job.get('destino', 'prueba')
           def dst(canal): return stg if dest == 'prueba' else ent(FREE if canal == 'free' else PREM)
-          def banner(chat_id, msg_id, to):
+          def banner(chat_id, msg_id, to, archivo=None):
+              # 25/12/2026: banners de Mavline guardados en assets/ (animados, 1576x584). Si algo falla, usa el mensaje de siempre.
+              if archivo:
+                  try:
+                      b = io.BytesIO(urllib.request.urlopen('https://raw.githubusercontent.com/LibraTipster/libra-daily/main/assets/' + archivo, timeout=60).read())
+                      b.name = 'mavline.mp4'
+                      c.send_file(to, b, mime_type='video/mp4', attributes=[DocumentAttributeVideo(duration=5, w=1576, h=584, supports_streaming=True),
+                                  DocumentAttributeAnimated(), DocumentAttributeFilename('mavline.mp4')])
+                      return
+                  except Exception as ex:
+                      print('aviso: banner nuevo no disponible, uso el anterior:', type(ex).__name__)
               m = c.get_messages(ent(chat_id), ids=msg_id); assert m and m.media, 'banner no encontrado'
               c.send_file(to, m.media)
           def foto(to, p, cap):
@@ -184,12 +195,12 @@ jobs:
               if p['tipo'] == 'texto':
                   t, e = parse(texto_caption(p)); c.send_message(to, t, formatting_entities=e, link_preview=False)
               elif p['canal'] == 'free' and p['tipo'] == 'apuesta':
-                  banner(FREE, job.get('banner_free_apuesta', 14048), to); foto(to, p, free_ticket_caption(p))
+                  banner(FREE, job.get('banner_free_apuesta', 14048), to, None if 'banner_free_apuesta' in job else 'tg-inversion.mp4'); foto(to, p, free_ticket_caption(p))
                   t, e = parse(free_apuesta_texto(p)); c.send_message(to, t, formatting_entities=e, link_preview=False)
               elif p['canal'] == 'free' or p['tipo'] == 'recomendacion':
-                  banner(FREE, job.get('banner_free_recom', 14051), to); foto(to, p, free_recom_caption(p))
+                  banner(FREE, job.get('banner_free_recom', 14051), to, None if 'banner_free_recom' in job else 'tg-recomendacion.mp4'); foto(to, p, free_recom_caption(p))
               else:
-                  banner(PREM, job.get('banner_premium', 6614), to); foto(to, p, prem_caption(p))
+                  banner(PREM, job.get('banner_premium', 6614), to, None if 'banner_premium' in job else 'tg-inversion-premium.mp4'); foto(to, p, prem_caption(p))
               print('publicado', i + 1, p['canal'], p['tipo'], '->', dest)
               if dest != 'prueba':
                   try: reg(p, i)
