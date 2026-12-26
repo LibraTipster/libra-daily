@@ -40,20 +40,20 @@ def fila(lbl, gan, tot):
 
 CSS = """@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:radial-gradient(600px 420px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(760px 520px at 50% 58%,rgba(24,170,98,.17),transparent 70%),radial-gradient(640px 360px at 92% 4%,rgba(231,199,102,.16),transparent 70%)}
+body{width:1080px;height:1080px;background:#0B0B0D;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(600px 420px at 8% 2%,rgba(250,204,21,.13),transparent 70%),radial-gradient(760px 520px at 50% 58%,rgba(24,170,98,.17),transparent 70%),radial-gradient(640px 360px at 92% 4%,rgba(250,204,21,.16),transparent 70%)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:20px 0 18px}
-.top{display:flex;align-items:center;gap:16px}.top img.l{width:56px}.top img.w{width:134px;border-radius:5px}
-.k{margin-top:10px;font-size:26px;letter-spacing:.26em;color:#E7C766;font-weight:800;text-transform:uppercase}
+.top{display:flex;align-items:center;gap:16px}.top img.l{height:58px}.top img.w{width:184px}
+.k{margin-top:10px;font-size:26px;letter-spacing:.26em;color:#FACC15;font-weight:800;text-transform:uppercase}
 .big{margin-top:0;display:flex;align-items:baseline;justify-content:center;line-height:.9}
 .big .a{font-size:210px;font-weight:900;letter-spacing:-.05em;background:linear-gradient(180deg,#7CF0B4,#18AA62 75%,#0E7A45);-webkit-background-clip:text;color:transparent}
 .big .b{font-size:120px;font-weight:900;letter-spacing:-.04em;color:rgba(124,240,180,.62);margin-left:4px}
 .t{margin-top:-4px;font-size:44px;font-weight:900;letter-spacing:.2em;color:#F2EEE3}
-.pill{margin-top:10px;padding:7px 38px;border-radius:999px;font-size:36px;font-weight:900;color:#fff;letter-spacing:.02em;background:linear-gradient(90deg,#C8201F,#E7943A 70%,#E7C766)}
+.pill{margin-top:10px;padding:7px 38px;border-radius:999px;font-size:36px;font-weight:900;color:#0B0B0D;letter-spacing:.02em;background:#FACC15}
 .dias{margin-top:26px;width:960px;display:flex;flex-direction:column;gap:14px}
 .dia{display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:18px;background:linear-gradient(180deg,#161B27,#10141D);border:1.5px solid #2A3347}
-.dia.per{border-color:rgba(231,199,102,.55);background:linear-gradient(180deg,rgba(231,199,102,.10),#10141D)}
-.dia .d{flex:none;width:170px;font-size:26px;font-weight:900;letter-spacing:.06em;color:#E7C766}
+.dia.per{border-color:rgba(250,204,21,.55);background:linear-gradient(180deg,rgba(250,204,21,.10),#10141D)}
+.dia .d{flex:none;width:170px;font-size:26px;font-weight:900;letter-spacing:.06em;color:#FACC15}
 .dia .cj{flex:1;display:flex;gap:7px;flex-wrap:wrap}
 .dia i{font-style:normal;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
 .dia i.ok{background:linear-gradient(180deg,#6FF0A8,#18AA62);color:#06150D;box-shadow:0 4px 10px rgba(24,170,98,.35)}
@@ -61,7 +61,7 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .dia .sc{flex:none;width:200px;text-align:right}
 .dia .sc b{display:block;font-size:42px;font-weight:900;line-height:1;color:#F2EEE3}
 .dia .sc b u{text-decoration:none;font-size:26px;color:#8FA0B8}
-.dia .pf{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:999px;background:#E7C766;color:#2A1D00;font-size:16px;font-weight:900;letter-spacing:.12em}
+.dia .pf{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:999px;background:#FACC15;color:#2A1D00;font-size:16px;font-weight:900;letter-spacing:.12em}
 .dia .nt{display:inline-block;margin-top:4px;font-size:17px;font-weight:700;color:#8FA0B8;letter-spacing:.06em}
 .sub{margin-top:24px;text-align:center;font-size:29px;font-weight:700;color:#F2EEE3;line-height:1.3}
 .sub b{color:#7CF0B4;font-weight:900}
@@ -118,7 +118,7 @@ def construir():
     g.render_cuadrada(pagina("Resultados · últimos 3 días · Premium", "Tickets reales · publicados antes de jugarse",
                              "Gracias por estar dentro", n_app), prem_img)
     g.render_cuadrada(pagina("Resultados del Premium · últimos 3 días", "Promo del mes · 1 mes $15 <s>$30</s>",
-                             "libratipster.online/premium", n_app), free_img)
+                             "mavline.club", n_app), free_img)
     prem_t, free_t = textos(n_app)
     return n_app, prem_img, prem_t, free_img, free_t
 
@@ -126,7 +126,7 @@ def construir():
 def enviar(chat, img, cap):
     with open(img, "rb") as f:
         data = f.read()
-    r = g.tg_call("sendPhoto", {"chat_id": chat, "caption": cap, "parse_mode": "HTML"}, {"photo": ("libra.png", "image/png", data)})
+    r = g.tg_call("sendPhoto", {"chat_id": chat, "caption": cap, "parse_mode": "HTML"}, {"photo": ("mavline.png", "image/png", data)})
     print(chat, "OK" if r.get("ok") else f"FALLO {r.get('error')}")
     if not r.get("ok"):
         raise SystemExit(1)

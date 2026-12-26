@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Libra Tipster: imagen diaria con un abreboca de los picks de mañana, enviada al canal de Telegram.
+"""Mavline: imagen diaria con un abreboca de los picks de mañana, enviada al canal de Telegram.
 
 Variables de entorno (secretos de GitHub):
   NOTION_TOKEN   clave de la integración de Notion (solo lectura)
@@ -182,7 +182,7 @@ def send_photo(png_path, caption):
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
     with open(png_path, "rb") as f:
         img = f.read()
-    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="libra.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img + b"\r\n")
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="mavline.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img + b"\r\n")
     parts.append(f"--{boundary}--\r\n".encode())
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPhoto", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
@@ -221,7 +221,7 @@ def main():
         print("DRY_RUN: no se envía a Telegram.")
         return
     url = os.environ.get("MEMBERS_URL", "").strip()
-    caption = "Los picks de mañana ya están listos 🔥\nEntra a tu área de miembros de LibraTips Premium para ver todos los picks, cuotas y análisis." + (f"\n👉 {url}" if url else "")
+    caption = "Los picks de mañana ya están listos 🔥\nEntra a tu área de miembros de Mavline Premium para ver todos los picks, cuotas y análisis." + (f"\n👉 {url}" if url else "")
     r = send_photo(out, caption)
     print("Telegram OK:", r.get("ok"))
     if r.get("ok"):

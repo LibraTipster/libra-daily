@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Libra Tipster: mensaje diario para el canal FREE con los picks que se GANARON HOY en la app Libra Picks.
+"""Mavline: mensaje diario para el canal FREE con los picks que se GANARON HOY en la app Mavline Picks.
 
-Arma una imagen (diseño oscuro y dorado de Libra) con los picks ganados del dia y la envia con el bot de
+Arma una imagen (diseño oscuro y amarillo de Mavline) con los picks ganados del dia y la envia con el bot de
 Telegram al canal Free, con un texto de venta (negritas y cursiva) que invita al Premium.
 Si ese dia no se gano ningun pick, no envia nada.
 
@@ -33,13 +33,13 @@ MAX_CARDS = 4
 TICKETS_DS = "fc8da454-4736-4e6e-a8a1-2b90a082fd7c"   # Notion: Tickets Libra (combinadas e inversiones publicadas)
 # Titular e intro por dia de la semana (lunes=0) para no repetir siempre el mismo mensaje.
 VARIANTES = [
-    ("🔥 ¡Arrancamos la semana en verde!", "Así se ve un lunes con Libra Picks."),
+    ("🔥 ¡Arrancamos la semana en verde!", "Así se ve un lunes con Mavline Picks."),
     ("💚 ¡Martes de picks en verde!", "Mira cómo quedó la jornada de hoy."),
     ("🏆 ¡Mitad de semana y seguimos sumando!", "Estos fueron los que cayeron hoy."),
     ("⚡ ¡Jueves con picks ganados!", "Así cerramos el día en la app."),
     ("🚀 ¡Viernes en verde!", "Antes del fin de semana, mira lo que se ganó hoy."),
     ("🔥 ¡Sábado de fútbol y picks ganados!", "Así se vivió la jornada en la app."),
-    ("🦁 ¡Domingo en verde!", "Cerramos el fin de semana así."),
+    ("💛 ¡Domingo en verde!", "Cerramos el fin de semana así."),
 ]
 # ----------------------------------------------------------------------------------------
 
@@ -47,27 +47,27 @@ ICONOS = sd.ICONOS
 
 TEMPLATE = """<!doctype html><html><head><meta charset=utf8><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(700px 420px at 50% 104%,rgba(24,170,98,.26),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.16),transparent 70%),radial-gradient(700px 440px at 50% 30%,rgba(231,199,102,.12),transparent 70%)}
+body{width:1080px;height:1080px;background:#0B0B0D;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(250,204,21,.13),transparent 70%),radial-gradient(700px 420px at 50% 104%,rgba(24,170,98,.26),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.16),transparent 70%),radial-gradient(700px 440px at 50% 30%,rgba(250,204,21,.12),transparent 70%)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 22px}
-.top{display:flex;align-items:center;justify-content:center;gap:16px}
-.top img.l{width:54px}.top img.w{width:128px;border-radius:5px}
+.top{display:flex;align-items:center;justify-content:center;gap:18px}
+.top img.l{height:56px}.top img.w{width:176px}
 .ticket{position:relative;width:900px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:22px 38px 0;box-shadow:0 26px 60px rgba(0,0,0,.55);margin-bottom:28px}
-.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#B3171C,#E23A2E 45%,#E7C766)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:#FACC15}
 .ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;background:radial-gradient(circle at 11px 17px,transparent 9px,#F4ECD8 10px) repeat-x;background-size:22px 17px}
-.th{display:flex;justify-content:space-between;font-size:18px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
+.th{display:flex;justify-content:space-between;font-size:18px;letter-spacing:.3em;font-weight:700;color:#7A5B00;text-transform:uppercase}
 .th b{color:#16130B}
 .big{display:flex;align-items:baseline;gap:14px;margin-top:4px}
 .big .n{font-size:86px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
 .big .t{font-size:32px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
-.big .t i{display:block;font-style:normal;font-size:18px;letter-spacing:.2em;color:#8A5A3A;font-weight:600;margin-top:4px}
+.big .t i{display:block;font-style:normal;font-size:18px;letter-spacing:.2em;color:#7A5B00;font-weight:600;margin-top:4px}
 .sep{position:relative;margin:10px -38px 2px;border-top:3px dashed #B9AD8A}
-.sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0C0E14}
+.sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0B0B0D}
 .sep::before{left:-14px}.sep::after{right:-14px}
 .row{display:flex;align-items:center;gap:18px;padding:8px 0;border-bottom:2px dotted #BDB296;position:relative}
 .mid{flex:1;min-width:0}
 .lg{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#7A7154;font-weight:700}
-.lg em{font-style:normal;color:#C0261D;margin-right:6px}
+.lg em{font-style:normal;color:#7A5B00;margin-right:6px}
 .lg u{text-decoration:none;color:#168A5B;font-weight:800}
 .mt{font-size:34px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
 .mt.long{font-size:28px;letter-spacing:-.025em}
@@ -82,11 +82,11 @@ body{width:1080px;height:1080px;background:#0C0E14;font-family:'Inter','Helvetic
 .stamp.live{color:#B9770E;border:3px dashed #C98A18;font-size:12.5px;letter-spacing:.12em;padding:4px 8px;transform:rotate(-4deg)}
 .sec{margin-top:6px;font-size:13px;letter-spacing:.28em;font-weight:800;color:#B9770E;text-transform:uppercase}
 .more{margin:8px 0 6px;padding:8px 12px;background:#16130B;border-radius:9px;text-align:center;font-size:24px;font-weight:600;color:#E9DFC2;letter-spacing:.01em}
-.more b{color:#E7C766;font-weight:800}
-.bar{margin:3px -2px 0;height:26px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
+.more b{color:#FACC15;font-weight:800}
+.bar{margin:3px -2px 0;height:26px;background:repeating-linear-gradient(90deg,#0B0B0D 0 3px,transparent 3px 7px,#0B0B0D 7px 8px,transparent 8px 13px,#0B0B0D 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #FACC15}
 .code{height:16px}
 .cta{width:912px;text-align:center}
-.cta .k{font-size:19px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
+.cta .k{font-size:19px;letter-spacing:.32em;color:#FACC15;text-transform:uppercase;font-weight:700}
 .cta .h{font-size:38px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
 .plans{margin-top:12px;display:flex;gap:14px;justify-content:center}
 .pl{flex:1;border:1.5px solid rgba(80,214,150,.55);border-radius:16px;padding:9px 8px 10px;background:linear-gradient(180deg,rgba(24,170,98,.30),rgba(24,170,98,.06))}
@@ -313,7 +313,7 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0, n_tickets=0
         top = " · ".join(s for s in (liga, hora) if s)
         if x.get("ticket"):
             top = "<u>TICKET PREMIUM</u>" + (" · " + top if top else "")
-        marca = "<em>★</em>" if x["fuego"] else ""
+        marca = "<em>🔥</em>" if x["fuego"] else ""
         cuota = f"<b>@ {x['cuota']:.2f}</b>" if x.get("cuota") else ""
         sello = "<span class='stamp live'>PENDIENTE</span>" if vivo else "<span class=stamp>GANÓ</span>"
         cls = "row small" if vivo else "row"
@@ -352,7 +352,7 @@ def render_html(shown, total, target, pend_shown=None, pend_total=0, n_tickets=0
         sub = "tickets del Premium y picks de la app"
     else:
         label = "pick ganado" if total == 1 else "picks ganados"
-        sub = "en la aplicación Libra Picks"
+        sub = "en la aplicación Mavline Picks"
     return (TEMPLATE.replace("{{LION}}", sd.b64("lion.png")).replace("{{WORD}}", sd.b64("word.png"))
             .replace("{{FECHA}}", fecha).replace("{{NUM}}", num).replace("{{LABEL}}", label).replace("{{SUB}}", sub)
             .replace("{{CARDS}}", "\n".join(rows)).replace("{{MORE}}", more).replace("{{PLANES}}", planes_html()))
@@ -388,7 +388,7 @@ def caption(total, target, variante=None, pend=0, n_tickets=0, t_total=0):
         contenido = "tickets, picks del día"
     else:
         n_txt = "1 pick" if total == 1 else f"{total} picks"
-        en_app = " dentro de la aplicación de Libra Picks"
+        en_app = " dentro de la aplicación de Mavline Picks"
         contenido = "picks del día"
     verbo = "cayó" if total == 1 else "cayeron"
     link = f'👉 <b><i><a href="{LINK_PREMIUM}">Entra al Premium aquí y aprovecha las promociones</a></i></b>'
@@ -409,7 +409,7 @@ def caption(total, target, variante=None, pend=0, n_tickets=0, t_total=0):
             f"{link}\n\n{LEGAL}")
     if variante == 1:  # LO QUE TE PERDISTE: urgencia suave
         return (
-            f"<b><i>Esto es lo que se ganó hoy en Libra Picks 👀</i></b>\n\n"
+            f"<b><i>Esto es lo que se ganó hoy en Mavline Picks 👀</i></b>\n\n"
             f"<i>{n_txt[0].upper() + n_txt[1:]} en verde{' dentro de la app' if not n_tickets else ''}. Los miembros del Premium los tuvieron con su análisis "
             f"completo, antes de que rodara el balón.</i>\n\n"
             f"📲 <b><i>La aplicación ya está lanzada</i></b> <i>y se consigue en el Premium.</i>\n\n"
@@ -420,8 +420,8 @@ def caption(total, target, variante=None, pend=0, n_tickets=0, t_total=0):
     solo = PLAN_DIA
     mes = planes.split("\n")[0]  # la linea del mes con su rebaja
     return (
-        f"<b><i>¿Quieres ver cómo se trabaja por dentro? 🦁</i></b>\n\n"
-        f"<i>Hoy {verbo} <b>{n_txt}</b>{' en la aplicación de Libra Picks' if not n_tickets else ''}. Entra al Premium y compruébalo tú mismo: "
+        f"<b><i>¿Quieres ver cómo se trabaja por dentro? 👀</i></b>\n\n"
+        f"<i>Hoy {verbo} <b>{n_txt}</b>{' en la aplicación de Mavline Picks' if not n_tickets else ''}. Entra al Premium y compruébalo tú mismo: "
         f"{contenido}, análisis y resultados.</i>\n\n"
         f"📲 <b><i>La aplicación ya está lanzada.</i></b>\n\n"
         f"{vivo}"
@@ -562,7 +562,7 @@ def main():
     else:
         envios = [cap]
     for texto in envios:
-        r = tg_call("sendPhoto", {"chat_id": chat, "caption": texto, "parse_mode": "HTML"}, {"photo": ("libra.png", "image/png", img)})
+        r = tg_call("sendPhoto", {"chat_id": chat, "caption": texto, "parse_mode": "HTML"}, {"photo": ("mavline.png", "image/png", img)})
         print(f"Telegram ({destino}):", "OK" if r.get("ok") else f"FALLO {r.get('error')}")
         if not r.get("ok"):
             raise SystemExit(1)

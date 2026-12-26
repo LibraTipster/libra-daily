@@ -6,23 +6,23 @@ sd = g.sd
 PAGE = r'''<!doctype html><html><head><meta charset=utf8><style>
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1440px;background:#0C0E14;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
-.bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(214,40,31,.20),transparent 70%),radial-gradient(760px 480px at 50% 104%,rgba(24,170,98,.30),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.18),transparent 70%)}
+body{width:1080px;height:1440px;background:#0B0B0D;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#F2EEE3;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(560px 400px at 8% 2%,rgba(250,204,21,.13),transparent 70%),radial-gradient(760px 480px at 50% 104%,rgba(24,170,98,.30),transparent 70%),radial-gradient(640px 420px at 96% 96%,rgba(24,170,98,.18),transparent 70%)}
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0 20px}
 .top{display:flex;align-items:center;justify-content:center;gap:16px}
-.top img.l{width:54px}.top img.w{width:128px;border-radius:5px}
+.top img.l{height:58px}.top img.w{width:184px}
 .ticket{position:relative;width:960px;background:#F4ECD8;color:#16130B;border-radius:14px 14px 0 0;padding:20px 36px 0;box-shadow:0 26px 60px rgba(0,0,0,.55);margin-bottom:26px}
-.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#B3171C,#E23A2E 45%,#E7C766)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:14px 14px 0 0;background:#FACC15}
 .ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:17px;background:radial-gradient(circle at 11px 17px,transparent 9px,#F4ECD8 10px) repeat-x;background-size:22px 17px}
-.th{display:flex;justify-content:space-between;font-size:17px;letter-spacing:.3em;font-weight:700;color:#B3171C;text-transform:uppercase}
+.th{display:flex;justify-content:space-between;font-size:17px;letter-spacing:.3em;font-weight:700;color:#7A5B00;text-transform:uppercase}
 .th b{color:#16130B}
 .big{display:flex;align-items:baseline;gap:16px;margin-top:2px}
 .big .n{font-size:84px;font-weight:900;letter-spacing:-.05em;line-height:.95;color:#16130B}
 .big .t{font-size:34px;white-space:nowrap;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
-.big .t i{display:block;font-style:normal;font-size:17px;letter-spacing:.18em;color:#8A5A3A;font-weight:700;margin-top:4px}
+.big .t i{display:block;font-style:normal;font-size:17px;letter-spacing:.18em;color:#7A5B00;font-weight:700;margin-top:4px}
 .rec{margin:8px 0 4px;display:inline-block;background:#168A5B;color:#fff;font-weight:800;font-size:19px;letter-spacing:.12em;padding:5px 14px;border-radius:999px;text-transform:uppercase}
 .sep{position:relative;margin:8px -36px 0;border-top:3px dashed #B9AD8A}
-.sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0C0E14}
+.sep::before,.sep::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#0B0B0D}
 .sep::before{left:-14px}.sep::after{right:-14px}
 .day{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:4px 10px;background:#E6DCC0;border-radius:6px;font-size:16px;letter-spacing:.24em;font-weight:800;color:#5A4C28}
 .day b{color:#168A5B;letter-spacing:.1em;font-size:17px}
@@ -34,10 +34,10 @@ body{width:1080px;height:1440px;background:#0C0E14;font-family:'Inter','Helvetic
 .pr{flex:none;display:flex;align-items:center;gap:14px}
 .pr b{font-size:28px;font-weight:800;color:#16130B}
 .stamp{font-size:19px;font-weight:900;letter-spacing:.14em;color:#168A5B;border:3px solid #168A5B;border-radius:8px;padding:3px 9px 3px 11px;transform:rotate(-6deg);opacity:.92}
-.bar{margin:8px -2px 0;height:24px;background:repeating-linear-gradient(90deg,#2B1411 0 3px,transparent 3px 7px,#2B1411 7px 8px,transparent 8px 13px,#2B1411 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #B3171C}
+.bar{margin:8px -2px 0;height:24px;background:repeating-linear-gradient(90deg,#0B0B0D 0 3px,transparent 3px 7px,#0B0B0D 7px 8px,transparent 8px 13px,#0B0B0D 13px 17px,transparent 17px 19px);opacity:.9;border-bottom:4px solid #FACC15}
 .code{height:14px}
 .cta{width:960px;text-align:center}
-.cta .k{font-size:19px;letter-spacing:.32em;color:#E7C766;text-transform:uppercase;font-weight:700}
+.cta .k{font-size:19px;letter-spacing:.32em;color:#FACC15;text-transform:uppercase;font-weight:700}
 .cta .h{font-size:40px;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.05}
 .cta .h span{color:#7CF0B4}
 .box{margin:12px auto 0;width:880px;border:1.5px solid rgba(80,214,150,.6);border-radius:18px;padding:12px 10px;background:linear-gradient(180deg,rgba(24,170,98,.34),rgba(24,170,98,.08))}
@@ -50,7 +50,7 @@ body{width:1080px;height:1440px;background:#0C0E14;font-family:'Inter','Helvetic
 <div class=top><img class=l src="data:image/png;base64,{{LION}}"><img class=w src="data:image/png;base64,{{WORD}}"></div>
 <div class=ticket>
  <div class=th><span>Canal gratis · resultados reales</span><b>LUN 30 NOV – JUE 3 DIC</b></div>
- <div class=big><div class=n>8</div><div class=t>Tickets ganados<i>LIBRATIPSTER · SIN PAGAR NADA</i></div></div>
+ <div class=big><div class=n>8</div><div class=t>Tickets ganados<i>MAVLINE · SIN PAGAR NADA</i></div></div>
  <div class=rec>8 de 9 tickets del canal ganados</div>
  <div class=sep></div>
 <div class=day><span>LUNES 30 NOV</span><b>1 de 2 ✓</b></div>
@@ -68,7 +68,7 @@ body{width:1080px;height:1440px;background:#0C0E14;font-family:'Inter','Helvetic
  <div class=bar></div><div class=code></div>
 </div>
 <div class=cta><div class=k>Un canal ganador · 100 % gratis</div><div class=h>Entra hoy y <span>cobra con nosotros</span></div>
- <div class=box><small>Canal de Telegram</small><b>LIBRATIPSTER</b><em>Más de 1.900 personas ya están dentro</em></div>
+ <div class=box><small>Canal de Telegram</small><b>MAVLINE</b><em>Más de 1.900 personas ya están dentro</em></div>
  <div class=foot>Apuesta con responsabilidad · +18</div></div>
 </div></body></html>'''
 page = PAGE.replace("{{LION}}", sd.b64("lion.png")).replace("{{WORD}}", sd.b64("word.png"))
@@ -96,7 +96,7 @@ print("Imagen:", out, "| texto:", len(html.unescape(cap)), "caracteres")
 assert len(html.unescape(cap)) <= 1024
 with open(out, "rb") as f:
     img = f.read()
-r = g.tg_call("sendPhoto", {"chat_id": g.PRUEBA_CHAT, "caption": cap, "parse_mode": "HTML"}, {"photo": ("libra.png", "image/png", img)})
+r = g.tg_call("sendPhoto", {"chat_id": g.PRUEBA_CHAT, "caption": cap, "parse_mode": "HTML"}, {"photo": ("mavline.png", "image/png", img)})
 print("Telegram (canal de trabajo):", "OK" if r.get("ok") else f"FALLO {r.get('error')}")
 if not r.get("ok"):
     raise SystemExit(1)
