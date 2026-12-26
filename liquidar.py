@@ -66,7 +66,7 @@ def rt(s):
 
 # ---------------------------------------------------------------- utilidades de nombres
 _TR = str.maketrans({"ø": "o", "æ": "ae", "ð": "d", "þ": "th", "ł": "l", "đ": "d", "ß": "ss", "œ": "oe"})
-ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "kobenhavn", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
+ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "kobenhavn", "copenhague": "kobenhavn", "internazionale": "inter", "munchen": "munich", "koln": "cologne", "psg": "paris saint germain",
          "man": "manchester", "utd": "united", "sporting cp": "sporting", "malmo ff": "malmo", "gothenburg": "goteborg",
          "spurs": "tottenham", "wolves": "wolverhampton", "sheffield utd": "sheffield united",
          "belgica": "belgium", "italia": "italy", "paises bajos": "netherlands", "holanda": "netherlands", "alemania": "germany",
@@ -229,10 +229,12 @@ def find_event(home, away, d, hora=""):
     for off in (0, 1, -1):
         evs += scoreboard(d + dt.timedelta(days=off))
     exp = None
-    mh = re.match(r"\s*(\d{1,2}):(\d{2})", hora or "")
-    if mh:
-        exp = dt.datetime.combine(d, dt.time(int(mh.group(1)), int(mh.group(2))), tzinfo=dt.timezone.utc) + dt.timedelta(hours=5)
-    best, anchor = None, []
+    mh = re.match(r"\s*(\d{1,2}):(\d{2})\s*([ap]?)", (hora or "").lower())
+    if mh and int(mh.group(1)) < 24:
+        hh = int(mh.group(1))
+        if mh.group(3): hh = hh % 12 + (12 if mh.group(3) == "p" else 0)   # "3:00PM" son las 15:00 (filas de inicios de noviembre)
+        exp = dt.datetime.combine(d, dt.time(hh, int(mh.group(2))), tzinfo=dt.timezone.utc) + dt.timedelta(hours=5)
+    best, anchor, otra = None, [], []
     for e in evs:
         names = ev_names(e)
         if len(names) != 2: continue
@@ -240,7 +242,10 @@ def find_event(home, away, d, hora=""):
         if exp is not None:
             try: gap = abs((dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")) - exp).total_seconds())
             except Exception: gap = None
-            if gap is None or gap > 3 * 3600: continue
+            if gap is None or gap > 3 * 3600:
+                dr_, iv_ = min(sim(home, names[0]), sim(away, names[1])), min(sim(home, names[1]), sim(away, names[0]))
+                if max(dr_, iv_) >= 0.8: otra.append((max(dr_, iv_), e, iv_ > dr_))
+                continue
         s_direct = min(sim(home, names[0]), sim(away, names[1]))
         s_swap = min(sim(home, names[1]), sim(away, names[0]))
         s = max(s_direct, s_swap)
@@ -255,6 +260,7 @@ def find_event(home, away, d, hora=""):
     if len(anchor) == 1:
         log("  (ancla) usada")
         return (0.85, anchor[0][0], anchor[0][1])
+    if len(otra) == 1: return otra[0]   # los dos equipos casi idénticos, a otra hora o un día al lado: mismo partido
     return None
 
 
