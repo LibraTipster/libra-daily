@@ -2210,11 +2210,11 @@
   },
   "Córners": {
    "n": 157,
-   "g": 96,
-   "p": 61,
-   "tasa": 61.1,
+   "g": 98,
+   "p": 59,
+   "tasa": 62.4,
    "equilibrio": 75.9,
-   "unidades": -30.91,
+   "unidades": -28.05,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
