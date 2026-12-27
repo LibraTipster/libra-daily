@@ -2101,12 +2101,12 @@
    "estado": "no supera"
   },
   "Goles 1.22–1.29": {
-   "n": 125,
-   "g": 101,
+   "n": 126,
+   "g": 102,
    "p": 24,
-   "tasa": 80.8,
+   "tasa": 81.0,
    "equilibrio": 80.2,
-   "unidades": 0.91,
+   "unidades": 1.14,
    "estado": "no supera"
   },
   "Escáner de valor": {
@@ -2127,6 +2127,15 @@
    "unidades": -0.38,
    "estado": "no supera"
   },
+  "E-sports · mapas": {
+   "n": 17,
+   "g": 9,
+   "p": 8,
+   "tasa": 52.9,
+   "equilibrio": 55.3,
+   "unidades": -0.61,
+   "estado": "midiendo 17/30"
+  },
   "Remates": {
    "n": 2,
    "g": 1,
@@ -2135,15 +2144,6 @@
    "equilibrio": 72.2,
    "unidades": -0.65,
    "estado": "midiendo 2/30"
-  },
-  "E-sports · mapas": {
-   "n": 16,
-   "g": 8,
-   "p": 8,
-   "tasa": 50.0,
-   "equilibrio": 54.8,
-   "unidades": -1.21,
-   "estado": "midiendo 16/30"
   },
   "NBA · jugador": {
    "n": 46,
@@ -2173,12 +2173,12 @@
    "estado": "midiendo 3/30"
   },
   "Doble oportunidad": {
-   "n": 126,
-   "g": 94,
-   "p": 32,
-   "tasa": 74.6,
-   "equilibrio": 76.8,
-   "unidades": -4.5,
+   "n": 128,
+   "g": 95,
+   "p": 33,
+   "tasa": 74.2,
+   "equilibrio": 76.7,
+   "unidades": -5.21,
    "estado": "no supera"
   },
   "Goles 1.56–2.00": {
@@ -2236,12 +2236,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 441,
-   "g": 270,
-   "p": 171,
-   "tasa": 61.2,
-   "equilibrio": 69.4,
-   "unidades": -53.87,
+   "n": 445,
+   "g": 273,
+   "p": 172,
+   "tasa": 61.3,
+   "equilibrio": 69.3,
+   "unidades": -53.35,
    "estado": "grupo de control"
   }
  },
