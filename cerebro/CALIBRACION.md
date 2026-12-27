@@ -1,4 +1,4 @@
-# Calibración real (actualizada 2026-12-26, hora de Lima)
+# Calibración real (actualizada 2026-12-27, hora de Lima)
 
 Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con 76.2% prometido (brecha -3.2). Dinero (2079 con cuota): cuota media 1.31, equilibrio 76.9%, yield -5.8% (-117.9 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
@@ -198,14 +198,14 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 162 | 118-44 | 73% | 79% | -6 | +1.0 | TOPE | 1.34 | 75% | -2.5% (-3.6u) | PIERDE |
-| Goles · Más | 96 | 66-30 | 69% | 78% | -9 | +1.0 | TOPE | 1.32 | 76% | -10.1% (-9.3u) | PIERDE |
-| Corners · Más | 68 | 51-17 | 75% | 76% | -1 | +2.0 | OK | 1.30 | 77% | -2.9% (-2.0u) | PIERDE |
-| Corners · Menos | 50 | 31-19 | 62% | 76% | -14 | +1.3 | TOPE | 1.30 | 77% | -19.8% (-9.9u) | PIERDE |
-| Doble oportunidad · Otro | 41 | 28-13 | 68% | 75% | -7 |  | TOPE | 1.29 | 78% | -12.6% (-5.2u) | PIERDE |
+| Goles · Menos | 140 | 103-37 | 74% | 79% | -6 | +1.0 | OK | 1.34 | 75% | -1.3% (-1.6u) | PIERDE |
+| Goles · Más | 76 | 51-25 | 67% | 79% | -12 | +0.9 | TOPE | 1.33 | 75% | -12.4% (-8.9u) | PIERDE |
+| Corners · Más | 44 | 32-12 | 73% | 76% | -3 | +2.2 | OK | 1.28 | 78% | -6.9% (-3.0u) | PIERDE |
+| Corners · Menos | 36 | 23-13 | 64% | 76% | -12 | +1.4 | TOPE | 1.28 | 78% | -18.3% (-6.6u) | PIERDE |
+| Doble oportunidad · Otro | 34 | 24-10 | 71% | 75% | -5 |  | OK | 1.28 | 78% | -9.6% (-3.3u) | PIERDE |
 | Tarjetas · Más | 16 | 10-6 | 62% | 75% | -13 | +0.9 | BLOQUEADA | 1.29 | 78% | -18.9% (-3.0u) | muestra chica |
-| Otro · Otro | 14 | 11-3 | 79% | 76% | +3 |  | muestra chica | 1.27 | 79% | -0.8% (-0.1u) | muestra chica |
-| Tiros · Menos | 10 | 8-2 | 80% | 74% | +6 | +0.6 | muestra chica | 1.33 | 75% | +5.3% (+0.5u) | muestra chica |
+| Otro · Otro | 11 | 8-3 | 73% | 76% | -3 |  | muestra chica | 1.26 | 79% | -8.4% (-0.9u) | muestra chica |
+| Tiros · Menos | 9 | 7-2 | 78% | 74% | +4 | +0.2 | muestra chica | 1.34 | 75% | +2.6% (+0.2u) | muestra chica |
 
 ## 8. Modelos en prueba (acumulado)
 
@@ -213,18 +213,18 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 
 | Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Versión ajustada, antes | Versión ajustada, desde el ajuste | Últimos 7 días | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles 1.22–1.29 | 119 | 97-22 | 82% | 80% | ±6 | +1.9 | +1.6% | 65-13 (+2.9u) | 14-2 (+1.5u) | 49-10 (+2.0u) | no supera |
-| Tarjetas | 86 | 65-21 | 76% | 75% | ±8 | +1.0 | +1.2% | — | — | 31-13 (-3.2u) | no supera |
-| Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 7-1 (+1.9u) | midiendo 15/30 |
-| Remates | 1 | 1-0 | 100% | 74% | — | +0.4 | +35.0% | — | — | 1-0 (+0.4u) | midiendo 1/30 |
-| Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | 3-3 (-1.3u) | no supera |
-| NBA · jugador | 45 | 24-21 | 53% | 54% | ±12 | -0.5 | -1.2% | — | — | 10-9 (-0.5u) | no supera |
-| E-sports · mapas | 16 | 8-8 | 50% | 55% | ±21 | -1.2 | -7.6% | — | — | 1-2 (-1.1u) | midiendo 16/30 |
-| NBA · partido | 62 | 32-30 | 52% | 53% | ±10 | -1.8 | -2.9% | — | — | 13-10 (+1.5u) | no supera |
-| Goles 1.56–2.00 | 51 | 29-22 | 57% | 60% | ±11 | -1.9 | -3.7% | 24-12 (+4.7u) | 1-6 (-5.4u) | 14-12 (-1.6u) | no supera |
-| Doble oportunidad | 122 | 91-31 | 75% | 77% | ±6 | -4.4 | -3.6% | 12-0 (+3.0u) | 0-2 (-2.0u) | 37-17 (-5.9u) | no supera |
-| Goles 1.30–1.55 | 125 | 86-39 | 69% | 72% | ±7 | -6.3 | -5.0% | 70-28 (-1.6u) | 2-2 (-1.1u) | 43-17 (-0.7u) | no supera |
-| Goles de equipo · Menos | 315 | 221-94 | 70% | 74% | ±4 | -13.1 | -4.2% | 97-33 (+10.6u) | 5-3 (-1.0u) | 104-45 (-8.7u) | no supera |
-| Córners | 171 | 110-61 | 64% | 76% | ±6 | -26.6 | -15.5% | — | — | 56-22 (-5.4u) | PIERDE (fuera del error) |
-| Goles de equipo · Más | 210 | 132-78 | 63% | 73% | ±5 | -29.6 | -14.1% | 49-17 (+2.7u) | 4-2 (-0.1u) | 57-33 (-11.4u) | PIERDE (fuera del error) |
-| Cobertura (control) | 419 | 256-163 | 61% | 70% | ±4 | -53.8 | -12.8% | — | — | 141-83 (-32.6u) | grupo de control |
+| Goles 1.22–1.29 | 119 | 97-22 | 82% | 80% | ±6 | +1.9 | +1.6% | 65-13 (+2.9u) | 14-2 (+1.5u) | 31-6 (+1.7u) | no supera |
+| Tarjetas | 86 | 65-21 | 76% | 75% | ±8 | +1.0 | +1.2% | — | — | 18-5 (+0.6u) | no supera |
+| Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 2-1 (-0.4u) | midiendo 15/30 |
+| Remates | 1 | 1-0 | 100% | 74% | — | +0.4 | +35.0% | — | — | — | midiendo 1/30 |
+| Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | 2-1 (+0.4u) | no supera |
+| NBA · jugador | 45 | 24-21 | 53% | 54% | ±12 | -0.5 | -1.2% | — | — | 8-9 (-2.2u) | no supera |
+| E-sports · mapas | 16 | 8-8 | 50% | 55% | ±21 | -1.2 | -7.6% | — | — | 0-1 (-1.0u) | midiendo 16/30 |
+| NBA · partido | 62 | 32-30 | 52% | 53% | ±10 | -1.8 | -2.9% | — | — | 10-9 (-0.2u) | no supera |
+| Goles 1.56–2.00 | 51 | 29-22 | 57% | 60% | ±11 | -1.9 | -3.7% | 24-12 (+4.7u) | 1-6 (-5.4u) | 9-8 (-1.4u) | no supera |
+| Doble oportunidad | 122 | 91-31 | 75% | 77% | ±6 | -4.4 | -3.6% | 12-0 (+3.0u) | 0-2 (-2.0u) | 22-11 (-4.5u) | no supera |
+| Goles 1.30–1.55 | 125 | 86-39 | 69% | 72% | ±7 | -6.3 | -5.0% | 70-28 (-1.6u) | 2-2 (-1.1u) | 26-10 (-0.2u) | no supera |
+| Goles de equipo · Menos | 315 | 221-94 | 70% | 74% | ±4 | -13.1 | -4.2% | 97-33 (+10.6u) | 5-3 (-1.0u) | 65-28 (-6.0u) | no supera |
+| Córners | 171 | 110-61 | 64% | 76% | ±6 | -26.6 | -15.5% | — | — | 33-11 (-1.2u) | PIERDE (fuera del error) |
+| Goles de equipo · Más | 210 | 132-78 | 63% | 73% | ±5 | -29.6 | -14.1% | 49-17 (+2.7u) | 4-2 (-0.1u) | 29-19 (-7.0u) | PIERDE (fuera del error) |
+| Cobertura (control) | 419 | 256-163 | 61% | 70% | ±4 | -53.8 | -12.8% | — | — | 129-76 (-31.7u) | grupo de control |
