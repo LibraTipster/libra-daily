@@ -1,6 +1,6 @@
 # Calibración real (actualizada 2026-12-27, hora de Lima)
 
-Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con 76.2% prometido (brecha -3.2). Dinero (2079 con cuota): cuota media 1.31, equilibrio 76.9%, yield -5.8% (-117.9 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
+Todos los picks publicados y resueltos (sin nulos): 2168, acierto real 72.9% con 76.2% prometido (brecha -3.2). Dinero (2080 con cuota): cuota media 1.31, equilibrio 76.9%, yield -5.8% (-117.5 u). Holgura media = cuánto sobró el dato real respecto de la línea del lado elegido (positiva: el pick cayó holgado; cerca de 0: los resultados se pegan a la línea).
 
 ## Cómo se usa (obligatorio para las tareas de análisis)
 1. Antes de proponer un pick, buscar su celda (mercado + dirección, y su liga) en las tablas de abajo.
@@ -13,7 +13,7 @@ Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 506 | 379-127 | 75% | 77% | -3 | +0.9 | OK | 1.31 | 77% | -3.2% (-14.8u) | PIERDE |
+| Goles · Menos | 507 | 380-127 | 75% | 77% | -3 | +0.9 | OK | 1.31 | 77% | -3.1% (-14.4u) | PIERDE |
 | Goles · Más | 421 | 320-101 | 76% | 77% | -1 | +1.0 | OK | 1.30 | 77% | -3.0% (-11.7u) | PIERDE |
 | Corners · Más | 287 | 203-84 | 71% | 76% | -5 | +2.1 | OK | 1.32 | 76% | -7.4% (-20.2u) | PIERDE |
 | Corners · Menos | 197 | 135-62 | 69% | 76% | -7 | +1.7 | TOPE | 1.31 | 77% | -10.7% (-20.7u) | PIERDE |
@@ -47,7 +47,7 @@ Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con
 | Goles · Menos 1.5 | 21 | 15-6 | 71% | 76% | -4 | +0.3 | OK | 1.33 | 75% | -4.7% (-1.0u) | muestra chica |
 | Goles · Menos 2.5 | 115 | 90-25 | 78% | 77% | +1 | +0.6 | OK | 1.28 | 78% | -0.6% (-0.7u) | PIERDE |
 | Goles · Menos 3.5 | 124 | 93-31 | 75% | 77% | -2 | +1.1 | OK | 1.36 | 74% | -0.2% (-0.2u) | PIERDE |
-| Goles · Menos 4.5 | 126 | 100-26 | 79% | 78% | +2 | +1.0 | OK | 1.30 | 77% | +0.8% (+0.9u) | GANA |
+| Goles · Menos 4.5 | 127 | 101-26 | 80% | 78% | +2 | +1.1 | OK | 1.30 | 77% | +1.1% (+1.3u) | GANA |
 | Goles · Menos 5.5 | 15 | 10-5 | 67% | 78% | -11 | +1.7 | BLOQUEADA | 1.27 | 79% | -15.7% (-2.4u) | muestra chica |
 | Goles · Más 0.5 | 165 | 134-31 | 81% | 76% | +5 | +0.9 | OK | 1.28 | 78% | +3.4% (+5.5u) | GANA |
 | Goles · Más 1.5 | 132 | 100-32 | 76% | 77% | -2 | +0.9 | OK | 1.29 | 78% | -4.5% (-5.2u) | PIERDE |
@@ -64,7 +64,7 @@ Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Total · Menos | 403 | 310-93 | 77% | 77% | -0 | +0.9 | OK | 1.31 | 77% | -0.8% (-3.1u) | PIERDE |
+| Goles · Total · Menos | 404 | 311-93 | 77% | 77% | -0 | +0.9 | OK | 1.31 | 77% | -0.7% (-2.7u) | PIERDE |
 | Goles · Total · Más | 355 | 278-77 | 78% | 76% | +2 | +1.0 | OK | 1.30 | 77% | +0.4% (+1.2u) | GANA |
 | Corners · Total · Más | 217 | 155-62 | 71% | 75% | -4 | +2.3 | OK | 1.31 | 77% | -6.2% (-12.8u) | PIERDE |
 | Corners · Total · Menos | 177 | 120-57 | 68% | 75% | -8 | +1.7 | TOPE | 1.31 | 77% | -11.9% (-20.7u) | PIERDE |
@@ -169,13 +169,13 @@ Todos los picks publicados y resueltos (sin nulos): 2167, acierto real 72.9% con
 | prometida 72-74.9 | 789 | 577-212 | 73% | 74% | -0 | +1.3 | OK | 1.32 | 76% | -4.5% (-32.8u) | PIERDE |
 | prometida 75-77.9 | 732 | 533-199 | 73% | 76% | -3 | +1.5 | OK | 1.29 | 78% | -6.7% (-47.6u) | PIERDE |
 | prometida 78-79.9 | 318 | 230-88 | 72% | 79% | -6 | +1.1 | TOPE | 1.26 | 79% | -9.1% (-28.0u) | PIERDE |
-| prometida 80+ | 283 | 218-65 | 77% | 82% | -5 | +1.3 | OK | 1.29 | 78% | -2.4% (-6.1u) | PIERDE |
+| prometida 80+ | 284 | 219-65 | 77% | 82% | -5 | +1.3 | OK | 1.29 | 78% | -2.2% (-5.7u) | PIERDE |
 
 ## 6. Sección
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Normal | 2058 | 1518-540 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.7% (-112.2u) | PIERDE |
+| Normal | 2059 | 1519-540 | 74% | 76% | -3 | +1.3 | OK | 1.29 | 78% | -5.7% (-111.8u) | PIERDE |
 | Valor | 109 | 62-47 | 57% | 72% | -15 | +0.5 | BLOQUEADA | 1.59 | 63% | -10.4% (-5.7u) | PIERDE |
 
 ## 6b. Dinero por rango de cuota (yield = ganancia neta / lo apostado; Normal 1u, Valor 0.5u)
@@ -185,7 +185,7 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Normal · cuota 1.22-1.29 | 1175 | 882-293 | 75% | 77% | -2 | +1.4 | OK | 1.25 | 80% | -6.0% (-70.8u) | PIERDE |
-| Normal · cuota 1.30-1.39 | 699 | 493-206 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -6.1% (-42.9u) | PIERDE |
+| Normal · cuota 1.30-1.39 | 700 | 494-206 | 71% | 76% | -5 | +1.4 | OK | 1.33 | 75% | -6.1% (-42.5u) | PIERDE |
 | Normal · cuota 1.40-1.49 | 81 | 62-19 | 77% | 74% | +2 | +1.1 | OK | 1.43 | 70% | +9.2% (+7.4u) | GANA |
 | Normal · cuota 1.50-1.55 | 15 | 6-9 | 40% | 74% | -34 | -0.7 | BLOQUEADA | 1.51 | 66% | -39.7% (-5.9u) | muestra chica |
 | Valor · cuota 1.40-1.49 | 30 | 19-11 | 63% | 80% | -17 | +0.8 | BLOQUEADA | 1.43 | 70% | -9.2% (-1.4u) | PIERDE |
@@ -198,7 +198,7 @@ Una celda GANA o PIERDE solo con 30+ picks con cuota. Si el acierto real no supe
 
 | Celda | n | G-P | Real | Prometido | Brecha | Holgura media | Veredicto | Cuota media | Equilibrio | Yield (unidades) | Dinero |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Goles · Menos | 140 | 103-37 | 74% | 79% | -6 | +1.0 | OK | 1.34 | 75% | -1.3% (-1.6u) | PIERDE |
+| Goles · Menos | 141 | 104-37 | 74% | 79% | -6 | +1.1 | OK | 1.34 | 75% | -1.0% (-1.2u) | PIERDE |
 | Goles · Más | 76 | 51-25 | 67% | 79% | -12 | +0.9 | TOPE | 1.33 | 75% | -12.4% (-8.9u) | PIERDE |
 | Corners · Más | 44 | 32-12 | 73% | 76% | -3 | +2.2 | OK | 1.28 | 78% | -6.9% (-3.0u) | PIERDE |
 | Corners · Menos | 36 | 23-13 | 64% | 76% | -12 | +1.4 | TOPE | 1.28 | 78% | -18.3% (-6.6u) | PIERDE |
@@ -223,10 +223,10 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | NBA · jugador | 46 | 24-22 | 52% | 54% | ±12 | -1.5 | -3.3% | — | — | 8-10 (-3.2u) | no supera |
 | NBA · partido | 65 | 33-32 | 51% | 53% | ±10 | -2.9 | -4.5% | — | — | 11-11 (-1.3u) | no supera |
 | Doble oportunidad | 124 | 93-31 | 75% | 77% | ±6 | -3.8 | -3.1% | 12-0 (+3.0u) | 2-2 (-1.4u) | 24-11 (-3.9u) | no supera |
-| Contrario · Córners | 4 | 0-4 | 0% | 31% | — | -4.0 | -100.0% | — | — | 0-4 (-4.0u) | midiendo 4/30 |
+| Contrario · Córners | 5 | 0-5 | 0% | 30% | — | -5.0 | -100.0% | — | — | 0-5 (-5.0u) | midiendo 5/30 |
 | Goles 1.56–2.00 | 55 | 29-26 | 53% | 60% | ±11 | -5.9 | -10.7% | 24-12 (+4.7u) | 1-10 (-9.4u) | 9-12 (-5.4u) | no supera |
 | Goles 1.30–1.55 | 127 | 86-41 | 68% | 72% | ±7 | -8.3 | -6.5% | 70-28 (-1.6u) | 2-4 (-3.1u) | 26-12 (-2.2u) | no supera |
-| Goles de equipo · Menos | 325 | 229-96 | 70% | 74% | ±4 | -12.3 | -3.8% | 97-33 (+10.6u) | 11-5 (-0.8u) | 73-30 (-5.2u) | no supera |
-| Córners | 174 | 113-61 | 65% | 76% | ±6 | -25.5 | -14.6% | — | — | 36-11 (-0.1u) | PIERDE (fuera del error) |
-| Goles de equipo · Más | 217 | 136-81 | 63% | 73% | ±5 | -30.6 | -14.1% | 49-17 (+2.7u) | 7-5 (-1.4u) | 33-22 (-8.0u) | PIERDE (fuera del error) |
+| Goles de equipo · Menos | 326 | 230-96 | 71% | 74% | ±4 | -12.0 | -3.7% | 97-33 (+10.6u) | 11-5 (-0.8u) | 74-30 (-5.0u) | no supera |
+| Córners | 175 | 114-61 | 65% | 76% | ±6 | -25.2 | -14.4% | — | — | 37-11 (+0.1u) | PIERDE (fuera del error) |
+| Goles de equipo · Más | 218 | 137-81 | 63% | 73% | ±5 | -30.0 | -13.8% | 49-17 (+2.7u) | 8-5 (-0.9u) | 34-22 (-7.5u) | PIERDE (fuera del error) |
 | Cobertura (control) | 428 | 261-167 | 61% | 70% | ±4 | -55.4 | -13.0% | — | — | 134-80 (-33.4u) | grupo de control |
