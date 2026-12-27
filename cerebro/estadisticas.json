@@ -2092,12 +2092,12 @@
  },
  "pruebas": {
   "Tarjetas": {
-   "n": 90,
-   "g": 68,
+   "n": 91,
+   "g": 69,
    "p": 22,
-   "tasa": 75.6,
-   "equilibrio": 74.4,
-   "unidades": 1.21,
+   "tasa": 75.8,
+   "equilibrio": 74.5,
+   "unidades": 1.43,
    "estado": "no supera"
   },
   "Goles 1.22–1.29": {
@@ -2181,15 +2181,6 @@
    "unidades": -3.84,
    "estado": "no supera"
   },
-  "Contrario · Córners": {
-   "n": 5,
-   "g": 0,
-   "p": 5,
-   "tasa": 0.0,
-   "equilibrio": 29.7,
-   "unidades": -5.0,
-   "estado": "midiendo 5/30"
-  },
   "Goles 1.56–2.00": {
    "n": 55,
    "g": 29,
@@ -2198,6 +2189,15 @@
    "equilibrio": 59.6,
    "unidades": -5.89,
    "estado": "no supera"
+  },
+  "Contrario · Córners": {
+   "n": 6,
+   "g": 0,
+   "p": 6,
+   "tasa": 0.0,
+   "equilibrio": 31.6,
+   "unidades": -6.0,
+   "estado": "midiendo 6/30"
   },
   "Goles 1.30–1.55": {
    "n": 127,
@@ -2209,21 +2209,21 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 327,
-   "g": 231,
+   "n": 328,
+   "g": 232,
    "p": 96,
-   "tasa": 70.6,
+   "tasa": 70.7,
    "equilibrio": 73.6,
-   "unidades": -11.81,
+   "unidades": -11.5,
    "estado": "no supera"
   },
   "Córners": {
-   "n": 176,
-   "g": 115,
+   "n": 177,
+   "g": 116,
    "p": 61,
-   "tasa": 65.3,
+   "tasa": 65.5,
    "equilibrio": 76.0,
-   "unidades": -25.01,
+   "unidades": -24.49,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
