@@ -2092,12 +2092,12 @@
  },
  "pruebas": {
   "Tarjetas": {
-   "n": 89,
+   "n": 90,
    "g": 68,
-   "p": 21,
-   "tasa": 76.4,
+   "p": 22,
+   "tasa": 75.6,
    "equilibrio": 74.4,
-   "unidades": 2.21,
+   "unidades": 1.21,
    "estado": "no supera"
   },
   "Goles 1.22–1.29": {
@@ -2136,15 +2136,6 @@
    "unidades": -0.65,
    "estado": "midiendo 2/30"
   },
-  "Contrario · Gol del local": {
-   "n": 1,
-   "g": 0,
-   "p": 1,
-   "tasa": 0.0,
-   "equilibrio": 35.7,
-   "unidades": -1.0,
-   "estado": "midiendo 1/30"
-  },
   "E-sports · mapas": {
    "n": 16,
    "g": 8,
@@ -2162,6 +2153,15 @@
    "equilibrio": 54.3,
    "unidades": -1.52,
    "estado": "no supera"
+  },
+  "Contrario · Gol del local": {
+   "n": 2,
+   "g": 0,
+   "p": 2,
+   "tasa": 0.0,
+   "equilibrio": 30.5,
+   "unidades": -2.0,
+   "estado": "midiendo 2/30"
   },
   "NBA · partido": {
    "n": 65,
@@ -2209,39 +2209,39 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 326,
-   "g": 230,
+   "n": 327,
+   "g": 231,
    "p": 96,
    "tasa": 70.6,
    "equilibrio": 73.6,
-   "unidades": -12.03,
+   "unidades": -11.81,
    "estado": "no supera"
   },
   "Córners": {
-   "n": 175,
-   "g": 114,
+   "n": 176,
+   "g": 115,
    "p": 61,
-   "tasa": 65.1,
+   "tasa": 65.3,
    "equilibrio": 76.0,
-   "unidades": -25.25,
+   "unidades": -25.01,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
-   "n": 218,
-   "g": 137,
+   "n": 219,
+   "g": 138,
    "p": 81,
-   "tasa": 62.8,
+   "tasa": 63.0,
    "equilibrio": 72.9,
-   "unidades": -30.05,
+   "unidades": -29.82,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 428,
-   "g": 261,
+   "n": 429,
+   "g": 262,
    "p": 167,
-   "tasa": 61.0,
+   "tasa": 61.1,
    "equilibrio": 69.7,
-   "unidades": -55.43,
+   "unidades": -55.01,
    "estado": "grupo de control"
   }
  },
