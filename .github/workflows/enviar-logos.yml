@@ -4,18 +4,37 @@ on:
   workflow_dispatch:
     inputs:
       desde:
-        description: "Numero de grupo por el que empezar"
+        description: "Numero de grupo por el que empezar (8 = solo el logo animado)"
         default: "1"
 
 jobs:
   enviar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Armar el logo animado
+        run: |
+          set -e
+          pip install -q pillow numpy
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python logo_animado.py /tmp/m gira & a=$!
+          python logo_animado.py /tmp/m golpe & b=$!
+          wait $a; wait $b
+          G="/tmp/z/8-Logo animado para la foto de perfil"; mkdir -p "$G"
+          arma() {
+            # la pista en silencio evita que Telegram lo convierta en GIF y el iPhone no deje guardarlo como video
+            ffmpeg -v error -y -framerate 60 -i "/tmp/m/$1/%03d.png" -f lavfi -t $3 -i anullsrc=r=44100:cl=stereo -vf "scale=out_color_matrix=bt709:out_range=tv" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 64k -t $3 -movflags +faststart "$2"
+            ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate,nb_frames,duration -of csv=p=0 "$2"
+            ffmpeg -hide_banner -i "$2" -framerate 60 -i "/tmp/m/$1/%03d.png" -lavfi "[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[r];[0:v][r]psnr" -an -f null - 2>&1 | grep -o "PSNR.*"
+            ls -l "$2"
+          }
+          arma gira "$G/01 mavline-logo-animado-1-lanza-que-gira.mp4" 4
+          arma golpe "$G/02 mavline-logo-animado-2-golpe-de-lanza.mp4" 5
+          (cd /tmp/z && python -m zipfile -c "$GITHUB_WORKSPACE/envio-logos/logos-animado.zip" *)
       - name: Enviar al canal de trabajo
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
