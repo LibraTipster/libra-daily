@@ -134,7 +134,7 @@ jobs:
               ev = '\n\n'.join('<i>🏆<b> ' + e['liga'] + '</b></i>\n' + CHECK + '<i><u>' + e['partido'] + '</u></i>\n' + FLECHA + '<i> ' + e['pick'] + '</i>' for e in p['eventos'])
               return (AZUL + '<b><i><u>' + p.get('orden', '1era') + ' Inversión del día</u></i></b>\n\n' + ev + '\n\n' + DINERO + '<i><u>CUOTA <b>' + p['cuota'] + '</b></u></i><b>' + BAR + '</b><i><u> STAKE <b>' + p['stake'] + '</b></u></i><i>' + RAYO + '</i>\n\n'
                       '<i>🔞 <b>Responsabilidad al apostar, respeten el stake y su bank</b></i>\n\n' + LINK + '<a https://www.mavline.club/recomendadas>Haz esta apuesta acá, seguro</a>\n\n'
-                      + MOVIL + '<a https://instagram.com/_alejandrobermudez>Sígueme en Instagram, siempre hay regalos en las historias🎁</a>')
+                      + MOVIL + '<a https://www.tiktok.com/@alejandromagnoq>Sígueme en TikTok, siempre monto pronósticos</a>')
           def picks_block(p):
               return '\n\n'.join(CORONA + '<i> <u>' + e['partido'] + '</u>\n</i>' + CHECK + '<i> ' + e['pick'] + '</i>' for e in p['eventos'])
           def free_recom_caption(p):
