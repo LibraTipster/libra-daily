@@ -218,8 +218,8 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 7-1 (+1.9u) | midiendo 15/30 |
 | Remates | 1 | 1-0 | 100% | 74% | — | +0.4 | +35.0% | — | — | 1-0 (+0.4u) | midiendo 1/30 |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | 3-3 (-1.3u) | no supera |
+| NBA · jugador | 45 | 24-21 | 53% | 54% | ±12 | -0.5 | -1.2% | — | — | 10-9 (-0.5u) | no supera |
 | E-sports · mapas | 16 | 8-8 | 50% | 55% | ±21 | -1.2 | -7.6% | — | — | 1-2 (-1.1u) | midiendo 16/30 |
-| NBA · jugador | 44 | 23-21 | 52% | 54% | ±12 | -1.3 | -3.0% | — | — | 9-9 (-1.3u) | no supera |
 | NBA · partido | 62 | 32-30 | 52% | 53% | ±10 | -1.8 | -2.9% | — | — | 13-10 (+1.5u) | no supera |
 | Goles 1.56–2.00 | 51 | 29-22 | 57% | 60% | ±11 | -1.9 | -3.7% | 24-12 (+4.7u) | 1-6 (-5.4u) | 14-12 (-1.6u) | no supera |
 | Doble oportunidad | 122 | 91-31 | 75% | 77% | ±6 | -4.4 | -3.6% | 12-0 (+3.0u) | 0-2 (-2.0u) | 37-17 (-5.9u) | no supera |
