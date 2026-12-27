@@ -2136,15 +2136,6 @@
    "unidades": -0.38,
    "estado": "no supera"
   },
-  "NBA · jugador": {
-   "n": 45,
-   "g": 24,
-   "p": 21,
-   "tasa": 53.3,
-   "equilibrio": 54.3,
-   "unidades": -0.52,
-   "estado": "no supera"
-  },
   "E-sports · mapas": {
    "n": 16,
    "g": 8,
@@ -2154,13 +2145,13 @@
    "unidades": -1.21,
    "estado": "midiendo 16/30"
   },
-  "NBA · partido": {
-   "n": 62,
-   "g": 32,
-   "p": 30,
-   "tasa": 51.6,
-   "equilibrio": 53.0,
-   "unidades": -1.8,
+  "NBA · jugador": {
+   "n": 46,
+   "g": 24,
+   "p": 22,
+   "tasa": 52.2,
+   "equilibrio": 54.3,
+   "unidades": -1.52,
    "estado": "no supera"
   },
   "Goles 1.56–2.00": {
@@ -2170,6 +2161,15 @@
    "tasa": 56.9,
    "equilibrio": 59.5,
    "unidades": -1.89,
+   "estado": "no supera"
+  },
+  "NBA · partido": {
+   "n": 65,
+   "g": 33,
+   "p": 32,
+   "tasa": 50.8,
+   "equilibrio": 53.0,
+   "unidades": -2.9,
    "estado": "no supera"
   },
   "Doble oportunidad": {
