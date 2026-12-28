@@ -57,7 +57,29 @@ def borrar_viejos(items, desde_id):
     print(f"viejos borrados: {n_borrados} · otros mensajes sin tocar: {otros}", flush=True)
 
 
+def logos():
+    """DESDE=logo: manda solo envio/logo-*.mp4 (logo animado del Premium), como animacion y como archivo original."""
+    caps = ["PREMIUM · Logo animado, con la palabra", "PREMIUM · Logo animado, solo el símbolo"]
+    fallos = 0
+    for cap, f in zip(caps, sorted(glob.glob(os.path.join(HERE, "envio", "logo-*.mp4")))):
+        data = open(f, "rb").read()
+        for metodo, campo, extra in (("sendAnimation", "animation", {"width": 1080, "height": 1080, "duration": 5}),
+                                     ("sendDocument", "document", {"disable_content_type_detection": "true"})):
+            texto = cap if campo == "animation" else cap + " (archivo original)"
+            r = g.tg_call(metodo, {"chat_id": g.PRUEBA_CHAT, "caption": texto, **extra},
+                          {campo: ("mavline-premium-" + os.path.basename(f), "video/mp4", data)})
+            x = r.get("result") or {}
+            med = x.get("animation") or x.get("document") or {}
+            fallos += not r.get("ok")
+            print(metodo, f"OK {med.get('file_size')} de {len(data)}" if r.get("ok") else f"FALLO {r.get('error')}", flush=True)
+            time.sleep(PAUSA)
+    if fallos:
+        raise SystemExit(f"{fallos} no salieron")
+
+
 def main():
+    if os.environ.get("DESDE") == "logo":
+        return logos()
     desde = int(os.environ.get("DESDE") or 1)
     items = archivos()
     print(len(items), "archivos")
