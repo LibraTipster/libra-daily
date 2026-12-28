@@ -2118,6 +2118,15 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
+  "NBA · jugador": {
+   "n": 50,
+   "g": 27,
+   "p": 23,
+   "tasa": 54.0,
+   "equilibrio": 54.2,
+   "unidades": 0.11,
+   "estado": "no supera"
+  },
   "Tenis · favoritos": {
    "n": 37,
    "g": 26,
@@ -2145,24 +2154,6 @@
    "unidades": -0.65,
    "estado": "midiendo 2/30"
   },
-  "NBA · jugador": {
-   "n": 46,
-   "g": 24,
-   "p": 22,
-   "tasa": 52.2,
-   "equilibrio": 54.3,
-   "unidades": -1.52,
-   "estado": "no supera"
-  },
-  "NBA · partido": {
-   "n": 65,
-   "g": 33,
-   "p": 32,
-   "tasa": 50.8,
-   "equilibrio": 53.0,
-   "unidades": -2.9,
-   "estado": "no supera"
-  },
   "Contrario · Gol del local": {
    "n": 3,
    "g": 0,
@@ -2171,6 +2162,15 @@
    "equilibrio": 34.1,
    "unidades": -3.0,
    "estado": "midiendo 3/30"
+  },
+  "NBA · partido": {
+   "n": 68,
+   "g": 34,
+   "p": 34,
+   "tasa": 50.0,
+   "equilibrio": 53.0,
+   "unidades": -3.92,
+   "estado": "no supera"
   },
   "Doble oportunidad": {
    "n": 128,
