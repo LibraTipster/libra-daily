@@ -2092,12 +2092,12 @@
  },
  "pruebas": {
   "Tarjetas": {
-   "n": 94,
-   "g": 72,
+   "n": 95,
+   "g": 73,
    "p": 22,
-   "tasa": 76.6,
-   "equilibrio": 74.5,
-   "unidades": 2.4,
+   "tasa": 76.8,
+   "equilibrio": 74.6,
+   "unidades": 2.63,
    "estado": "supera, puede ser suerte"
   },
   "Contrario · Gol del local": {
@@ -2209,12 +2209,12 @@
    "estado": "midiendo 10/30"
   },
   "Goles de equipo · Menos": {
-   "n": 335,
-   "g": 236,
+   "n": 337,
+   "g": 238,
    "p": 99,
-   "tasa": 70.4,
+   "tasa": 70.6,
    "equilibrio": 73.6,
-   "unidades": -12.75,
+   "unidades": -11.77,
    "estado": "no supera"
   },
   "Córners": {

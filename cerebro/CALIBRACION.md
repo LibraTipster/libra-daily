@@ -213,7 +213,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 
 | Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Versión ajustada, antes | Versión ajustada, desde el ajuste | Últimos 7 días | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Tarjetas | 94 | 72-22 | 77% | 75% | ±7 | +2.4 | +2.6% | — | — | 16-3 (+2.3u) | supera, puede ser suerte |
+| Tarjetas | 95 | 73-22 | 77% | 75% | ±7 | +2.6 | +2.8% | — | — | 17-3 (+2.6u) | supera, puede ser suerte |
 | Contrario · Gol del local | 6 | 3-3 | 50% | 38% | — | +1.3 | +22.0% | — | — | 3-3 (+1.3u) | midiendo 6/30 |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 0-1 (-1.0u) | midiendo 15/30 |
 | NBA · jugador | 50 | 27-23 | 54% | 54% | ±12 | +0.1 | +0.2% | — | — | 9-9 (-1.1u) | no supera |
@@ -226,7 +226,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles 1.56–2.00 | 58 | 31-27 | 53% | 60% | ±11 | -5.5 | -9.5% | 24-12 (+4.7u) | 3-11 (-9.0u) | 6-12 (-8.3u) | no supera |
 | Goles 1.30–1.55 | 136 | 93-43 | 68% | 72% | ±7 | -7.3 | -5.4% | 70-28 (-1.6u) | 9-6 (-2.2u) | 21-10 (-1.8u) | no supera |
 | Contrario · Córners | 10 | 0-10 | 0% | 31% | ±1 | -10.0 | -100.0% | — | — | 0-10 (-10.0u) | midiendo 10/30 |
-| Goles de equipo · Menos | 335 | 236-99 | 70% | 74% | ±4 | -12.8 | -3.8% | 97-33 (+10.6u) | 16-6 (+0.2u) | 54-22 (-3.8u) | no supera |
+| Goles de equipo · Menos | 337 | 238-99 | 71% | 74% | ±4 | -11.8 | -3.5% | 97-33 (+10.6u) | 17-6 (+0.9u) | 56-22 (-2.8u) | no supera |
 | Córners | 182 | 119-63 | 65% | 76% | ±6 | -25.1 | -13.8% | — | 0-1 (-1.0u) | 26-6 (+2.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 228 | 142-86 | 62% | 73% | ±5 | -33.1 | -14.5% | 49-17 (+2.7u) | 10-9 (-4.2u) | 30-18 (-4.9u) | PIERDE (fuera del error) |
 | Cobertura (control) | 482 | 297-185 | 62% | 69% | ±4 | -51.0 | -10.6% | — | — | 158-88 (-25.3u) | grupo de control |
