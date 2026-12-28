@@ -2101,12 +2101,12 @@
    "estado": "no supera"
   },
   "Goles 1.22–1.29": {
-   "n": 126,
-   "g": 102,
+   "n": 127,
+   "g": 103,
    "p": 24,
-   "tasa": 81.0,
+   "tasa": 81.1,
    "equilibrio": 80.2,
-   "unidades": 1.14,
+   "unidades": 1.37,
    "estado": "no supera"
   },
   "Escáner de valor": {
@@ -2172,22 +2172,22 @@
    "unidades": -3.92,
    "estado": "no supera"
   },
-  "Doble oportunidad": {
-   "n": 128,
-   "g": 95,
-   "p": 33,
-   "tasa": 74.2,
-   "equilibrio": 76.7,
-   "unidades": -5.21,
+  "Goles 1.56–2.00": {
+   "n": 56,
+   "g": 30,
+   "p": 26,
+   "tasa": 53.6,
+   "equilibrio": 59.5,
+   "unidades": -5.11,
    "estado": "no supera"
   },
-  "Goles 1.56–2.00": {
-   "n": 55,
-   "g": 29,
-   "p": 26,
-   "tasa": 52.7,
-   "equilibrio": 59.6,
-   "unidades": -5.89,
+  "Doble oportunidad": {
+   "n": 129,
+   "g": 95,
+   "p": 34,
+   "tasa": 73.6,
+   "equilibrio": 76.7,
+   "unidades": -6.21,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2236,12 +2236,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 450,
-   "g": 275,
-   "p": 175,
-   "tasa": 61.1,
-   "equilibrio": 69.2,
-   "unidades": -54.9,
+   "n": 456,
+   "g": 280,
+   "p": 176,
+   "tasa": 61.4,
+   "equilibrio": 69.1,
+   "unidades": -52.08,
    "estado": "grupo de control"
   }
  },
