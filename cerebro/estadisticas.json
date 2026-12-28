@@ -1,19 +1,19 @@
 {
  "actualizado": "2026-12-28",
  "total": {
-  "n": 2168,
+  "n": 2169,
   "g": 1581,
-  "p": 587,
+  "p": 588,
   "tasa": 72.9,
   "prometida": 76.2,
-  "brecha": -3.2,
+  "brecha": -3.3,
   "holgura_media": 1.29,
   "veredicto": "OK",
-  "n_cuota": 2080,
+  "n_cuota": 2081,
   "cuota_media": 1.306,
   "equilibrio": 76.9,
   "yield": -5.8,
-  "unidades": -117.53,
+  "unidades": -118.03,
   "dinero": "PIERDE"
  },
  "mercado_dir": {
@@ -34,19 +34,19 @@
    "dinero": "PIERDE"
   },
   "Goles|Más": {
-   "n": 421,
+   "n": 422,
    "g": 320,
-   "p": 101,
-   "tasa": 76.0,
+   "p": 102,
+   "tasa": 75.8,
    "prometida": 76.6,
-   "brecha": -0.5,
+   "brecha": -0.7,
    "holgura_media": 0.99,
    "veredicto": "OK",
-   "n_cuota": 400,
+   "n_cuota": 401,
    "cuota_media": 1.297,
    "equilibrio": 77.3,
-   "yield": -3.0,
-   "unidades": -11.72,
+   "yield": -3.1,
+   "unidades": -12.22,
    "dinero": "PIERDE"
   },
   "Corners|Más": {
@@ -532,19 +532,19 @@
    "dinero": "GANA"
   },
   "Goles|Más|1.5": {
-   "n": 132,
+   "n": 133,
    "g": 100,
-   "p": 32,
-   "tasa": 75.8,
+   "p": 33,
+   "tasa": 75.2,
    "prometida": 77.4,
-   "brecha": -1.6,
+   "brecha": -2.2,
    "holgura_media": 0.93,
    "veredicto": "OK",
-   "n_cuota": 118,
-   "cuota_media": 1.292,
+   "n_cuota": 119,
+   "cuota_media": 1.294,
    "equilibrio": 77.5,
-   "yield": -4.5,
-   "unidades": -5.19,
+   "yield": -4.9,
+   "unidades": -5.69,
    "dinero": "PIERDE"
   },
   "Goles|Más|2.5": {
@@ -1928,19 +1928,19 @@
    "dinero": "PIERDE"
   },
   "Valor": {
-   "n": 109,
+   "n": 110,
    "g": 62,
-   "p": 47,
-   "tasa": 56.9,
-   "prometida": 72.3,
-   "brecha": -15.4,
+   "p": 48,
+   "tasa": 56.4,
+   "prometida": 72.4,
+   "brecha": -16.1,
    "holgura_media": 0.53,
    "veredicto": "BLOQUEADA",
-   "n_cuota": 109,
-   "cuota_media": 1.588,
-   "equilibrio": 63.5,
-   "yield": -10.4,
-   "unidades": -5.69,
+   "n_cuota": 110,
+   "cuota_media": 1.587,
+   "equilibrio": 63.6,
+   "yield": -11.2,
+   "unidades": -6.18,
    "dinero": "PIERDE"
   }
  },
@@ -2010,19 +2010,19 @@
    "dinero": "muestra chica"
   },
   "Valor|1.40-1.49": {
-   "n": 30,
+   "n": 31,
    "g": 19,
-   "p": 11,
-   "tasa": 63.3,
-   "prometida": 80.5,
-   "brecha": -17.1,
+   "p": 12,
+   "tasa": 61.3,
+   "prometida": 80.6,
+   "brecha": -19.3,
    "holgura_media": 0.77,
    "veredicto": "BLOQUEADA",
-   "n_cuota": 30,
-   "cuota_media": 1.434,
+   "n_cuota": 31,
+   "cuota_media": 1.433,
    "equilibrio": 69.8,
-   "yield": -9.2,
-   "unidades": -1.39,
+   "yield": -12.2,
+   "unidades": -1.89,
    "dinero": "PIERDE"
   },
   "Valor|1.50-1.55": {
@@ -2091,6 +2091,15 @@
   }
  },
  "pruebas": {
+  "Contrario · Gol del local": {
+   "n": 7,
+   "g": 4,
+   "p": 3,
+   "tasa": 57.1,
+   "equilibrio": 37.1,
+   "unidades": 3.22,
+   "estado": "midiendo 7/30"
+  },
   "Tarjetas": {
    "n": 95,
    "g": 73,
@@ -2099,15 +2108,6 @@
    "equilibrio": 74.6,
    "unidades": 2.63,
    "estado": "supera, puede ser suerte"
-  },
-  "Contrario · Gol del local": {
-   "n": 6,
-   "g": 3,
-   "p": 3,
-   "tasa": 50.0,
-   "equilibrio": 37.6,
-   "unidades": 1.32,
-   "estado": "midiendo 6/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2118,6 +2118,15 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
+  "Goles 1.22–1.29": {
+   "n": 133,
+   "g": 107,
+   "p": 26,
+   "tasa": 80.5,
+   "equilibrio": 80.2,
+   "unidades": 0.35,
+   "estado": "no supera"
+  },
   "NBA · jugador": {
    "n": 50,
    "g": 27,
@@ -2125,15 +2134,6 @@
    "tasa": 54.0,
    "equilibrio": 54.2,
    "unidades": 0.11,
-   "estado": "no supera"
-  },
-  "Goles 1.22–1.29": {
-   "n": 132,
-   "g": 106,
-   "p": 26,
-   "tasa": 80.3,
-   "equilibrio": 80.3,
-   "unidades": 0.06,
    "estado": "no supera"
   },
   "Tenis · favoritos": {
@@ -2200,21 +2200,21 @@
    "estado": "no supera"
   },
   "Contrario · Córners": {
-   "n": 10,
+   "n": 11,
    "g": 0,
-   "p": 10,
+   "p": 11,
    "tasa": 0.0,
-   "equilibrio": 31.1,
-   "unidades": -10.0,
-   "estado": "midiendo 10/30"
+   "equilibrio": 31.2,
+   "unidades": -11.0,
+   "estado": "midiendo 11/30"
   },
   "Goles de equipo · Menos": {
-   "n": 337,
-   "g": 238,
-   "p": 99,
-   "tasa": 70.6,
-   "equilibrio": 73.6,
-   "unidades": -11.77,
+   "n": 339,
+   "g": 239,
+   "p": 100,
+   "tasa": 70.5,
+   "equilibrio": 73.5,
+   "unidades": -12.2,
    "estado": "no supera"
   },
   "Córners": {
@@ -2236,12 +2236,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 482,
-   "g": 297,
-   "p": 185,
-   "tasa": 61.6,
-   "equilibrio": 68.8,
-   "unidades": -50.97,
+   "n": 486,
+   "g": 300,
+   "p": 186,
+   "tasa": 61.7,
+   "equilibrio": 68.7,
+   "unidades": -49.78,
    "estado": "grupo de control"
   }
  },
