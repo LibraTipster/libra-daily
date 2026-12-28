@@ -224,9 +224,9 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Contrario · Gol del local | 3 | 0-3 | 0% | 34% | — | -3.0 | -100.0% | — | — | 0-3 (-3.0u) | midiendo 3/30 |
 | Doble oportunidad | 128 | 95-33 | 74% | 77% | ±6 | -5.2 | -4.1% | 12-0 (+3.0u) | 2-3 (-2.4u) | 26-13 (-5.3u) | no supera |
 | Goles 1.56–2.00 | 55 | 29-26 | 53% | 60% | ±11 | -5.9 | -10.7% | 24-12 (+4.7u) | 1-10 (-9.4u) | 9-12 (-5.4u) | no supera |
-| Contrario · Córners | 8 | 0-8 | 0% | 31% | — | -8.0 | -100.0% | — | — | 0-8 (-8.0u) | midiendo 8/30 |
+| Contrario · Córners | 9 | 0-9 | 0% | 32% | — | -9.0 | -100.0% | — | — | 0-9 (-9.0u) | midiendo 9/30 |
 | Goles 1.30–1.55 | 130 | 87-43 | 67% | 72% | ±7 | -10.0 | -7.7% | 70-28 (-1.6u) | 3-6 (-4.8u) | 27-14 (-3.8u) | no supera |
 | Goles de equipo · Menos | 330 | 233-97 | 71% | 74% | ±4 | -12.0 | -3.6% | 97-33 (+10.6u) | 13-6 (-1.0u) | 77-31 (-4.9u) | no supera |
-| Córners | 180 | 118-62 | 66% | 76% | ±6 | -24.5 | -13.6% | — | — | 41-12 (+0.8u) | PIERDE (fuera del error) |
+| Córners | 181 | 119-62 | 66% | 76% | ±6 | -24.1 | -13.3% | — | — | 42-12 (+1.3u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 224 | 141-83 | 63% | 73% | ±5 | -30.6 | -13.7% | 49-17 (+2.7u) | 10-7 (-2.2u) | 38-24 (-8.1u) | PIERDE (fuera del error) |
 | Cobertura (control) | 445 | 273-172 | 61% | 69% | ±4 | -53.3 | -12.0% | — | — | 146-85 (-31.3u) | grupo de control |
