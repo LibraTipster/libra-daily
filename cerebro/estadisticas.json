@@ -2092,13 +2092,22 @@
  },
  "pruebas": {
   "Tarjetas": {
-   "n": 93,
-   "g": 71,
+   "n": 94,
+   "g": 72,
    "p": 22,
-   "tasa": 76.3,
-   "equilibrio": 74.6,
-   "unidades": 2.02,
-   "estado": "no supera"
+   "tasa": 76.6,
+   "equilibrio": 74.5,
+   "unidades": 2.4,
+   "estado": "supera, puede ser suerte"
+  },
+  "Contrario · Gol del local": {
+   "n": 6,
+   "g": 3,
+   "p": 3,
+   "tasa": 50.0,
+   "equilibrio": 37.6,
+   "unidades": 1.32,
+   "estado": "midiendo 6/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2126,15 +2135,6 @@
    "equilibrio": 80.3,
    "unidades": 0.06,
    "estado": "no supera"
-  },
-  "Contrario · Gol del local": {
-   "n": 5,
-   "g": 2,
-   "p": 3,
-   "tasa": 40.0,
-   "equilibrio": 36.6,
-   "unidades": -0.05,
-   "estado": "midiendo 5/30"
   },
   "Tenis · favoritos": {
    "n": 37,
@@ -2191,22 +2191,22 @@
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 134,
-   "g": 91,
+   "n": 136,
+   "g": 93,
    "p": 43,
-   "tasa": 67.9,
+   "tasa": 68.4,
    "equilibrio": 72.0,
-   "unidades": -8.18,
+   "unidades": -7.34,
    "estado": "no supera"
   },
   "Contrario · Córners": {
-   "n": 9,
+   "n": 10,
    "g": 0,
-   "p": 9,
+   "p": 10,
    "tasa": 0.0,
-   "equilibrio": 31.8,
-   "unidades": -9.0,
-   "estado": "midiendo 9/30"
+   "equilibrio": 31.1,
+   "unidades": -10.0,
+   "estado": "midiendo 10/30"
   },
   "Goles de equipo · Menos": {
    "n": 335,
@@ -2218,30 +2218,30 @@
    "estado": "no supera"
   },
   "Córners": {
-   "n": 181,
+   "n": 182,
    "g": 119,
-   "p": 62,
-   "tasa": 65.7,
-   "equilibrio": 75.9,
-   "unidades": -24.1,
+   "p": 63,
+   "tasa": 65.4,
+   "equilibrio": 75.8,
+   "unidades": -25.1,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
-   "n": 226,
-   "g": 141,
-   "p": 85,
-   "tasa": 62.4,
-   "equilibrio": 72.8,
-   "unidades": -32.65,
+   "n": 228,
+   "g": 142,
+   "p": 86,
+   "tasa": 62.3,
+   "equilibrio": 72.7,
+   "unidades": -33.15,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 465,
-   "g": 287,
-   "p": 178,
-   "tasa": 61.7,
-   "equilibrio": 68.9,
-   "unidades": -49.06,
+   "n": 482,
+   "g": 297,
+   "p": 185,
+   "tasa": 61.6,
+   "equilibrio": 68.8,
+   "unidades": -50.97,
    "estado": "grupo de control"
   }
  },

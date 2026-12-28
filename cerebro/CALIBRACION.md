@@ -213,20 +213,20 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 
 | Modelo | n | G-P | Real | Equilibrio | Error | Unidades | Yield | Versión ajustada, antes | Versión ajustada, desde el ajuste | Últimos 7 días | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Tarjetas | 93 | 71-22 | 76% | 75% | ±7 | +2.0 | +2.2% | — | — | 15-3 (+2.0u) | no supera |
+| Tarjetas | 94 | 72-22 | 77% | 75% | ±7 | +2.4 | +2.6% | — | — | 16-3 (+2.3u) | supera, puede ser suerte |
+| Contrario · Gol del local | 6 | 3-3 | 50% | 38% | — | +1.3 | +22.0% | — | — | 3-3 (+1.3u) | midiendo 6/30 |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | 0-1 (-1.0u) | midiendo 15/30 |
 | NBA · jugador | 50 | 27-23 | 54% | 54% | ±12 | +0.1 | +0.2% | — | — | 9-9 (-1.1u) | no supera |
 | Goles 1.22–1.29 | 132 | 106-26 | 80% | 80% | ±6 | +0.1 | +0.0% | 65-13 (+2.9u) | 22-6 (-0.6u) | 34-10 (-1.6u) | no supera |
-| Contrario · Gol del local | 5 | 2-3 | 40% | 37% | — | -0.0 | -1.0% | — | — | 2-3 (-0.0u) | midiendo 5/30 |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | — | no supera |
 | E-sports · mapas | 17 | 9-8 | 53% | 55% | ±20 | -0.6 | -3.6% | — | — | 1-1 (-0.4u) | midiendo 17/30 |
 | Remates | 2 | 1-1 | 50% | 72% | — | -0.6 | -32.5% | — | — | 0-1 (-1.0u) | midiendo 2/30 |
 | NBA · partido | 68 | 34-34 | 50% | 53% | ±10 | -3.9 | -5.8% | — | — | 9-11 (-2.9u) | no supera |
 | Doble oportunidad | 132 | 98-34 | 74% | 77% | ±6 | -5.4 | -4.1% | 12-0 (+3.0u) | 2-3 (-2.4u) | 17-8 (-3.2u) | no supera |
 | Goles 1.56–2.00 | 58 | 31-27 | 53% | 60% | ±11 | -5.5 | -9.5% | 24-12 (+4.7u) | 3-11 (-9.0u) | 6-12 (-8.3u) | no supera |
-| Goles 1.30–1.55 | 134 | 91-43 | 68% | 72% | ±7 | -8.2 | -6.1% | 70-28 (-1.6u) | 7-6 (-3.0u) | 19-10 (-2.7u) | no supera |
-| Contrario · Córners | 9 | 0-9 | 0% | 32% | — | -9.0 | -100.0% | — | — | 0-9 (-9.0u) | midiendo 9/30 |
+| Goles 1.30–1.55 | 136 | 93-43 | 68% | 72% | ±7 | -7.3 | -5.4% | 70-28 (-1.6u) | 9-6 (-2.2u) | 21-10 (-1.8u) | no supera |
+| Contrario · Córners | 10 | 0-10 | 0% | 31% | ±1 | -10.0 | -100.0% | — | — | 0-10 (-10.0u) | midiendo 10/30 |
 | Goles de equipo · Menos | 335 | 236-99 | 70% | 74% | ±4 | -12.8 | -3.8% | 97-33 (+10.6u) | 16-6 (+0.2u) | 54-22 (-3.8u) | no supera |
-| Córners | 181 | 119-62 | 66% | 76% | ±6 | -24.1 | -13.3% | — | — | 26-5 (+3.4u) | PIERDE (fuera del error) |
-| Goles de equipo · Más | 226 | 141-85 | 62% | 73% | ±5 | -32.6 | -14.4% | 49-17 (+2.7u) | 10-8 (-3.2u) | 29-17 (-4.4u) | PIERDE (fuera del error) |
-| Cobertura (control) | 465 | 287-178 | 62% | 69% | ±4 | -49.1 | -10.6% | — | — | 148-81 (-23.4u) | grupo de control |
+| Córners | 182 | 119-63 | 65% | 76% | ±6 | -25.1 | -13.8% | — | 0-1 (-1.0u) | 26-6 (+2.4u) | PIERDE (fuera del error) |
+| Goles de equipo · Más | 228 | 142-86 | 62% | 73% | ±5 | -33.1 | -14.5% | 49-17 (+2.7u) | 10-9 (-4.2u) | 30-18 (-4.9u) | PIERDE (fuera del error) |
+| Cobertura (control) | 482 | 297-185 | 62% | 69% | ±4 | -51.0 | -10.6% | — | — | 158-88 (-25.3u) | grupo de control |
