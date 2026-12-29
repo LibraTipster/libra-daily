@@ -234,6 +234,17 @@ def encrypt(obj, passphrase):
     ct = AESGCM(key).encrypt(iv, plain, None)
     return {"v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()}
 
+def encrypt_v2(obj, secreto):
+    """28/12/2026: cada publicación lleva su propia llave. La da el Worker mavline-acceso solo a quien tenga la membresía activa
+    (mismo cálculo allá: HMAC-SHA256 de 'picks:' + n con DATOS_KEY). Mismo contenido = mismo archivo."""
+    plain = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()
+    mac = lambda m: hmac.new(secreto.encode(), m, hashlib.sha256).digest()
+    n = mac(b"n:" + plain)[:16].hex()
+    iv = mac(b"iv:" + n.encode())[:12]
+    ct = AESGCM(mac(b"picks:" + n.encode())).encrypt(iv, plain, None)
+    return {"v": 2, "n": n, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()}
+
+
 # --- Marca: en la app de miembros no se menciona a Claude ---
 def marca(x):
     if isinstance(x, str):
@@ -785,7 +796,9 @@ def main():
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf8") as f:
         f.write(page)
     with open(os.path.join(OUT, "data.json"), "w") as f:
-        json.dump(encrypt({"props": props, "picks": picks, "ops": ops, "cov": cov, "pru": pru, "stats": stats}, os.environ["MEMBERS_KEY"]), f)
+        datos = {"props": props, "picks": picks, "ops": ops, "cov": cov, "pru": pru, "stats": stats}
+        nueva = os.environ.get("DATOS_KEY", "").strip()  # sin el secreto DATOS_KEY sale el formato de antes
+        json.dump(encrypt_v2(datos, nueva) if nueva else encrypt(datos, os.environ["MEMBERS_KEY"]), f)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
 
 
