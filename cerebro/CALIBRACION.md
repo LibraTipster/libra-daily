@@ -229,4 +229,4 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles de equipo · Menos | 339 | 239-100 | 71% | 74% | ±4 | -12.2 | -3.6% | 97-33 (+10.6u) | 18-7 (+0.4u) | 57-23 (-3.2u) | no supera |
 | Córners | 182 | 119-63 | 65% | 76% | ±6 | -25.1 | -13.8% | — | 0-1 (-1.0u) | 26-6 (+2.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 228 | 142-86 | 62% | 73% | ±5 | -33.1 | -14.5% | 49-17 (+2.7u) | 10-9 (-4.2u) | 30-18 (-4.9u) | PIERDE (fuera del error) |
-| Cobertura (control) | 486 | 300-186 | 62% | 69% | ±4 | -49.8 | -10.2% | — | — | 161-89 (-24.1u) | grupo de control |
+| Cobertura (control) | 487 | 300-187 | 62% | 69% | ±4 | -50.8 | -10.4% | — | — | 161-90 (-25.1u) | grupo de control |
