@@ -2191,12 +2191,12 @@
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 137,
+   "n": 139,
    "g": 94,
-   "p": 43,
-   "tasa": 68.6,
+   "p": 45,
+   "tasa": 67.6,
    "equilibrio": 72.0,
-   "unidades": -6.92,
+   "unidades": -8.92,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2227,21 +2227,21 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
-   "n": 228,
+   "n": 229,
    "g": 142,
-   "p": 86,
-   "tasa": 62.3,
-   "equilibrio": 72.7,
-   "unidades": -33.15,
+   "p": 87,
+   "tasa": 62.0,
+   "equilibrio": 72.8,
+   "unidades": -34.15,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 489,
-   "g": 301,
-   "p": 188,
-   "tasa": 61.6,
-   "equilibrio": 68.7,
-   "unidades": -51.16,
+   "n": 509,
+   "g": 312,
+   "p": 197,
+   "tasa": 61.3,
+   "equilibrio": 68.4,
+   "unidades": -52.32,
    "estado": "grupo de control"
   }
  },
