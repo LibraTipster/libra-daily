@@ -1,0 +1,32 @@
+name: Enviar texto al canal de trabajo
+
+# Manda un mensaje listo para copiar o reenviar. Solo al canal de trabajo: nunca al Free ni al Premium.
+# El texto queda visible en el registro publico: no usarlo para picks ni datos privados.
+on:
+  workflow_dispatch:
+    inputs:
+      texto:
+        description: "Mensaje (usa \\n para cada salto de linea; admite <b>negrita</b>)"
+        required: true
+
+permissions: {}
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Enviar al canal de trabajo
+        shell: python
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          TEXTO: ${{ inputs.texto }}
+        run: |
+          import json, os, sys, urllib.error, urllib.request
+          datos = {"chat_id": "-1004487273513", "text": os.environ["TEXTO"].replace("\\n", "\n"), "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}}
+          pedido = urllib.request.Request("https://api.telegram.org/bot" + os.environ["BOT_TOKEN"] + "/sendMessage", json.dumps(datos).encode(), {"Content-Type": "application/json"})
+          try:
+              r = json.load(urllib.request.urlopen(pedido, timeout=60))
+          except urllib.error.HTTPError as e:
+              sys.exit("Telegram no lo acepto: " + json.load(e).get("description", ""))
+          print("Enviado, mensaje", r["result"]["message_id"])
