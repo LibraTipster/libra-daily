@@ -2378,11 +2378,16 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
 <script>
 /* Puerta de miembros: la clave descifra data.json (AES-GCM; PBKDF2-SHA256, 150000 vueltas, sal libra-members-v1; mismo formato que
    escribe build_feed.py) y la app recibe las propuestas ya filtradas como si leyera la vista de Propuestas. La clave queda en
-   este navegador (libra.members.k) o llega una vez por el enlace #k=. */
+   este navegador (libra.members.k) o llega una vez por el enlace #k=.
+   28/12/2026: formato v2, sin clave compartida. La página de miembros pasa un pase personal (#s=) y la app pide al revisor
+   (Worker mavline-acceso) la llave de ESTA publicación; solo la da si la membresía está activa en ese momento. El v1 sigue
+   funcionando mientras data.json salga en el formato viejo. */
 (function(){
   'use strict';
   window.__LION = '__LION__'; window.__WORD = '__WORD__';
   var SALT = new TextEncoder().encode('libra-members-v1'), blob = null, pass = null, cache = null, at = 0, started = false;
+  var REVISOR = 'https://mavline-acceso.alejandrobq30.workers.dev', ACCESO = 'https://www.mavline.club/acceso', PASE = 'libra.members.s', LLAVE = 'libra.members.ll', pase = null;
+  function guarda(c, v){ try{ if(v === undefined) return localStorage.getItem(c); if(v === null) localStorage.removeItem(c); else localStorage.setItem(c, v); }catch(e){} return null; }
   function b64(s){ var t = atob(s), a = new Uint8Array(t.length); for(var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; }
   function keep(v){ try{ if(v === undefined) return localStorage.getItem('libra.members.k'); if(v === null) localStorage.removeItem('libra.members.k'); else localStorage.setItem('libra.members.k', v); }catch(e){} return null; }
   async function fetchBlob(){
@@ -2392,7 +2397,20 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     window.__dataStamp = isFinite(lm) ? lm : null;
     blob = await r.json();
   }
+  async function llaveDe(n){
+    var g = null; try{ g = JSON.parse(guarda(LLAVE) || 'null'); }catch(e){}
+    if(!pase) throw { fuera: 'sesion' };
+    var r; try{ r = await fetch(REVISOR + '/llave', { method: 'POST', headers: { authorization: 'Bearer ' + pase }, body: JSON.stringify({ n: n }) }); }
+    catch(e){ if(g && g.n === n) return g.k; throw { net: true }; }   /* sin conexión: solo reabre lo último que ya vio */
+    if(r.status === 401 || r.status === 403){ guarda(LLAVE, null); throw { fuera: r.status === 401 ? 'sesion' : 'plan' }; }
+    if(!r.ok) throw { net: true };
+    var k = (await r.json()).llave; guarda(LLAVE, JSON.stringify({ n: n, k: k })); return k;
+  }
   async function open(p){
+    if(blob.v === 2){
+      var ck = await crypto.subtle.importKey('raw', b64(await llaveDe(blob.n)), 'AES-GCM', false, ['decrypt']);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, ck, b64(blob.ct))));
+    }
     var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
     var dk = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: SALT, iterations: 150000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(blob.iv) }, dk, b64(blob.ct));
@@ -2404,7 +2422,9 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
   function rows(d){ if(d.stats) window.__STATS = d.stats; return { props: (d.props || []).map(function(r){ var o = Object.assign({}, r); o['Veredicto crítico'] = r['Crítico'] || ''; return o; }), picks: d.picks || [], ops: d.ops || [], pru: d.pru || [], cov: d.cov || [] }; }
   async function load(fresh){
     if(!fresh && cache && Date.now() - at < 20000) return cache;
-    await fetchBlob(); cache = rows(await open(pass)); at = Date.now();
+    await fetchBlob();
+    try{ cache = rows(await open(pass)); }catch(e){ if(e && e.fuera)setTimeout(function(){ location.reload(); }, 0); throw e; }
+    at = Date.now();
     return cache;
   }
   var VIEWS = { '3f1f13b8-700e-81b4-bba4-000c1f92e7bd': 'props', '3f1f13b8-700e-81d4-b0f6-000c2624e420': 'picks', '3f5f13b8-700e-814d-bb33-000c84721eab': 'ops',
@@ -2413,6 +2433,15 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     var v = String((args && args.data && args.data.view_url) || '').replace('view://', ''), k = VIEWS[v];
     return { payload: { results: k ? (await load(opts && opts.cache === false))[k] : [], has_more: false } };
   } };
+  function puerta(e){
+    var plan = e && e.fuera === 'plan', net = e && e.net;
+    if(e && e.fuera === 'sesion') guarda(PASE, null);
+    if(embebida && e && e.fuera){ try{ window.parent.postMessage({ mavline: 'revisar' }, '*'); }catch(x){} }
+    document.getElementById('app').innerHTML = '<div class="gate"><form><img class="g-lion" src="' + window.__LION + '" alt=""><img class="g-wm" src="' + window.__WORD + '" alt="Mavline">' +
+      '<h1>' + (net ? 'Sin conexión' : plan ? 'Tu Premium no está activo' : 'Área Premium') + '</h1><p>' + (net ? 'No pudimos abrir los picks. Revisa tu conexión e inténtalo de nuevo.' : plan ? 'Renueva tu plan para volver a ver los picks.' : 'Entra con tu cuenta de Mavline para ver los picks.') + '</p>' +
+      '<button type="submit">' + (net ? 'Intentar de nuevo' : plan ? 'Ver mi acceso' : 'Entrar') + '</button></form></div>';
+    document.querySelector('.gate form').addEventListener('submit', function(ev){ ev.preventDefault(); if(net) location.reload(); else window.open(ACCESO, embebida ? '_top' : '_self'); });
+  }
   function start(){ if(started) return; started = true; window.__startApp(); }
   function gate(msg){
     var app = document.getElementById('app');
@@ -2440,13 +2469,16 @@ if(TK_PUBLIC && state.tab === 'rendimiento' && state.rTab === 'tk') loadTk(false
     if(!b) return;
     ev.preventDefault();
     if(!window.confirm('¿Cerrar sesión en Mavline Picks?')) return;
-    keep(null);
+    keep(null); guarda(PASE, null); guarda(LLAVE, null);
     try{ window.parent.postMessage({ libra: 'salir' }, '*'); }catch(e){}
   });
   document.addEventListener('DOMContentLoaded', async function(){
     if(/[?&]demo=1/.test(location.search) && /^(file:|http:)$/.test(location.protocol)){ start(); if(/[?&]guia=1/.test(location.search)) window.__tourAuto(true); return; }
-    var m = /[#&]k=([^&]+)/.exec(location.hash), k = m ? decodeURIComponent(m[1]) : keep();
-    if(m){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+    var m = /[#&]k=([^&]+)/.exec(location.hash), k = m ? decodeURIComponent(m[1]) : keep(), s = /[#&]s=([^&]+)/.exec(location.hash);
+    if(s) guarda(PASE, decodeURIComponent(s[1])); pase = s ? decodeURIComponent(s[1]) : guarda(PASE);
+    if(m || s){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+    try{ await fetchBlob(); }catch(e){ puerta({ net: true }); return; }
+    if(blob.v === 2){ try{ cache = rows(await open()); at = Date.now(); keep(null); start(); window.__tourAuto(); }catch(e){ puerta(e && (e.fuera || e.net) ? e : { net: true }); } return; }
     if(!k){ gate(''); return; }
     try{ await enter(k); }
     catch(e){ gate(e && e.net ? 'No se pudo cargar la página. Revisa tu conexión y vuelve a intentarlo.' : 'La clave no es válida o cambió. Escríbela de nuevo.'); }
