@@ -2101,21 +2101,21 @@
    "estado": "midiendo 12/30"
   },
   "Tarjetas": {
-   "n": 98,
-   "g": 75,
+   "n": 99,
+   "g": 76,
    "p": 23,
-   "tasa": 76.5,
-   "equilibrio": 74.7,
-   "unidades": 2.29,
-   "estado": "no supera"
+   "tasa": 76.8,
+   "equilibrio": 74.6,
+   "unidades": 2.71,
+   "estado": "supera, puede ser suerte"
   },
   "Goles 1.22–1.29": {
-   "n": 140,
-   "g": 113,
+   "n": 141,
+   "g": 114,
    "p": 27,
-   "tasa": 80.7,
+   "tasa": 80.9,
    "equilibrio": 80.2,
-   "unidades": 0.85,
+   "unidades": 1.14,
    "estado": "no supera"
   },
   "Escáner de valor": {
@@ -2172,6 +2172,15 @@
    "unidades": -2.18,
    "estado": "no supera"
   },
+  "Goles 1.56–2.00": {
+   "n": 64,
+   "g": 35,
+   "p": 29,
+   "tasa": 54.7,
+   "equilibrio": 59.7,
+   "unidades": -5.15,
+   "estado": "no supera"
+  },
   "Doble oportunidad": {
    "n": 140,
    "g": 104,
@@ -2179,15 +2188,6 @@
    "tasa": 74.3,
    "equilibrio": 76.5,
    "unidades": -5.21,
-   "estado": "no supera"
-  },
-  "Goles 1.56–2.00": {
-   "n": 61,
-   "g": 32,
-   "p": 29,
-   "tasa": 52.5,
-   "equilibrio": 59.5,
-   "unidades": -6.91,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2200,21 +2200,21 @@
    "estado": "midiendo 14/30"
   },
   "Goles 1.30–1.55": {
-   "n": 150,
-   "g": 101,
-   "p": 49,
-   "tasa": 67.3,
+   "n": 154,
+   "g": 102,
+   "p": 52,
+   "tasa": 66.2,
    "equilibrio": 72.0,
-   "unidades": -10.2,
+   "unidades": -12.87,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 352,
-   "g": 247,
-   "p": 105,
-   "tasa": 70.2,
-   "equilibrio": 73.3,
-   "unidades": -13.37,
+   "n": 358,
+   "g": 251,
+   "p": 107,
+   "tasa": 70.1,
+   "equilibrio": 73.2,
+   "unidades": -13.76,
    "estado": "no supera"
   },
   "Córners": {
@@ -2227,21 +2227,21 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
-   "n": 234,
-   "g": 145,
+   "n": 236,
+   "g": 147,
    "p": 89,
-   "tasa": 62.0,
-   "equilibrio": 72.7,
-   "unidades": -34.81,
+   "tasa": 62.3,
+   "equilibrio": 72.6,
+   "unidades": -33.94,
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 527,
-   "g": 320,
-   "p": 207,
-   "tasa": 60.7,
-   "equilibrio": 68.1,
-   "unidades": -57.04,
+   "n": 531,
+   "g": 323,
+   "p": 208,
+   "tasa": 60.8,
+   "equilibrio": 68.0,
+   "unidades": -55.91,
    "estado": "grupo de control"
   }
  },
