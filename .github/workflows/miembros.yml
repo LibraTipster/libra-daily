@@ -37,6 +37,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           MEMBERS_KEY: ${{ secrets.MEMBERS_KEY }}
+          DATOS_KEY: ${{ secrets.DATOS_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
