@@ -7,7 +7,7 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Eredivisie | 80 | 60% | 76% | -16 | Goles · Menos (5-9, 36%) | Corners · Más (8-3, 73%) |
 | Champions League | 69 | 62% | 76% | -13 | Goles · Más (12-11, 52%) | Doble oportunidad · Otro (5-1, 83%) |
 | Liga BetPlay | 33 | 67% | 76% | -10 | Goles · Menos (13-8, 62%) | Goles · Menos (13-8, 62%) |
-| Liga Profesional Argentina | 68 | 68% | 75% | -7 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
+| Liga Profesional Argentina | 68 | 69% | 75% | -6 | Corners · Otro (4-5, 44%) | Goles · Más (6-1, 86%) |
 | MLS | 68 | 69% | 76% | -6 | Goles · Más (11-5, 69%) | Corners · Más (7-2, 78%) |
 | WTA 250 Hong Kong (cuartos) | 13 | 69% | 76% | -7 |  |  |
 | Eerste Divisie | 76 | 71% | 76% | -5 | Corners · Más (8-4, 67%) | Goles · Más (16-5, 76%) |
@@ -18,13 +18,13 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | Serie A | 108 | 72% | 76% | -4 | Corners · Menos (2-4, 33%) | Doble oportunidad · Otro (7-0, 100%) |
 | ATP Finals | 18 | 72% | 75% | -3 |  |  |
 | Brasileirão A | 81 | 73% | 76% | -3 | Corners · Más (11-6, 65%) | Goles · Más (14-3, 82%) |
+| Selecciones UEFA | 107 | 73% | 77% | -4 | Corners · Menos (7-8, 47%) | Goles · Más (17-2, 89%) |
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
 | Premier League | 141 | 74% | 76% | -2 | Tarjetas · Más (7-4, 64%) | Tiros · Menos (12-1, 92%) |
-| Selecciones UEFA | 107 | 74% | 77% | -3 | Corners · Menos (8-7, 53%) | Goles · Más (17-2, 89%) |
 | Primeira Liga | 54 | 74% | 76% | -2 | Goles · Menos (12-8, 60%) | Goles · Más (6-1, 86%) |
-| LaLiga | 112 | 74% | 75% | -1 | Corners · Menos (6-3, 67%) | Tiros · Menos (6-0, 100%) |
 | Süper Lig | 72 | 75% | 76% | -1 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Eliteserien | 57 | 75% | 75% | +0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
+| LaLiga | 112 | 76% | 75% | +0 | Tiros · Más (4-2, 67%) | Tiros · Menos (6-0, 100%) |
 | Bundesliga | 96 | 77% | 76% | +1 | Tiros · Menos (1-5, 17%) | Goles · Menos (19-3, 86%) |
 | Ligue 1 | 99 | 78% | 77% | +1 | Goles · Otro (3-3, 50%) | Goles · Menos (16-0, 100%) |
 | LaLiga 2 | 101 | 78% | 76% | +2 | Doble oportunidad · Otro (4-2, 67%) | Goles · Menos (19-1, 95%) |
