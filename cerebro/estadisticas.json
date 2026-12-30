@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "total": {
   "n": 2173,
   "g": 1584,
@@ -2173,12 +2173,12 @@
    "estado": "no supera"
   },
   "Doble oportunidad": {
-   "n": 141,
-   "g": 105,
+   "n": 142,
+   "g": 106,
    "p": 36,
-   "tasa": 74.5,
+   "tasa": 74.6,
    "equilibrio": 76.6,
-   "unidades": -4.99,
+   "unidades": -4.74,
    "estado": "no supera"
   },
   "Goles 1.56–2.00": {
