@@ -2172,6 +2172,15 @@
    "unidades": -2.18,
    "estado": "no supera"
   },
+  "Doble oportunidad": {
+   "n": 141,
+   "g": 105,
+   "p": 36,
+   "tasa": 74.5,
+   "equilibrio": 76.6,
+   "unidades": -4.99,
+   "estado": "no supera"
+  },
   "Goles 1.56–2.00": {
    "n": 64,
    "g": 35,
@@ -2179,15 +2188,6 @@
    "tasa": 54.7,
    "equilibrio": 59.7,
    "unidades": -5.15,
-   "estado": "no supera"
-  },
-  "Doble oportunidad": {
-   "n": 140,
-   "g": 104,
-   "p": 36,
-   "tasa": 74.3,
-   "equilibrio": 76.5,
-   "unidades": -5.21,
    "estado": "no supera"
   },
   "Contrario · Córners": {
