@@ -55,7 +55,9 @@ window.__escanear = async function(o){
   if (typeof window.__cyt !== 'function') return 'FALTA CYT: eval(localStorage.getItem("cytcode")) primero';
   const [Y,M,D] = o.desde.split('-').map(Number); const t0=Date.UTC(Y,M-1,D,5,0,0), t1=t0+o.dias*86400000;
   const filas=[], cand=[], fuera=[], log=[], sesgo={TC:[],Y:[]}; let nEv=0;
-  const lee = txt => { const r={}; txt.split('\n').slice(1).forEach(row=>{ const m=row.match(/^(TC|HC|AC|Y) (Más|Menos) ([\d.]+)(?: @([\d.]+))?: P ([\d.]+).*P_aj ([\d.]+)/); if(m) r[m[1]+'|'+m[2]+'|'+m[3]+'|'+(m[4]||'')]={p:+m[5],paj:+m[6]}; }); return r; };
+  const lee = txt => { const r={}; txt.split('\n').slice(1).forEach(row=>{ const m=row.match(/^(TC|HC|AC|Y) (Más|Menos) ([\d.]+)(?: @([\d.]+))?: P ([\d.]+).*P_aj ([\d.]+)/), tp=row.match(/TEMPORADA P ([\d.]+)/); if(m) r[m[1]+'|'+m[2]+'|'+m[3]+'|'+(m[4]||'')]={p:+m[5],paj:+m[6],tp:tp?+tp[1]:null}; }); return r; };
+  // A25 (30/12/2026, solo Pruebas): P que se anota en las PRUEBA de córners y tarjetas = 85 % cuota sin comisión + 15 % nuestra cuenta (tarjetas: la de esta temporada).
+  const pPrueba = (f,l,x) => { const y=f.todas.find(z=>z.m===l.m&&z.L===l.L&&z.d!==l.d), ju=y?100*(1/l.c)/(1/l.c+1/y.c):95.5/l.c; return 'PRUEBAS P '+(0.85*ju+0.15*(x.tp!=null?x.tp:x.paj)).toFixed(1)+' (justo '+ju.toFixed(1)+')'; };
   for (const lg of o.ligas){
     let evs=[];
     try { const j=await api(LIGAS[lg]); evs=(j.data.blocks||[]).flatMap(b=>b.events||[]).filter(e=>e.startTime>=t0&&e.startTime<t1); }
@@ -81,7 +83,7 @@ window.__escanear = async function(o){
           if (/^CYT v1/.test(txt)){
             const r=lee(txt);
             for (const k of ['TC','Y']){ const x=med[k] && r[k+'|Más|'+med[k].L+'|']; if (x) sesgo[k].push(x.p-med[k].po); }
-            filas.push({base, ls, r, chica:/muestra chica/.test(txt)});
+            filas.push({base, ls, todas, r, chica:/muestra chica/.test(txt)});
           } else log.push(base.partido+': '+txt.slice(0,90));
         }
         // (B) Pinnacle
@@ -111,7 +113,7 @@ window.__escanear = async function(o){
       const s = sz[l.m==='Y'?'Y':'TC']; const paj = x.paj + (l.d==='Más' ? -s : s);
       const ven=paj-100/l.c, exig=o.ventajaCYT+(f.chica?3:0)+(l.c>=1.40?1:0);
       if (ven>=exig) (celdaOk(o.celdas, f.base.lg, l.m, l.d, l.L) ? cand : fuera).push(Object.assign({}, f.base, {tipo:'CYT', mercado:l.m+' '+l.d+' '+l.L, cuota:l.c, prob:+paj.toFixed(1), ventaja:+ven.toFixed(1), seccion:l.c>=1.40?'Valor':'Normal',
-        nota:[f.chica?'muestra chica':'', s?('sesgo '+(l.m==='Y'?'Y':'TC')+' '+s.toFixed(1)+' descontado'):'', ven>10?'SOSPECHOSO: revisar árbitro, derbi y bajas':''].filter(Boolean).join('; ')}));
+        nota:[f.chica?'muestra chica':'', s?('sesgo '+(l.m==='Y'?'Y':'TC')+' '+s.toFixed(1)+' descontado'):'', ven>10?'SOSPECHOSO: revisar árbitro, derbi y bajas':'', pPrueba(f,l,x)].filter(Boolean).join('; ')}));
     }
   }
   cand.sort((a,b)=>b.ventaja-a.ventaja);
