@@ -2111,22 +2111,22 @@
    "pago_anticipado": 0
   },
   "Tarjetas": {
-   "n": 107,
-   "g": 82,
+   "n": 108,
+   "g": 83,
    "p": 25,
-   "tasa": 76.6,
+   "tasa": 76.9,
    "equilibrio": 74.6,
-   "unidades": 2.76,
+   "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
   "El más barato del partido": {
-   "n": 2,
-   "g": 2,
+   "n": 3,
+   "g": 3,
    "p": 0,
    "tasa": 100.0,
-   "equilibrio": 71.2,
-   "unidades": 0.81,
-   "estado": "midiendo 2/30"
+   "equilibrio": 73.1,
+   "unidades": 1.11,
+   "estado": "midiendo 3/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2192,21 +2192,21 @@
    "estado": "no supera"
   },
   "Contrario · Córners": {
-   "n": 20,
+   "n": 21,
    "g": 5,
-   "p": 15,
-   "tasa": 25.0,
-   "equilibrio": 30.5,
-   "unidades": -3.33,
-   "estado": "midiendo 20/30"
+   "p": 16,
+   "tasa": 23.8,
+   "equilibrio": 30.6,
+   "unidades": -4.33,
+   "estado": "midiendo 21/30"
   },
   "Doble oportunidad": {
-   "n": 149,
-   "g": 111,
+   "n": 150,
+   "g": 112,
    "p": 38,
-   "tasa": 74.5,
-   "equilibrio": 76.5,
-   "unidades": -5.07,
+   "tasa": 74.7,
+   "equilibrio": 76.6,
+   "unidades": -4.8,
    "estado": "no supera"
   },
   "Goles 1.56–2.00": {
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 367,
-   "g": 258,
+   "n": 368,
+   "g": 259,
    "p": 109,
-   "tasa": 70.3,
+   "tasa": 70.4,
    "equilibrio": 73.1,
-   "unidades": -12.65,
+   "unidades": -12.35,
    "estado": "no supera"
   },
   "Córners": {
@@ -2255,12 +2255,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 585,
-   "g": 354,
-   "p": 231,
-   "tasa": 60.5,
+   "n": 589,
+   "g": 357,
+   "p": 232,
+   "tasa": 60.6,
    "equilibrio": 67.4,
-   "unidades": -58.94,
+   "unidades": -58.68,
    "estado": "grupo de control"
   }
  },
