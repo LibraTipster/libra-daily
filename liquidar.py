@@ -2,8 +2,10 @@
 """Liquidación AUTOMÁTICA de picks de Libra.
 Lee las propuestas con Resultado = Pendiente en Notion, busca el resultado real (ESPN) de los partidos
 terminados, evalúa la selección y escribe Ganó / Perdió / Nulo + el dato real, en Propuestas Claude y en Picks de Claude.
+Fuentes: ESPN y LiveScore (30/12/2026: LiveScore reemplaza a FotMob, que bloquea a GitHub con 403). Si las dos tienen el partido, deben
+dar el mismo resultado; si no coinciden, el pick queda pendiente para la tarea de la laptop (SofaScore).
 Solo liquida partidos TERMINADOS. Si el dato no es verificable (las partes no cuadran con el total) no liquida y lo deja anotado.
-Env: NOTION_TOKEN. Opcionales: DRY=1 (no escribe), DAYS_BACK (por defecto 14)."""
+Env: NOTION_TOKEN. Opcionales: DRY=1 (no escribe), DAYS_BACK (por defecto 14), COMPARAR=días (prueba: no escribe nada)."""
 import functools, datetime as dt, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
 PROP_DS = "3355f707-917c-48ef-b5bc-0fe8c66fcd89"
@@ -80,6 +82,7 @@ ALIAS = {"basilea": "basel", "grasshoppers": "grasshopper", "copenhagen": "koben
          "macedonia del norte": "north macedonia", "azerbaiyan": "azerbaijan", "bosnia y herzegovina": "bosnia herzegovina",
          "bosnia and herzegovina": "bosnia herzegovina",
          "athletic bilbao": "athletic club", "athletic de bilbao": "athletic club", "betis balompie": "betis",
+         "dhj difaa hassani jdidi": "difaa el jadida", "maghreb association sportive de fes": "mas fes", "wac casablanca": "wydad casablanca",
          "aarhus gf": "agf", "aarhus": "agf", "estrella roja": "red star belgrade", "crvena zvezda": "red star belgrade"}
 
 
@@ -362,6 +365,7 @@ def build_match(ev, summ, home, away):
     hay = {x.get("name") for k in range(2) for x in teams[k]["st"]}
     falta = {s for s in key if key[s] not in hay}
     falta |= {s for s in ("corners", "shots", "fouls") if tot[s] == [0, 0]}
+    if tot["sot"] == [0, 0] and sum(tot["shots"]) >= 5: falta.add("sot")   # 30/12/2026: 0-0 a puerta con más de 5 remates (LiveScore daba 4-2 y 6-3)
     if "shots" in falta and "corners" in falta: falta |= set(key)
     m["missing"] = falta
     # verificación: mitades suman el total
@@ -402,99 +406,112 @@ def football_value(m, r):
 
 
 
-# ---------------------------------------------------------------- respaldo: FotMob (cubre ligas que ESPN no tiene: Suiza, Chipre, etc.)
-_fm = {}
-FM_KEYS = {"corners": "corners", "shots": "total_shots", "sot": "ShotsOnTarget", "offsides": "Offsides", "fouls": "fouls",
-           "yellow": "yellow_cards", "red": "red_cards"}
+# ---------------------------------------------------------------- segunda fuente: LiveScore (30/12/2026, en lugar de FotMob)
+# Responde desde GitHub sin clave y cubre ligas que ESPN no tiene (Israel, Portugal 2, Marruecos, Argelia, Jamaica...) y tenis Challenger.
+LS = "https://prod-public-api.livescore.com/v1/api/app"
+_ls = {}
+LS_KEYS = {"corners": ("Cos",), "shots": ("Shon", "Shof", "Shbl"), "sot": ("Shon",), "offsides": ("Ofs",), "fouls": ("Fls",),
+           "yellow": ("Ycs",), "red": ("Rcs", "YRcs")}
+LS_FIN = {"FT", "AET", "AP"}
 
 
-def fm_matches(d):
-    k = d.strftime("%Y%m%d")
-    if k not in _fm:
-        j = http(f"https://www.fotmob.com/api/data/matches?date={k}&timezone=America%2FBogota&ccode3=COL")
-        out = []
-        for l in (j or {}).get("leagues", []) or []:
-            for m in l.get("matches", []) or []:
-                out.append(m)
-        _fm[k] = out
-    return _fm[k]
+def ls_get(ruta):
+    if ruta not in _ls: _ls[ruta] = http(f"{LS}/{ruta}") or {}
+    return _ls[ruta]
 
 
-def fm_find(home, away, d, hora=""):
-    ms = []
+def ls_dia(deporte, d):
+    return [e for st in ls_get(f"date/{deporte}/{d:%Y%m%d}/-5?MD=1").get("Stages") or [] for e in st.get("Events") or [] if e.get("T1") and e.get("T2")]
+
+
+def ls_hora(e):
+    """Hora de Lima (la consulta pide -5)."""
+    try: return dt.datetime.strptime(str(e["Esd"]), "%Y%m%d%H%M%S")
+    except Exception: return None
+
+
+def hora_lima(d, hora):
+    m = re.match(r"\s*(\d{1,2}):(\d{2})\s*([ap]?)", (hora or "").lower())
+    if not m or int(m.group(1)) > 23: return None
+    h = int(m.group(1))
+    if m.group(3): h = h % 12 + (12 if m.group(3) == "p" else 0)
+    return dt.datetime.combine(d, dt.time(h, int(m.group(2))))
+
+
+def ls_find(home, away, d, hora=""):
+    """(evento, invertido) o None. Más estricto que ESPN porque LiveScore trae muchos más partidos: los dos nombres casi iguales, o uno casi
+    igual y el otro parecido a la misma hora. Si dos partidos distintos encajan igual, ninguno."""
+    exp, buenos, otra = hora_lima(d, hora), [], []
     for off in (0, 1, -1):
-        ms += fm_matches(d + dt.timedelta(days=off))
-    exp = None
-    mh = re.match(r"\s*(\d{1,2}):(\d{2})", hora or "")
-    if mh:
-        exp = dt.datetime.combine(d, dt.time(int(mh.group(1)), int(mh.group(2))), tzinfo=dt.timezone.utc) + dt.timedelta(hours=5)
-    best = None
-    for m in ms:
-        try:
-            hn, an = m["home"]["name"], m["away"]["name"]
-        except Exception:
-            continue
-        if exp is not None:
-            try: gap = abs((dt.datetime.fromisoformat(m["status"]["utcTime"].replace("Z", "+00:00")) - exp).total_seconds())
-            except Exception: continue
-            if gap > 3 * 3600: continue
-        s_d = min(sim(home, hn), sim(away, an)); s_s = min(sim(home, an), sim(away, hn))
-        s = max(s_d, s_s)
-        if s >= 0.5 and (best is None or s > best[0]):
-            best = (s, m, s_s > s_d)
-    return best
-
-
-def fm_stat(det, period, key):
-    try:
-        for g in det["content"]["stats"]["Periods"][period]["stats"]:
-            for s in g.get("stats", []):
-                if s.get("key") == key and isinstance(s.get("stats"), list) and len(s["stats"]) == 2:
-                    return [int(float(x)) for x in s["stats"]]
-    except Exception:
-        pass
+        for e in ls_dia("soccer", d + dt.timedelta(days=off)):
+            hn, an, ko = e["T1"][0].get("Nm", ""), e["T2"][0].get("Nm", ""), ls_hora(e)
+            dr_, iv_ = (sim(home, hn), sim(away, an)), (sim(home, an), sim(away, hn))
+            inv = min(iv_) > min(dr_); par = iv_ if inv else dr_
+            if min(par) < 0.5: continue
+            gap = abs((ko - exp).total_seconds()) if ko and exp else None
+            exacto = mismo_equipo(home, an if inv else hn) + mismo_equipo(away, hn if inv else an)
+            nota = (min(par), exacto, e.get("Eps") in LS_FIN)
+            if gap is None:
+                if min(par) >= 0.8 and ko and ko.date() == d: buenos.append((nota, e, inv))
+            elif gap <= 3 * 3600:
+                if min(par) >= 0.8 or (max(par) >= 0.8 and gap <= 600): buenos.append((nota, e, inv))
+            elif min(par) >= 0.9: otra.append((nota, e, inv))
+    for lista in (buenos, otra):
+        if not lista: continue
+        lista.sort(key=lambda x: x[0], reverse=True)
+        if len(lista) > 1 and lista[0][0] == lista[1][0] and lista[0][1]["Eid"] != lista[1][1]["Eid"]: return None
+        return lista[0][1], lista[0][2]
     return None
 
 
-def fm_build(m, swapped, det):
-    """Misma estructura que build_match, con datos de FotMob. Lado 0 = local del pick.
-    'missing' = estadísticas que FotMob no trae (no se liquida con ellas); 'ok' por mitad solo si FH+SH == total."""
-    hs, as_ = int(m["home"].get("score") or 0), int(m["away"].get("score") or 0)
-    sc = [as_, hs] if swapped else [hs, as_]
-    teams = [{"name": "", "tid": "", "st": [], "score": sc[0], "ls": []}, {"name": "", "tid": "", "st": [], "score": sc[1], "ls": []}]
-    tot, per, ok, missing = {}, {s: {"FH": [0, 0], "SH": [0, 0]} for s in FM_KEYS}, {}, set()
-    rv = (lambda x: x[::-1] if x else x) if swapped else (lambda x: x)
-    for s, key in FM_KEYS.items():
-        a = rv(fm_stat(det, "All", key))
-        if a is None:
-            if s != "red": missing.add(s)  # FotMob omite tarjetas rojas cuando no hubo
-            tot[s] = [0, 0]; ok[s] = (s == "red")
-            continue
-        tot[s] = a
-        fh, sh = rv(fm_stat(det, "FirstHalf", key)), rv(fm_stat(det, "SecondHalf", key))
-        if fh and sh and [fh[i] + sh[i] for i in range(2)] == a:
-            per[s]["FH"], per[s]["SH"] = fh, sh; ok[s] = True
-        else:
-            ok[s] = False
-    ok["goals"] = False  # goles por mitad no verificables en este respaldo (el total sí se usa)
-    return {"fin": True, "teams": teams, "tot": tot, "per": per, "ok": ok, "missing": missing, "src": "fotmob"}
+def ls_entero(e, k):
+    try: return int(e[k])
+    except Exception: return None
 
 
-def eval_football_fm(p, home, away, d):
-    f = fm_find(home, away, d, p.get("hora", ""))
-    if not f: return None, None, "partido no encontrado (ESPN ni FotMob)"
-    _, m, swapped = f
-    st = m.get("status", {})
-    if st.get("cancelled") or (st.get("reason") or {}).get("shortKey") in ("postponed_short", "canceled_short", "cancelled_short"):
-        try: ko = dt.datetime.fromisoformat(st["utcTime"].replace("Z", "+00:00"))
-        except Exception: ko = None
-        if ko and dt.datetime.now(dt.timezone.utc) > ko + dt.timedelta(hours=3):
-            return "NULO", None, "partido aplazado/cancelado (FotMob)"
-        return None, None, "no terminado"
-    if not st.get("finished"): return None, None, "no terminado"
-    det = http(f"https://www.fotmob.com/api/data/matchDetails?matchId={m['id']}")
-    if not det: return None, None, "sin detalle FotMob"
-    return None, fm_build(m, swapped, det), ""
+def ls_build(e, inv, con_estad):
+    """Misma estructura que build_match, con datos de LiveScore. Lado 0 = local del pick. Goles de los 90 minutos (Tr1OR/Tr2OR), sin prórroga."""
+    a, b = ("2", "1") if inv else ("1", "2")
+    sc = [ls_entero(e, f"Tr{x}OR") if ls_entero(e, f"Tr{x}OR") is not None else (ls_entero(e, f"Tr{x}") if e.get("Eps") == "FT" else None) for x in (a, b)]
+    if None in sc: return None
+    ht = [ls_entero(e, f"Trh{x}") for x in (a, b)]
+    g_ok = None not in ht and all(0 <= ht[k] <= sc[k] for k in range(2))
+    teams = [{"name": "", "tid": "", "st": [], "score": sc[k], "ls": [ht[k], sc[k] - ht[k]] if g_ok else []} for k in range(2)]
+    tot, per = {s: [0, 0] for s in LS_KEYS}, {s: {"FH": [0, 0], "SH": [0, 0]} for s in LS_KEYS}
+    ok, falta = {s: False for s in LS_KEYS}, set(LS_KEYS)
+    if con_estad and e.get("Eps") == "FT":   # con prórroga las estadísticas incluyen los 120 minutos: no sirven
+        j = ls_get(f"statistics/soccer/{e['Eid']}")
+        st = {str(x.get("Tnb")): x for x in j.get("Stat") or []}
+        if "1" in st and "2" in st:
+            suma = lambda x, s: sum(int(x.get(c) or 0) for c in LS_KEYS[s])
+            pst = {str(y.get("Tnb")): x for x in j.get("PStat") or [] for y in x.values()}
+            for s in LS_KEYS:
+                tot[s] = [suma(st[x], s) for x in (a, b)]
+                for m_, n_ in (("FH", "1"), ("SH", "2")): per[s][m_] = [suma((pst.get(x) or {}).get(n_) or {}, s) for x in (a, b)]
+                ok[s] = all(per[s]["FH"][k] + per[s]["SH"][k] == tot[s][k] for k in range(2))
+            falta = {s for s in ("corners", "shots", "fouls", "sot") if tot[s] == [0, 0]}   # un cero de los dos equipos es "sin dato"
+            if tot["yellow"] == [0, 0]: falta |= {"yellow", "red"}
+            if "corners" in falta and "shots" in falta: falta = set(LS_KEYS)
+    ok["goals"] = g_ok
+    return {"fin": True, "teams": teams, "tot": tot, "per": per, "ok": ok, "missing": falta, "src": "LiveScore"}
+
+
+def ls_dos(e, inv):
+    """Como dos_arriba, con los goles de LiveScore (cada gol trae el marcador). None si el último no cuadra con el final."""
+    if e.get("Eps") != "FT": return None
+    gs = []
+    def mira(l):
+        for i in l:
+            if i.get("Incs"): mira(i["Incs"])
+            if isinstance(i.get("Sc"), list) and len(i["Sc"]) == 2: gs.append((sum(i["Sc"]), int(i.get("Min") or 0), tuple(i["Sc"])))
+    for l in (ls_get(f"incidents/soccer/{e['Eid']}").get("Incs") or {}).values(): mira(l)
+    gs = sorted(set(gs)); fin = (ls_entero(e, "Tr1"), ls_entero(e, "Tr2"))
+    if not gs or gs[-1][2] != fin or sorted({g[0] for g in gs}) != list(range(1, sum(fin) + 1)) or len({g[2] for g in gs}) != sum(fin): return None
+    out = [None, None]
+    for _, mi, (x, y) in gs:
+        for k, dif in ((0, x - y), (1, y - x)):
+            if dif >= 2 and out[k] is None: out[k] = (mi, (x, y))
+    return [None if z is None else (z[0], z[1][::-1]) for z in out[::-1]] if inv else out
 
 
 def dos_arriba(ev, summ, teams):
@@ -533,67 +550,104 @@ def gana_con_dos(p, home, away, m, dos):
     return "Perdió", f"marcador {g[0]}-{g[1]} (no ganó ni fue 2 arriba)"
 
 
-def eval_football(p):
-    d = dt.date.fromisoformat(p["fecha"][:10])
-    if not equipos(p["partido"]): return None, "partido sin formato"
-    home, away = equipos(p["partido"])
-    f = find_event(home, away, d, p.get("hora", ""))
-    if f:
-        _, ev, swapped = f
-        stt = ev["competitions"][0]["status"]["type"]
-        if stt.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_CANCELLED"):
-            return "Nulo", "partido aplazado/cancelado (ESPN)"
-        if not stt.get("completed"): return None, "no terminado"
-        summ = detail(ev["id"])
-        if not summ: return None, "sin detalle ESPN"
-        m = build_match(ev, summ, home, away)
-    else:
-        res0, m, info0 = eval_football_fm(p, home, away, d)
-        if res0 == "NULO": return "Nulo", info0
-        if m is None: return None, info0
-    if "GANA CON 2 GOLES" in (p.get("argumento") or ""):
-        return gana_con_dos(p, home, away, m, dos_arriba(ev, summ, m["teams"]) if f else None)
+def resolver(p, home, away, m, dos):
+    """Decide la selección con los datos de UNA fuente. dos = función que dice si algún lado fue 2 goles arriba. Devuelve (resultado, dato, valor)."""
+    if "GANA CON 2 GOLES" in (p.get("argumento") or ""): return gana_con_dos(p, home, away, m, dos()) + (None,)
     r = parse(p["seleccion"], home, away)
     n = norm(p["seleccion"])
-    T = m["teams"]
+    T = m["teams"]; falta = m.get("missing", set())
+    s0, s1 = T[0]["score"], T[1]["score"]
     if p["mercado"] == "Doble oportunidad" or "doble oportunidad" in n:
+        if r["per"] != "All": return None, "selección no interpretada", None
         body = n.replace("doble oportunidad", " ")
         ld = lado(body, home, away); N_ = body.split()
         hs_ = ld == "home" or any(w in N_ for w in toks(home)); as__ = ld == "away" or any(w in N_ for w in toks(away))
         if hs_ and as__ and ld in ("home", "away") and "empate" in body and "sin empate" not in body: hs_, as__ = ld == "home", ld == "away"
         draw_ = bool(re.search(r"empate|empata", body)) and "sin empate" not in body
-        s0, s1 = T[0]["score"], T[1]["score"]
         if draw_ and hs_ and not as__: cond = s0 >= s1
         elif draw_ and as__ and not hs_: cond = s1 >= s0
         elif (not draw_) and hs_ and as__: cond = s0 != s1
-        else: return None, "selección no interpretada"
-        return ("Ganó" if cond else "Perdió"), f"marcador {s0}-{s1} (doble oportunidad)"
+        else: return None, "selección no interpretada", None
+        return ("Ganó" if cond else "Perdió"), f"marcador {s0}-{s1} (doble oportunidad)", None
+    if p["mercado"] == "Ganador":   # solo "Gana <equipo>" en los 90 minutos, sin nada más escrito
+        mg = re.fullmatch(r"gana (.+)", n)
+        k = [mismo_equipo(mg.group(1), x) for x in (home, away)] if mg else []
+        if sum(k) != 1: return None, "selección no interpretada", None
+        return ("Ganó" if (s0 > s1 if k[0] else s1 > s0) else "Perdió"), f"marcador {s0}-{s1}", None
     if r["stat"] == "btts":
-        if ("tarjeta" in n or p["mercado"] == "Tarjetas") and {"yellow", "red"} & m.get("missing", set()): return None, "estadística no disponible (ni ESPN ni FotMob)"
         if "tarjeta" in n or p["mercado"] == "Tarjetas":
+            if {"yellow", "red"} & falta: return None, "estadística no disponible", None
             ch = m["tot"]["yellow"][0] + m["tot"]["red"][0]; ca = m["tot"]["yellow"][1] + m["tot"]["red"][1]
             cond = (not (ch >= 2 and ca >= 2)) if re.search(r"no reciben", n) else (ch >= 1 and ca >= 1)
-            return ("Ganó" if cond else "Perdió"), f"tarjetas {ch}-{ca}"
+            return ("Ganó" if cond else "Perdió"), f"tarjetas {ch}-{ca}", 0
         mi = r.get("per", "All")
-        if mi != "All" and not (m["ok"].get("goals") and all(len(x["ls"]) >= 2 for x in T)): return None, "marcador por mitad no verificable"
+        if mi != "All" and not (m["ok"].get("goals") and all(len(x["ls"]) >= 2 for x in T)): return None, "marcador por mitad no verificable", None
         g = [x["score"] if mi == "All" else x["ls"][0 if mi == "FH" else 1] for x in T]
         cond = g[0] >= 1 and g[1] >= 1
         if re.search(r"\bno\b", n) and "sí" not in p["seleccion"].lower(): cond = not cond
-        return ("Ganó" if cond else "Perdió"), f"marcador {'' if mi == 'All' else '1T ' if mi == 'FH' else '2T '}{g[0]}-{g[1]}"
-    if "line" not in r or "dir" not in r or r["stat"] == "?": return None, "selección no interpretada"
-    if r["scope"] == "?": return None, "equipo de la selección no identificado"
-    need = {"corners": ["corners"], "cards": ["yellow", "red"], "shots": ["shots"], "sot": ["sot"], "offsides": ["offsides"], "fouls": ["fouls"]}.get(r["stat"], [])
-    if f and any(x in m.get("missing", set()) for x in need):   # ESPN no la tiene: probar FotMob, y solo si el marcador es el mismo
-        m2 = eval_football_fm(p, home, away, d)[1]
-        if m2 and [x["score"] for x in m2["teams"]] == [x["score"] for x in T]: m = m2
-    if any(x in m.get("missing", set()) for x in need): return None, "estadística no disponible (ni ESPN ni FotMob)"
+        return ("Ganó" if cond else "Perdió"), f"marcador {'' if mi == 'All' else '1T ' if mi == 'FH' else '2T '}{g[0]}-{g[1]}", None
+    if "line" not in r or "dir" not in r or r["stat"] == "?": return None, "selección no interpretada", None
+    if r["scope"] == "?": return None, "equipo de la selección no identificado", None
+    if any(x in falta for x in ESTAD.get(r["stat"], [])): return None, "estadística no disponible", None
     v, txt_, ok = football_value(m, r)
-    if v is None: return None, "selección no interpretada"
-    if not ok: return None, "dato por mitad no verificable en ESPN"
-    return verdict(v, r), f"{txt_} → {v} vs {r['line']}"
+    if v is None: return None, "selección no interpretada", None
+    if not ok: return None, "dato por mitad no verificable", None
+    return verdict(v, r), f"{txt_} → {v} vs {r['line']}", None if r["stat"] == "goals" else abs(v - r["line"])
 
 
-# ---------------------------------------------------------------- tenis (ESPN)
+ESTAD = {"corners": ["corners"], "cards": ["yellow", "red"], "shots": ["shots"], "sot": ["sot"], "offsides": ["offsides"], "fouls": ["fouls"]}
+SOLO_LS = False   # solo para COMPARAR: hace como si ESPN no existiera
+
+
+def eval_football(p):
+    """ESPN y LiveScore resuelven por separado. Si las dos tienen el dato, deben coincidir. LiveScore sola basta en goles y ganador (170 de 170
+    marcadores iguales a los de ESPN); en córners, tarjetas y remates a veces cuenta 1 más o 1 menos, así que sola solo vale con margen."""
+    d = dt.date.fromisoformat(p["fecha"][:10])
+    if not equipos(p["partido"]): return None, "partido sin formato"
+    home, away = equipos(p["partido"])
+    f = None if SOLO_LS else find_event(home, away, d, p.get("hora", ""))
+    x = ls_find(home, away, d, p.get("hora", ""))
+    if not f and not x: return None, "partido no encontrado (ESPN ni LiveScore)"
+    ahora = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=5)
+    ko = ls_hora(x[0]) if x else None
+    r1 = r2 = None; espera = ""
+    st = parse(p["seleccion"], home, away)["stat"]
+    con_estad = st in ESTAD or (st == "btts" and ("tarjeta" in norm(p["seleccion"]) or p["mercado"] == "Tarjetas"))
+    if x:
+        e, inv = x
+        if e.get("Eps") in LS_FIN:
+            m2 = ls_build(e, inv, con_estad)
+            r2 = resolver(p, home, away, m2, lambda: ls_dos(e, inv)) if m2 else None
+        elif e.get("Eps") in ("Postp.", "Canc."):
+            if not f: return ("Nulo", "partido aplazado/cancelado (LiveScore)") if ko and ahora > ko + dt.timedelta(hours=3) else (None, "no terminado")
+        else: espera = "no terminado"
+    if f:
+        _, ev, _ = f
+        stt = ev["competitions"][0]["status"]["type"]
+        if stt.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED", "STATUS_CANCELLED"):
+            if r2: return None, "ESPN dice aplazado y LiveScore, terminado"
+            return "Nulo", "partido aplazado/cancelado (ESPN)"
+        if not stt.get("completed"):
+            if not (r2 and ko and ahora > ko + dt.timedelta(hours=5)): return None, "no terminado"   # si ESPN se quedó atrás varias horas, vale LiveScore
+        elif re.search(r"AET|PEN|OT", stt.get("name") or ""):
+            espera = espera or "partido con prórroga: ESPN no separa los 90 minutos"   # su marcador suma la prórroga y Betano paga los 90 minutos
+        else:
+            summ = detail(ev["id"])
+            if summ:
+                m = build_match(ev, summ, home, away); r1 = resolver(p, home, away, m, lambda: dos_arriba(ev, summ, m["teams"]))
+    a, b = r1 and r1[0], r2 and r2[0]
+    if a and b:
+        if a != b: return None, f"ESPN y LiveScore no coinciden ({r1[1]} / {r2[1]})"
+        return a, r1[1]
+    if a: return a, r1[1]
+    if b:
+        mar = r2[2]
+        if mar is not None and mar < (2.5 if st in ("shots", "sot") else 1.5): return None, "una sola fuente y por poco margen"
+        return b, r2[1] + " · Fuente: LiveScore"
+    return None, espera or (r1 or r2 or (None, "sin detalle"))[1]
+
+
+# ---------------------------------------------------------------- tenis (ESPN y LiveScore)
 _tn = {}
 
 
@@ -609,6 +663,13 @@ def tennis_matches(d):
                 for g in ev.get("groupings", []):
                     if not re.search(r"Singles|Doubles", g.get("grouping", {}).get("displayName", "")): continue
                     out += g.get("competitions", [])
+    if SOLO_LS: out = []
+    for off in (0, 1, -1):   # LiveScore, con la misma forma que ESPN (cubre Challenger y todos los dobles)
+        for e in ls_dia("tennis", d + dt.timedelta(days=off)):
+            es = {"FT": "STATUS_FINAL", "Ret.": "STATUS_RETIRED", "W.O.": "STATUS_WALKOVER"}.get(e.get("Eps"), "STATUS_SCHEDULED")
+            out.append({"fuente": "LiveScore", "status": {"type": {"name": es}}, "competitors": [
+                {"athlete": {"displayName": " / ".join(x.get("Nm", "") for x in e[f"T{k}"])}, "winner": e.get("Ewt") == k,
+                 "linescores": [{"value": e[f"Tr{k}S{i}"]} for i in range(1, 6) if f"Tr{k}S{i}" in e]} for k in (1, 2)]})
     return out
 
 
@@ -642,30 +703,40 @@ def eval_tennis(p):
         retired = stt != "STATUS_FINAL"
         n = norm(p["seleccion"])
         mk = norm(p["mercado"])
+        if stt == "STATUS_FINAL" and (len(sets[0]) != len(sets[1]) or nsets < 2): return None, "marcador de tenis incompleto"
+        fu = " · Fuente: LiveScore" if c.get("fuente") else ""
         who = None
         for i in range(2):
             if sim(nm[i], p["seleccion"]) >= 0.5 or any(t in n for t in toks(nm[i])): who = i if who is None else who
-        info = f"{nm[0]} {'-'.join(map(str, sets[0]))} / {nm[1]} {'-'.join(map(str, sets[1]))}" + (" (retiro)" if retired else "")
+        info = f"{nm[0]} {'-'.join(map(str, sets[0]))} / {nm[1]} {'-'.join(map(str, sets[1]))}" + (" (retiro)" if retired else "") + fu
         if "games" in mk or "juegos" in mk:
             r = parse(p["seleccion"], a, b)
             if "line" not in r: return None, "selección no interpretada"
             if retired: return "Nulo", info + " — partido incompleto"
+            if who is not None or "handicap" in n: return None, "mercado de tenis no interpretado"   # hándicap o juegos de un jugador, no el total
+            if len(sets[0]) == 3 and max(sets[0][2], sets[1][2]) >= 10: return None, "súper tie-break: revisar regla de la casa"
             si = 0 if re.search(r"primer set|1er set|set 1\b|1 set\b", n) else 1 if re.search(r"segundo set|2do set|set 2\b|2 set\b", n) else None
             if si is not None:
                 if len(sets[0]) <= si or len(sets[1]) <= si: return None, "set no jugado"
                 g1 = sets[0][si] + sets[1][si]
                 return verdict(g1, r), f"{info} → set {si + 1}: {g1} games vs {r['line']}"
             return verdict(tot_games, r), f"{info} → {tot_games} games vs {r['line']}"
-        if "set" in mk and "total" in mk: return None, "total de sets: lo cubre la tarea diaria"
+        if "set" in mk and "total" in mk:
+            r = parse(p["seleccion"], a, b)
+            if "line" not in r or "dir" not in r or who is not None: return None, "selección no interpretada"
+            if retired: return "Nulo", info + " — partido incompleto"
+            return verdict(nsets, r), f"{info} → {nsets} sets vs {r['line']}"
         if "set" in mk and who is not None:
             if retired: return "Nulo", info + " — partido incompleto"
+            if re.search(r"\d-\d|\d [0-3]\b|primer|segundo|set \d|\bno\b|handicap|ambos", n): return None, "mercado de tenis no interpretado"
             won = sum(1 for s1, s2 in zip(sets[who], sets[1 - who]) if s1 > s2)
             return ("Ganó" if won >= 1 else "Perdió"), f"{info} → sets ganados {won}"
         if "ganador" in mk and who is not None:
             if retired: return None, "retiro: revisar regla de la casa"
+            if re.search(r"\d|handicap|\bset\b", n): return None, "mercado de tenis no interpretado"
             return ("Ganó" if w[who] else "Perdió"), info
         return None, "mercado de tenis no interpretado"
-    return None, "partido de tenis no encontrado en ESPN"
+    return None, "partido de tenis no encontrado (ESPN ni LiveScore)"
 
 
 # ---------------------------------------------------------------- principal
@@ -709,7 +780,7 @@ TICKETS_DS = "fc8da454-4736-4e6e-a8a1-2b90a082fd7c"  # Tickets Libra (tickets pu
 
 
 def liquidar_tickets():
-    """Tickets publicados (Tickets Libra, Resultado = Pendiente): mismo motor que las propuestas (ESPN/FotMob).
+    """Tickets publicados (Tickets Libra, Resultado = Pendiente): mismo motor que las propuestas (ESPN y LiveScore).
     Solo tickets simples (un partido): los combinados con ' + ' quedan para marcarse a mano.
     El boleto diario del Free lee de aqui los tickets del Premium que ganaron. El log no lleva nombres (repo publico)."""
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
@@ -807,7 +878,50 @@ def revisar(dias):
     log(f"REVISIÓN: {esp} filas espejo en el registro publicado")
 
 
+def comparar(dias):
+    """Prueba (30/12/2026): vuelve a resolver lo YA liquidado (casi todo por la laptop con SofaScore) y cuenta en cuánto coincide. No escribe nada.
+    Dos vueltas: solo con LiveScore y con las dos fuentes. El log lleva códigos de fila, no nombres (repo público)."""
+    global SOLO_LS
+    import collections, concurrent.futures as cf
+    today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
+    flt = {"and": [{"or": [{"property": "Resultado", "select": {"equals": x}} for x in ("Ganó", "Perdió", "Nulo")]},
+                   {"or": [{"property": "Deporte", "select": {"equals": x}} for x in ("Fútbol", "Tenis")]},
+                   {"property": "Fecha", "date": {"on_or_after": (today - dt.timedelta(days=dias)).isoformat()}},
+                   {"property": "Fecha", "date": {"before": today.isoformat()}}]}
+    filas = []
+    for pg in query_all(PROP_DS, flt):
+        pr = pg["properties"]
+        filas.append({k: txt(pr.get(c)) or "" for k, c in (("partido", "Partido"), ("seleccion", "Selección"), ("mercado", "Mercado"), ("deporte", "Deporte"),
+                      ("fecha", "Fecha"), ("hora", "Hora"), ("argumento", "Argumento"), ("resultado", "Resultado"), ("dato", "Dato real"))} | {"id": pg["id"].replace("-", "")})
+    dias_ = sorted({dt.date.fromisoformat(p["fecha"][:10]) + dt.timedelta(days=o) for p in filas for o in (-1, 0, 1)})
+    with cf.ThreadPoolExecutor(6) as ex:
+        list(ex.map(scoreboard, dias_)); list(ex.map(lambda d: ls_dia("soccer", d), dias_)); list(ex.map(lambda d: ls_dia("tennis", d), dias_))
+    log(f"COMPARAR {dias} días: {len(filas)} filas ya resueltas; LiveScore dio {sum(len(ls_dia('soccer', d)) for d in dias_)} partidos de fútbol")
+    def una(p):
+        try: return eval_football(p) if p["deporte"] == "Fútbol" else eval_tennis(p)
+        except Exception as e: return None, f"error: {type(e).__name__} {e}"
+    for SOLO_LS in (True, False):
+        with cf.ThreadPoolExecutor(6) as ex: rs = list(ex.map(una, filas))
+        c, porque = collections.defaultdict(collections.Counter), collections.Counter()
+        for p, (res, info) in zip(filas, rs):
+            k = f"{p['deporte']} {p['mercado']}"
+            c[k]["igual" if res == p["resultado"] else "sin resolver" if res is None else "DISTINTO"] += 1
+            if res is None: porque[re.sub(r"\(.*", "", info)] += 1
+            elif res != p["resultado"]: log(f"  DISTINTO {p['id']} {p['fecha'][:10]} {k}: estaba {p['resultado']}, sale {res}" + (f" | {info} | antes: {p['dato'][:120]}" if p["deporte"] == "Fútbol" and not re.search(r"\bvs\.? [A-Za-z]", p["dato"]) else ""))
+        log(("SOLO LIVESCORE" if SOLO_LS else "LAS DOS FUENTES") + ": " + str(dict(sum((x for x in c.values()), collections.Counter()))))
+        for k in sorted(c): log(f"    {k}: {dict(c[k])}")
+        for k, n_ in porque.most_common(12): log(f"    sin resolver · {k}: {n_}")
+    resumen()
+
+
+def resumen():
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write("```\n" + "\n".join(LOG[-140:]) + "\n```\n")
+
+
 def main():
+    if int(os.environ.get("COMPARAR") or 0): return comparar(int(os.environ["COMPARAR"]))
     if int(os.environ.get("REVISAR") or 0): return revisar(int(os.environ["REVISAR"]))
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
@@ -892,9 +1006,7 @@ def main():
     except (RuntimeError, SystemExit) as e:
         log("AVISO: no se pudo procesar Tickets Libra (¿la integración de Notion tiene acceso a esa base?) " + str(e)[:120])
     # resumen para el log de Actions
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-            f.write("```\n" + "\n".join(LOG[-80:]) + "\n```\n")
+    resumen()
 
 
 if __name__ == "__main__":
