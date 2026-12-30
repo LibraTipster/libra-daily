@@ -5,7 +5,7 @@ terminados, evalúa la selección y escribe Ganó / Perdió / Nulo + el dato rea
 Fuentes: ESPN y LiveScore (30/12/2026: LiveScore reemplaza a FotMob, que bloquea a GitHub con 403). Si las dos tienen el partido, deben
 dar el mismo resultado; si no coinciden, el pick queda pendiente para la tarea de la laptop (SofaScore).
 Solo liquida partidos TERMINADOS. Si el dato no es verificable (las partes no cuadran con el total) no liquida y lo deja anotado.
-Env: NOTION_TOKEN. Opcionales: DRY=1 (no escribe), DAYS_BACK (por defecto 14), COMPARAR=días (prueba: no escribe nada)."""
+Env: NOTION_TOKEN. Opcionales: DRY=1 (no escribe), DAYS_BACK (por defecto 14), COMPARAR=días o desde-hasta, p. ej. 45-15 (prueba: no escribe nada)."""
 import functools, datetime as dt, difflib, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
 PROP_DS = "3355f707-917c-48ef-b5bc-0fe8c66fcd89"
@@ -306,8 +306,8 @@ def build_match(ev, summ, home, away):
     names = [c["team"].get("displayName", "") for c in hdr]
     idx = [1, 0] if min(sim(home, names[1]), sim(away, names[0])) > min(sim(home, names[0]), sim(away, names[1])) else [0, 1]
     box = {}
-    for t in summ["boxscore"]["teams"]:
-        box[str(t["team"]["id"])] = t["statistics"]
+    for t in (summ.get("boxscore") or {}).get("teams") or []:
+        box[str(t["team"]["id"])] = t.get("statistics") or []   # 30/12/2026: en ligas chicas ESPN no la trae; antes daba error y el pick quedaba pendiente
     # los competitors del header traen 'id' del equipo
     teams = []
     for k in range(2):
@@ -878,16 +878,17 @@ def revisar(dias):
     log(f"REVISIÓN: {esp} filas espejo en el registro publicado")
 
 
-def comparar(dias):
+def comparar(rango):
     """Prueba (30/12/2026): vuelve a resolver lo YA liquidado (casi todo por la laptop con SofaScore) y cuenta en cuánto coincide. No escribe nada.
     Dos vueltas: solo con LiveScore y con las dos fuentes. El log lleva códigos de fila, no nombres (repo público)."""
     global SOLO_LS
     import collections, concurrent.futures as cf
+    dias, hasta = (int(x) for x in (rango.split("-") if "-" in rango else (rango, "0")))
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     flt = {"and": [{"or": [{"property": "Resultado", "select": {"equals": x}} for x in ("Ganó", "Perdió", "Nulo")]},
                    {"or": [{"property": "Deporte", "select": {"equals": x}} for x in ("Fútbol", "Tenis")]},
                    {"property": "Fecha", "date": {"on_or_after": (today - dt.timedelta(days=dias)).isoformat()}},
-                   {"property": "Fecha", "date": {"before": today.isoformat()}}]}
+                   {"property": "Fecha", "date": {"before": (today - dt.timedelta(days=hasta)).isoformat()}}]}
     filas = []
     for pg in query_all(PROP_DS, flt):
         pr = pg["properties"]
@@ -896,11 +897,11 @@ def comparar(dias):
     dias_ = sorted({dt.date.fromisoformat(p["fecha"][:10]) + dt.timedelta(days=o) for p in filas for o in (-1, 0, 1)})
     with cf.ThreadPoolExecutor(6) as ex:
         list(ex.map(scoreboard, dias_)); list(ex.map(lambda d: ls_dia("soccer", d), dias_)); list(ex.map(lambda d: ls_dia("tennis", d), dias_))
-    log(f"COMPARAR {dias} días: {len(filas)} filas ya resueltas; LiveScore dio {sum(len(ls_dia('soccer', d)) for d in dias_)} partidos de fútbol")
+    log(f"COMPARAR {rango} días: {len(filas)} filas ya resueltas; LiveScore dio {sum(len(ls_dia('soccer', d)) for d in dias_)} partidos de fútbol")
     def una(p):
         try: return eval_football(p) if p["deporte"] == "Fútbol" else eval_tennis(p)
         except Exception as e: return None, f"error: {type(e).__name__} {e}"
-    for SOLO_LS in (True, False):
+    for SOLO_LS in ((True, False) if not hasta else (False,)):
         with cf.ThreadPoolExecutor(6) as ex: rs = list(ex.map(una, filas))
         c, porque = collections.defaultdict(collections.Counter), collections.Counter()
         for p, (res, info) in zip(filas, rs):
@@ -921,7 +922,7 @@ def resumen():
 
 
 def main():
-    if int(os.environ.get("COMPARAR") or 0): return comparar(int(os.environ["COMPARAR"]))
+    if (os.environ.get("COMPARAR") or "0") != "0": return comparar(os.environ["COMPARAR"])
     if int(os.environ.get("REVISAR") or 0): return revisar(int(os.environ["REVISAR"]))
     today = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
     lo = (today - dt.timedelta(days=DAYS_BACK)).isoformat()
