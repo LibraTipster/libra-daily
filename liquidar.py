@@ -320,7 +320,7 @@ def build_match(ev, summ, home, away):
     tot = {s: [stat_of(teams[k]["st"], key[s]) for k in range(2)] for s in key}
     per = {s: {"FH": [0, 0], "SH": [0, 0]} for s in key}
     # comentario minuto a minuto -> mitades
-    half = 1
+    half, dobles = 1, [0, 0]
     for c in sorted(summ.get("commentary") or [], key=lambda c: c.get("sequence", 0)):
         t = c.get("text") or ""
         pn = ((c.get("play") or {}).get("period") or {}).get("number")
@@ -335,19 +335,28 @@ def build_match(ev, summ, home, away):
             return 0 if best[0] >= best[1] else 1
         mm = re.match(r"Corner, ([^.]+)\.", t)
         if mm:
-            s = side(mm.group(1)); per["corners"][h][s] += 1 if s is not None else 0; continue
+            s = side(mm.group(1))   # 28/12/2026: si ESPN escribe otro nombre ("FC Köln" / "FC Cologne") no se cuenta; antes daba error y el pick quedaba pendiente
+            if s is not None: per["corners"][h][s] += 1
+            continue
         mm = re.match(r"Offside, ([^.]+)\.", t)
         if mm:
-            s = side(mm.group(1)); per["offsides"][h][s] += 1 if s is not None else 0; continue
+            s = side(mm.group(1))
+            if s is not None: per["offsides"][h][s] += 1
+            continue
         pm = re.search(r"\(([^)]+)\)", t)
         s = side(pm.group(1)) if pm else None
         if s is None: continue
         if re.match(r"Foul by", t): per["fouls"][h][s] += 1
         elif "is shown the yellow card" in t: per["yellow"][h][s] += 1
         elif "is shown the red card" in t: per["red"][h][s] += 1
+        elif t.startswith("Second yellow card to"): per["red"][h][s] += 1; dobles[s] += 1
         elif re.match(r"Attempt (saved|missed|blocked)", t) or re.match(r"Goal!", t) or re.match(r"Penalty - Scored", t) or re.match(r"Attempt", t):
             per["shots"][h][s] += 1
             if t.startswith("Attempt saved") or t.startswith("Goal!") or t.startswith("Penalty - Scored"): per["sot"][h][s] += 1
+    # Doble amarilla (28/12/2026): Betano paga 1 por la primera amarilla y 2 por la roja (3 en total); ESPN quita esa primera amarilla
+    # del total. Se devuelve solo si el minuto a minuto lo confirma (amarillas contadas = total de ESPN + dobles).
+    for k in range(2):
+        if dobles[k] and per["yellow"]["FH"][k] + per["yellow"]["SH"][k] == tot["yellow"][k] + dobles[k]: tot["yellow"][k] += dobles[k]
     m["tot"], m["per"] = tot, per
     # ESPN escribe 0-0 cuando NO tiene la estadística (25/12/2026: dos picks de córners salieron "0 vs 7.5"). Eso no es un cero real.
     hay = {x.get("name") for k in range(2) for x in teams[k]["st"]}
@@ -488,6 +497,42 @@ def eval_football_fm(p, home, away, d):
     return None, fm_build(m, swapped, det), ""
 
 
+def dos_arriba(ev, summ, teams):
+    """Minuto y marcador en que cada lado del pick (0 = local) se puso 2 goles arriba, o None si nunca. Devuelve None entero si el orden de los
+    goles no cuadra con el marcador final: entonces no se liquida."""
+    c = ev["competitions"][0]; loc = next((str((x.get("team") or {}).get("id")) for x in c["competitors"] if x.get("homeAway") == "home"), "")
+    sw = teams[0]["name"] != next((x["team"].get("displayName", "") for x in c["competitors"] if x.get("homeAway") == "home"), "")
+    fin = tuple(x["score"] for x in (teams[::-1] if sw else teams))   # en el orden local-visitante de ESPN
+    for lista in (c.get("details") or [], summ.get("keyEvents") or []):
+        gs = sorted(((float((d.get("clock") or {}).get("value") or 0), "own" in str((d.get("type") or {}).get("type") or "").lower() or bool(d.get("ownGoal")), str((d.get("team") or {}).get("id")) == loc)
+                     for d in lista if d.get("scoringPlay") and not d.get("shootout")), key=lambda x: x[0])
+        for vuelta in (False, True):   # el gol en propia puede venir a nombre de un equipo o del otro
+            m, t = [(0, 0)], [0]
+            for seg, og, local in gs:
+                h = local != (og and vuelta); m.append((m[-1][0] + h, m[-1][1] + (not h))); t.append(int(seg // 60) + (seg % 60 > 0))
+            if m[-1] != fin: continue
+            out = [None, None]
+            for (a, b), mi in zip(m, t):
+                for k, dif in ((0, a - b), (1, b - a)):
+                    if dif >= 2 and out[k] is None: out[k] = (mi, (a, b))
+            return [None if x is None else (x[0], x[1][::-1]) for x in out[::-1]] if sw else out
+    return None
+
+
+def gana_con_dos(p, home, away, m, dos):
+    """Modelo de prueba "Gana con 2 Goles de Ventaja" (A24, 28/12/2026): Betano paga si el equipo gana o si se puso 2 goles arriba en algún momento.
+    Solo para las filas con "GANA CON 2 GOLES" en el Argumento; los picks publicados no usan esta regla."""
+    eq = re.sub(r"^\s*gana\b", " ", norm(p["seleccion"])).split(); ex = [x for x in ("home", "away") if norm(home if x == "home" else away).split() == eq]
+    ld = ex[0] if len(ex) == 1 else lado(" ".join(eq), home, away)   # el nombre exacto manda (Paris FC y Paris Saint-Germain comparten palabra)
+    if ld not in ("home", "away"): return None, "equipo de la selección no identificado"
+    k = 0 if ld == "home" else 1; g = [m["teams"][0]["score"], m["teams"][1]["score"]]
+    if g[k] > g[1 - k]: return "Ganó", f"marcador {g[0]}-{g[1]} (gana el partido)"
+    if g[k] < 2: return "Perdió", f"marcador {g[0]}-{g[1]} (no ganó; con {g[k]} gol{'es' if g[k] != 1 else ''} no pudo ir 2 arriba)"
+    if dos is None: return None, f"marcador {g[0]}-{g[1]}: falta el orden de los goles para saber si iba 2 arriba"
+    if dos[k]: return "Ganó", f"marcador {g[0]}-{g[1]} (ganó por pago anticipado: iba {dos[k][1][0]}-{dos[k][1][1]} en el {dos[k][0]})"
+    return "Perdió", f"marcador {g[0]}-{g[1]} (no ganó ni fue 2 arriba)"
+
+
 def eval_football(p):
     d = dt.date.fromisoformat(p["fecha"][:10])
     if not equipos(p["partido"]): return None, "partido sin formato"
@@ -506,6 +551,8 @@ def eval_football(p):
         res0, m, info0 = eval_football_fm(p, home, away, d)
         if res0 == "NULO": return "Nulo", info0
         if m is None: return None, info0
+    if "GANA CON 2 GOLES" in (p.get("argumento") or ""):
+        return gana_con_dos(p, home, away, m, dos_arriba(ev, summ, m["teams"]) if f else None)
     r = parse(p["seleccion"], home, away)
     n = norm(p["seleccion"])
     T = m["teams"]
@@ -730,7 +777,7 @@ def revisar(dias):
         pr = pg["properties"]; dr = txt(pr.get("Dato real")) or ""
         if not re.match(r"(goles|c[oó]rners|tarjetas|remates|faltas|fueras de juego|marcador) ", dr) or "corregido" in dr: continue   # las de SofaScore ya llevan su fuente
         filas.append(({"id": pg["id"], "partido": txt(pr.get("Partido")) or "", "seleccion": txt(pr.get("Selección")) or "", "mercado": txt(pr.get("Mercado")),
-                       "fecha": txt(pr.get("Fecha")), "hora": txt(pr.get("Hora"))}, txt(pr.get("Resultado")), dr))
+                       "fecha": txt(pr.get("Fecha")), "hora": txt(pr.get("Hora")), "argumento": txt(pr.get("Argumento"))}, txt(pr.get("Resultado")), dr))
     dias_ = sorted({dt.date.fromisoformat(p["fecha"][:10]) + dt.timedelta(days=o) for p, _, _ in filas for o in (-1, 0, 1)})
     with cf.ThreadPoolExecutor(8) as ex: list(ex.map(scoreboard, dias_))
     igual, cambia, dudosos = 0, {}, 0
@@ -779,7 +826,7 @@ def main():
     for pg in pages:
         pr = pg["properties"]
         p = {"id": pg["id"], "partido": txt(pr.get("Partido")), "seleccion": txt(pr.get("Selección")), "mercado": txt(pr.get("Mercado")),
-             "deporte": txt(pr.get("Deporte")), "fecha": txt(pr.get("Fecha")), "hora": txt(pr.get("Hora"))}
+             "deporte": txt(pr.get("Deporte")), "fecha": txt(pr.get("Fecha")), "hora": txt(pr.get("Hora")), "argumento": txt(pr.get("Argumento"))}
         try:
             if p["deporte"] == "Fútbol": res, info = eval_football(p)
             elif p["deporte"] == "Tenis": res, info = eval_tennis(p)

@@ -195,6 +195,10 @@ def cargar():
 # ---- pestaña Pruebas (25/12/2026): récord ACUMULADO de cada modelo. Misma lista cerrada que pruModel() en la app y Notion 01.
 PRU_AJUSTE = "2026-12-26"   # desde aquí cuentan las versiones ajustadas (A17-A22), con la regla ya fijada
 PRU_CTL = "Cobertura (control)"
+PRU_BAR = "El más barato del partido"   # A23 (28/12): se cruza con los demás; un pick marcado "MÁS BARATO" cuenta en su modelo y también aquí
+
+
+PRU_DOS = "Gana con 2 Goles de Ventaja"   # A24 (28/12): Betano paga si el equipo se pone 2 arriba aunque no gane; liquidar.py lo anota como "ganó por pago anticipado"
 
 
 def modelo_prueba(arg, dep, merc, sel, cuota):
@@ -205,6 +209,7 @@ def modelo_prueba(arg, dep, merc, sel, cuota):
     if "tenis" in d: return "Tenis · favoritos"
     if re.search(r"e-?sports?", d): return "E-sports · mapas"
     if re.match(r"PRUEBA\s*·\s*COBERTURA", a, re.I): return PRU_CTL
+    if re.match(r"PRUEBA\s*·\s*TENDENCIA\s*·\s*GANA CON 2 GOLES", a, re.I): return PRU_DOS
     cn = re.match(r"PRUEBA\s*·\s*(?:TENDENCIA\s*·\s*)?CONTRARIO\s+(gol|c[oó]rner)", a, re.I)
     if cn: return "Contrario · Gol del local" if cn.group(1).lower() == "gol" else "Contrario · Córners"
     if re.search(r"ESC[AÁ]NER\s*(v\d|·\s*SOMBRA)", a, re.I) or re.match(r"(PRUEBA\s*·\s*)?ESC[AÁ]NER", a, re.I): return "Escáner de valor"
@@ -218,6 +223,11 @@ def modelo_prueba(arg, dep, merc, sel, cuota):
         return "Goles 1.22–1.29" if c and c < 1.30 else "Goles 1.56–2.00" if c >= 1.56 else "Goles 1.30–1.55"
     if re.search(r"doble|ganador|resultado|h[aá]ndicap|1x2", m) or re.search(r"\bgana\b|empate| o ", s): return "Doble oportunidad"
     return "Otros"
+
+
+def es_barato(arg):
+    """misma marca que pruBar() en la app"""
+    return bool(re.search(r"M[ÁA]S BARATO", arg or ""))
 
 
 def _k(x):
@@ -251,8 +261,18 @@ def cargar_pruebas():
         p = r["properties"]
         cu = cuota_ok(val(p.get("Cuota casa"))) or cuota_ok(val(p.get("Cuota referencia")))
         mod = modelo_prueba(val(p.get("Argumento")), val(p.get("Deporte")), val(p.get("Mercado")), val(p.get("Selección")), cu)
-        rows.append({"modelo": mod, "aj": version_ajustada(mod, val(p.get("Argumento")), val(p.get("Selección")), val(p.get("Partido")), val(p.get("Liga")), cu),
-                     "win": val(p.get("Resultado")) == "Ganó", "cuota": cu, "fecha": (val(p.get("Fecha")) or "")[:10]})
+        fila_ = {"modelo": mod, "aj": version_ajustada(mod, val(p.get("Argumento")), val(p.get("Selección")), val(p.get("Partido")), val(p.get("Liga")), cu),
+                     "win": val(p.get("Resultado")) == "Ganó", "cuota": cu, "fecha": (val(p.get("Fecha")) or "")[:10]}
+        if mod == PRU_DOS: fila_["ant"] = fila_["win"] and "pago anticipado" in (val(p.get("Dato real")) or "")
+        rows.append(fila_)
+        if es_barato(val(p.get("Argumento"))): rows.append(dict(fila_, modelo=PRU_BAR, aj=None))
+    # los más baratos que SÍ se publicaron van en su propia fila (la app no los suma: están en el récord oficial)
+    pub = {"and": [{"property": "Decisión", "select": {"equals": "Aceptada"}}, {"property": "Argumento", "rich_text": {"contains": "MÁS BARATO"}},
+                   {"or": [{"property": "Resultado", "select": {"equals": "Ganó"}}, {"property": "Resultado", "select": {"equals": "Perdió"}}]}]}
+    for r in query_all(PROP_DS, pub):
+        p = r["properties"]
+        rows.append({"modelo": PRU_BAR + " · publicados", "aj": None, "win": val(p.get("Resultado")) == "Ganó",
+                     "cuota": cuota_ok(val(p.get("Cuota casa"))), "fecha": (val(p.get("Fecha")) or "")[:10]})
     return rows
 
 
@@ -273,11 +293,16 @@ def tabla_pruebas(rows, hoy):
         eq = c.equilibrio
         err = 164.5 * math.sqrt(max(0.0001, c.rate / 100 * (1 - c.rate / 100)) / c.n)
         dif = None if eq is None else c.rate - eq
-        est = ("grupo de control" if k == PRU_CTL else f"midiendo {c.n}/30" if c.n < 30 else "sin cuota" if dif is None else
+        est = ("grupo de control" if k == PRU_CTL else "se suma con las pruebas" if k.endswith("· publicados") else f"midiendo {c.n}/30" if c.n < 30 else "sin cuota" if dif is None else
                "supera (fuera del error)" if dif >= max(2, err) else "supera, puede ser suerte" if dif >= 2 else "PIERDE (fuera del error)" if dif <= -err else "no supera")
         L.append(f"| {k} | {c.n} | {c.g}-{c.p} | {c.rate:.0f}% | {'' if eq is None else f'{eq:.0f}%'} | {f"±{err:.0f}" if c.n >= 10 else "—"} | {c.uds:+.1f} | {'' if c.yld is None else f'{c.yld:+.1f}%'} | "
                  f"{corto([x for x in rs if x.get('aj') and x['fecha'] < PRU_AJUSTE])} | {corto([x for x in rs if x.get('aj') and x['fecha'] >= PRU_AJUSTE])} | {corto([x for x in rs if x['fecha'] >= d7])} | {est} |")
         st[k] = {"n": c.n, "g": c.g, "p": c.p, "tasa": round(c.rate, 1), "equilibrio": None if eq is None else round(eq, 1), "unidades": round(c.uds, 2), "estado": est}
+    dos = by.get(PRU_DOS)
+    if dos:   # el récord de este modelo, con y sin la oferta, para que nada se infle
+        ant = sum(bool(x.get("ant")) for x in dos)
+        L += ["", f"{PRU_DOS}: {ant} de sus ganados fueron por pago anticipado (iba 2 arriba y no ganó el partido). Sin la oferta su récord sería {corto([dict(x, win=x['win'] and not x.get('ant')) for x in dos])}."]
+        st[PRU_DOS]["pago_anticipado"] = ant
     return L, st
 
 
