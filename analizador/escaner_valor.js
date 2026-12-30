@@ -29,7 +29,9 @@ const LIGAS = {
 };
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
   .replace(/\b(fc|cf|ac|sc|cd|ud|rc|afc|ss|as|sv|vfl|vfb|ca|sd|club|de|1\.)\b/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
-const api = async u => (await fetch('/api'+u+(u.includes('?')?'&':'?')+'req=la,s,stnf,c,mb,mbl')).json();
+// 28/12/2026: Betano manda los Más/Menos dentro de tableLayout con selections vacías; se copian a selections (antes cada corrida lo hacía a mano)
+const plano = j => { try{ for(const m of j.data.event.markets||[]) if(!(m.selections||[]).length&&m.tableLayout) m.selections=(m.tableLayout.rows||[]).flatMap(r=>(r.groupSelections||[]).flatMap(g=>g.selections||[])); }catch(e){} return j; };
+const api = async u => plano(await (await fetch('/api'+u+(u.includes('?')?'&':'?')+'req=la,s,stnf,c,mb,mbl')).json());
 const mk = (ms, re) => ms.find(m => re.test(m.name));
 function lineas(ms, home, away){
   const out=[]; const add=(m,code)=>{ if(!m) return; for(const s of m.selections||[]){ const d=/^M[aá]s/i.test(s.name)?'Más':(/^Menos/i.test(s.name)?'Menos':null); if(d&&s.price) out.push({m:code,d,L:s.handicap,c:s.price}); } };
