@@ -49,6 +49,14 @@ def num(fila, col):
         return None
 
 
+def dec(fila, col):
+    try:
+        v = float((fila.get(col) or "").strip())
+        return v if v > 1 else None
+    except ValueError:
+        return None
+
+
 def fecha(s):
     for f in ("%d/%m/%Y", "%d/%m/%y"):
         try:
@@ -81,6 +89,7 @@ def partidos(texto):
             "tb": (hy + 2 * hr, ay + 2 * ar), "am": (hy, ay),
             "cor": (num(f, "HC"), num(f, "AC")), "fal": (num(f, "HF"), num(f, "AF")),
             "tir": (num(f, "HS"), num(f, "AS")), "arb": (f.get("Referee") or "").strip(),
+            "q": [dec(f, c) for c in ("AvgH", "AvgD", "AvgA")], "hay_tb": num(f, "HY") is not None,
         })
     out.sort(key=lambda p: p["d"])
     return out
@@ -105,6 +114,36 @@ def perfil_liga(ps):
         "tarjetas_mas": {str(l): pct(sum(1 for t in tb if t > l), n) for l in (2.5, 3.5, 4.5, 5.5)},
         "faltas": media(fal),
     }
+
+
+# A25 (30/12/2026): cuanto se viene quedando corto (+) o largo (-) el modelo CYT de tarjetas en esta liga y temporada.
+# Recorre los partidos en orden, pronostica cada uno solo con lo anterior y promedia el fallo, encogido con 100 partidos.
+# Prueba en 29.328 partidos: 2020-24 igual (6,002), 2024-27 mejor (6,131 -> 6,101). Solo lo usan las Pruebas (modelo_cyt.js).
+CYT_Y = (-1.0679, 0.2841, 0.5192, 0.0924, -0.0922, 5.4157)
+
+
+def ajuste_tarjetas(ps):
+    eq, tot, fallo, n = {}, [], 0.0, 0
+    for p in ps:
+        if not p["hay_tb"]:
+            continue
+        a, b = p["tb"]
+        h, v = eq.setdefault(p["L"], [0, 0, 0]), eq.setdefault(p["V"], [0, 0, 0])
+        if len(tot) >= 20 and all(p["q"]):
+            m = sum(tot) / len(tot)
+            r = [1 / x for x in p["q"]]
+            ph, pd, pa = (x / sum(r) for x in r)
+            t = lambda e, i: (e[i] + 5 * m / 2) / (e[0] + 5)
+            w = CYT_Y
+            mu = w[0] + w[1] * (t(h, 1) + t(v, 1)) + w[2] * (t(h, 2) + t(v, 2)) + w[3] * m + w[4] * abs(ph - pa) + w[5] * pd
+            fallo += a + b - max(0.5, mu)
+            n += 1
+        for e, x, y in ((h, a, b), (v, b, a)):
+            e[0] += 1
+            e[1] += x
+            e[2] += y
+        tot.append(a + b)
+    return round(fallo / (n + 100), 2) if n >= 30 else 0
 
 
 def perfil_equipos(ps):
@@ -189,7 +228,7 @@ def main():
             continue
         salida["ligas"][codigo] = {
             "nombre": nombre, "ultimo_partido": ps[-1]["d"].strftime("%d/%m/%Y"),
-            "perfil": perfil_liga(ps), "equipos": perfil_equipos(ps), "arbitros": perfil_arbitros(ps),
+            "perfil": dict(perfil_liga(ps), tarjetas_aj=ajuste_tarjetas(ps)), "equipos": perfil_equipos(ps), "arbitros": perfil_arbitros(ps),
         }
         print(f"{codigo}: {len(ps)} partidos, ultimo {ps[-1]['d']:%d/%m}")
     if not salida["ligas"]:
