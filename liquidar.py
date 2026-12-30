@@ -191,8 +191,8 @@ def parse(sel, home, away):
     elif re.search(r"remate|tiro", n): r["stat"] = "shots"
     elif re.search(r"gol|anota", n): r["stat"] = "goals"
     else: r["stat"] = "?"
-    if re.search(r"primer tiempo|1 er|1er|1t|primera mitad|1st half|1 tiempo|primer t", n): r["per"] = "FH"
-    elif re.search(r"segundo tiempo|2 o tiempo|2o tiempo|2t|segunda mitad|2 do|2do|2 tiempo", n): r["per"] = "SH"
+    if re.search(r"primer tiempo|1 er|1er|1t|primera mitad|1st half|1 tiempo|primer t|primera parte|\b1 ?r?a (?:mitad|parte)|descanso", n): r["per"] = "FH"
+    elif re.search(r"segundo tiempo|2 o tiempo|2o tiempo|2t|segunda mitad|2 do|2do|2 tiempo|segunda parte|\b2 ?d?a (?:mitad|parte)", n): r["per"] = "SH"
     else: r["per"] = "All"
     # "al menos N" / "como mínimo N" = Más de N-0.5 (no es "Menos de N")
     m0 = re.search(r"(?:al menos|como minimo|minimo)\s*(\d+)(?![.\d])", n)
@@ -610,6 +610,8 @@ def eval_football(p):
     if not f and not x: return None, "partido no encontrado (ESPN ni LiveScore)"
     ahora = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(hours=5)
     ko = ls_hora(x[0]) if x else None
+    exp = hora_lima(d, p.get("hora", ""))
+    if ko and exp and abs((ko - exp).total_seconds()) > 12 * 3600: return None, "el partido cambió de día: lo decide la laptop"   # 30/12/2026: aplazado = Nulo, no se cobra solo
     r1 = r2 = None; espera = ""
     st = parse(p["seleccion"], home, away)["stat"]
     con_estad = st in ESTAD or (st == "btts" and ("tarjeta" in norm(p["seleccion"]) or p["mercado"] == "Tarjetas"))
@@ -705,9 +707,9 @@ def eval_tennis(p):
         mk = norm(p["mercado"])
         if stt == "STATUS_FINAL" and (len(sets[0]) != len(sets[1]) or nsets < 2): return None, "marcador de tenis incompleto"
         fu = " · Fuente: LiveScore" if c.get("fuente") else ""
-        who = None
-        for i in range(2):
-            if sim(nm[i], p["seleccion"]) >= 0.5 or any(t in n for t in toks(nm[i])): who = i if who is None else who
+        ld = lado(n, nm[0], nm[1])   # 30/12/2026: palabras enteras ("Max" Wiskandt no está en "Maxted"); si no se sabe de quién habla, no se liquida
+        if ld == "?": return None, "jugador de la selección no identificado"
+        who = {"home": 0, "away": 1}.get(ld)
         info = f"{nm[0]} {'-'.join(map(str, sets[0]))} / {nm[1]} {'-'.join(map(str, sets[1]))}" + (" (retiro)" if retired else "") + fu
         if "games" in mk or "juegos" in mk:
             r = parse(p["seleccion"], a, b)
