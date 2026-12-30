@@ -2092,13 +2092,13 @@
  },
  "pruebas": {
   "Contrario · Gol del local": {
-   "n": 13,
-   "g": 7,
+   "n": 14,
+   "g": 8,
    "p": 6,
-   "tasa": 53.8,
-   "equilibrio": 34.7,
-   "unidades": 6.82,
-   "estado": "midiendo 13/30"
+   "tasa": 57.1,
+   "equilibrio": 34.2,
+   "unidades": 9.37,
+   "estado": "midiendo 14/30"
   },
   "Tarjetas": {
    "n": 100,
@@ -2118,14 +2118,14 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
-  "Goles 1.22–1.29": {
-   "n": 142,
-   "g": 114,
-   "p": 28,
-   "tasa": 80.3,
-   "equilibrio": 80.2,
-   "unidades": 0.14,
-   "estado": "no supera"
+  "El más barato del partido": {
+   "n": 1,
+   "g": 1,
+   "p": 0,
+   "tasa": 100.0,
+   "equilibrio": 71.9,
+   "unidades": 0.39,
+   "estado": "midiendo 1/30"
   },
   "NBA · jugador": {
    "n": 54,
@@ -2162,6 +2162,15 @@
    "equilibrio": 72.2,
    "unidades": -0.65,
    "estado": "midiendo 2/30"
+  },
+  "Goles 1.22–1.29": {
+   "n": 143,
+   "g": 114,
+   "p": 29,
+   "tasa": 79.7,
+   "equilibrio": 80.2,
+   "unidades": -0.86,
+   "estado": "no supera"
   },
   "NBA · partido": {
    "n": 74,
@@ -2209,12 +2218,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 360,
-   "g": 252,
+   "n": 361,
+   "g": 253,
    "p": 108,
-   "tasa": 70.0,
+   "tasa": 70.1,
    "equilibrio": 73.2,
-   "unidades": -14.46,
+   "unidades": -14.07,
    "estado": "no supera"
   },
   "Córners": {
@@ -2236,12 +2245,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 574,
-   "g": 347,
-   "p": 227,
+   "n": 577,
+   "g": 349,
+   "p": 228,
    "tasa": 60.5,
-   "equilibrio": 67.6,
-   "unidades": -59.78,
+   "equilibrio": 67.5,
+   "unidades": -59.51,
    "estado": "grupo de control"
   }
  },
