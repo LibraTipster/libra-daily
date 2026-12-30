@@ -637,7 +637,7 @@ details.howto .rules{padding:4px 0 12px;list-style:none;margin:0}
 .tbl th.tk-g{text-align:center;border-left:1px solid var(--line)}
 /* Pruebas */
 .pru-c .big{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pru-c .tk-h{flex-wrap:wrap;row-gap:6px}
+.pru-c .tk-h{flex-wrap:wrap;row-gap:6px;margin-bottom:5px}
 .pru-c .tk-m small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--mu)}
 .pru-adj{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--gsoft);font-size:13px;line-height:1.45}
 .pru-adj p{margin:0 0 3px}
@@ -821,7 +821,7 @@ const VIEW_PROPS = 'view://3f1f13b8-700e-81b4-bba4-000c1f92e7bd', VIEW_PICKS = '
   VIEW_OPS = 'view://3f5f13b8-700e-814d-bb33-000c84721eab', VIEW_COV = 'view://1589e71e-d858-42d6-9aca-37b3e8a54abb', VIEW_TK = 'view://d8234983-9968-4820-9f6b-e0608eb14e22',
   /* Pruebas (06/12): filas Descartada cuyo Argumento empieza con "PRUEBA" o "SOMBRA" o contiene "· SOMBRA". Nunca llegan a miembros. */
   VIEW_PRU = 'view://42ef13b8-700e-81fb-94d1-000ce25b7bcc', PRU_FROM = '2026-12-01', PRU_N = 30,
-  PRU_PROPS = ['Partido', 'Fecha', 'Hora', 'Deporte', 'Liga', 'Mercado', 'Selección', 'Cuota casa', 'Resultado', 'Prob. estimada (%)', 'Argumento', 'Por qué'];
+  PRU_PROPS = ['Partido', 'Fecha', 'Hora', 'Deporte', 'Liga', 'Mercado', 'Selección', 'Cuota casa', 'Resultado', 'Prob. estimada (%)', 'Argumento', 'Por qué', 'Dato real'];
 /* Panel de acierto de tickets: APAGADO (06/12). La base Tickets Libra está incompleta (el bot no convierte el Inbox de Telegram
    en tickets desde el 05/11) y mostraría cifras falsas. Encender solo cuando la base esté completa y verificada con Alejandro. */
 const TK_PUBLIC = false;
@@ -1253,6 +1253,7 @@ function pruModel(r){
   if(/tenis/i.test(sp)) return 'Tenis · favoritos';
   if(/e-?sports?/i.test(sp)) return 'E-sports · mapas';
   if(/^PRUEBA\s*·\s*COBERTURA/i.test(a)) return PRU_CTL;
+  if(/^PRUEBA\s*·\s*TENDENCIA\s*·\s*GANA CON 2 GOLES/i.test(a)) return PRU_DOS;
   const cn = /^PRUEBA\s*·\s*(?:TENDENCIA\s*·\s*)?CONTRARIO\s+(gol|c[oó]rner)/i.exec(a);
   if(cn) return /^gol/i.test(cn[1]) ? 'Contrario · Gol del local' : 'Contrario · Córners';
   /* solo el escáner de verdad: "el escáner no lo propone" dentro de otro texto no cuenta */
@@ -1267,6 +1268,15 @@ function pruModel(r){
   return o && o < 1.30 ? 'Goles 1.22–1.29' : o >= 1.56 ? 'Goles 1.56–2.00' : 'Goles 1.30–1.55';
 }
 const PRU_CTL = 'Cobertura (control)';
+/* A23 (28/12, OK de Alejandro): este modelo se cruza con los demás. Un pick marcado "MÁS BARATO" cuenta en su modelo de siempre y también aquí;
+   los totales de la pestaña lo cuentan una sola vez. Misma marca que es_barato() en cerebro.py. */
+const PRU_BAR = 'El más barato del partido';
+function pruBar(r){ return /M[ÁA]S BARATO/.test(String(r.arg || '')); }
+/* A24 (28/12, OK de Alejandro): Betano paga la apuesta si el equipo se pone 2 goles arriba, aunque no gane. liquidar.py lo anota en Dato real como
+   "ganó por pago anticipado"; la tarjeta muestra el récord con y sin la oferta para que nada se infle. */
+const PRU_DOS = 'Gana con 2 Goles de Ventaja';
+function pruSinDos(rows){ return tkStats(rows.map(function(r){ return r.ant ? Object.assign({}, r, { res: 'Perdió' }) : r; })); }
+function pruEn(r, k){ return r.model === k || (k === PRU_BAR && r.bar); }
 const PRU_INFO = {
   'Goles 1.22–1.29': 'Goles totales del partido a cuota baja, con 80 % o más de los factores a favor.',
   'Goles 1.30–1.55': 'Goles totales y ambos anotan que casi cumplen todo para publicarse.',
@@ -1283,6 +1293,8 @@ const PRU_INFO = {
   'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
   'NBA · partido': 'Ganador, hándicap y totales de NBA.',
   'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.',
+  'El más barato del partido': 'De las líneas de goles de cada partido, la que menos comisión cobra según el precio justo. Un pick puede contar también en otro modelo; los que se publican van en el récord oficial.',
+  'Gana con 2 Goles de Ventaja': 'Gana local o visita a cuota 1.40–2.00, en partidos con la oferta de Betano que paga si el equipo se pone 2 goles arriba aunque luego no gane. Solo equipos que vienen rindiendo menos de lo que decían sus cuotas.',
   'Contrario · Córners': 'Cuando los dos equipos llegan con racha de córners, se mide el lado opuesto con su cuota real.',
   'Contrario · Gol del local': 'Cuando el local llega con racha de marcar, se mide que no marque, con su cuota real.'
 };
@@ -1333,7 +1345,8 @@ function nPru(r){
   const row = { url: safeUrl(r.url), date: String(r['date:Fecha:start'] || '').slice(0, 10), hour: r['Hora'] || '', match: plain(r['Partido']), sport: r['Deporte'] || '',
     league: plain(r['Liga']), market: r['Mercado'] || '', sel: plain(r['Selección']), odds: o != null ? o : rf, res: r['Resultado'] || 'Pendiente',
     prob: num(r['Prob. estimada (%)']), arg: plain(r['Argumento']), porque: plain(r['Por qué']) };
-  row.model = pruModel(row); row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
+  row.ant = row.res === 'Ganó' && /pago anticipado/i.test(String(r['Dato real'] || ''));
+  row.model = pruModel(row); row.bar = pruBar(row); row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
   return row;
 }
 /* 16/12 (Alejandro no veía la NBA del día): Pruebas se leía una sola vez por sesión. Si la app quedaba abierta desde la
@@ -1378,6 +1391,7 @@ function pruCard(name, rows){
     '<div><dt>Cuota media</dt><dd class="n">' + (s.avg ? s.avg.toFixed(2) : '—') + '<small>' + (s.be ? 'equilibrio ' + pc(s.be, 0) : '') + '</small></dd></div></dl>' +
     (m != null ? '<p class="tk-m ' + (m >= 0 ? 'pos' : 'neg') + '">' + (m >= 0 ? 'Por encima' : 'Por debajo') + ' del equilibrio: ' + sgn(m) + ' pts.' +
       (er == null ? '' : '<small>' + (Math.abs(m) < er ? 'Todavía puede ser suerte: margen de error ±' + er.toFixed(0) + ' pts.' : 'Supera el margen de error (±' + er.toFixed(0) + ' pts).') + '</small>') + '</p>' : '') +
+    (name === PRU_DOS && s.done ? (function(){ const n = rows.filter(function(r){ return r.ant; }).length, z = pruSinDos(rows); return '<div class="pru-adj"><p><b>Por pago anticipado:</b> ' + (n ? n + (n === 1 ? ' ganado' : ' ganados') + ' sin que el equipo ganara el partido.' : 'ninguno todavía.') + '</p><small>Sin la oferta: ' + rec(z) + '</small></div>'; })() : '') +
     (ad ? '<div class="pru-adj"><p><b>Dónde falla:</b> ' + esc(ad.por) + '</p><p><b>Versión ajustada:</b> ' + esc(ad.reg) + '</p><small>Antes, con esa regla: ' + rec(a0) + '</small><small>Desde el 26/12: ' + rec(a1) + (a1.pend ? ' · ' + a1.pend + ' pend.' : '') + '</small></div>' : '') +
     (last.length ? '<div class="tk-dots" aria-label="Últimos ' + last.length + ' resueltos">' + last.map(function(r){ const c = /Gan/.test(r.res) ? 'w' : /Perd/.test(r.res) ? 'l' : 'v'; return '<i class="' + c + '" title="' + esc(dayShort(r.date) + ' · ' + r.sel + ' · ' + r.res + (r.odds ? ' @' + f2(r.odds) : '')) + '"></i>'; }).join('') + '<small>últimos ' + last.length + '</small></div>' : '') + '</section>';
 }
@@ -1388,7 +1402,7 @@ function vPru(){
   const all = state.pru;
   if(!all.length) return head + err + '<div class="empty"><b>Aún no hay picks en prueba.</b><br>Aquí aparecen los modelos que se miden con resultado real antes de publicarse.</div>';
   const by = {};
-  all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); });
+  all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); if(r.bar) (by[PRU_BAR] = by[PRU_BAR] || []).push(r); });
   const models = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length || a.localeCompare(b, 'es'); });
   if(state.pMod !== 'all' && !by[state.pMod]) state.pMod = 'all';
   const tot = tkStats(all), ctlS = by[PRU_CTL] ? tkStats(by[PRU_CTL]) : null, own = tkStats(all.filter(function(r){ return r.model !== PRU_CTL; }));
@@ -1421,8 +1435,8 @@ function vPru(){
   const lgs = {};
   all.filter(inSp).forEach(function(r){ lgs[r.lg] = (lgs[r.lg] || 0) + 1; });
   if(state.pSp === 'all' || (state.pLg !== 'all' && !lgs[state.pLg])) state.pLg = 'all';
-  const inMod = function(r){ return state.pMod === 'all' || r.model === state.pMod; }, inLg = function(r){ return state.pLg === 'all' || r.lg === state.pLg; };
-  const cM = function(k){ return all.filter(function(r){ return r.model === k && inSp(r) && inLg(r); }).length; }, cL = function(k){ return all.filter(function(r){ return r.lg === k && inSp(r) && inMod(r); }).length; };
+  const inMod = function(r){ return state.pMod === 'all' || pruEn(r, state.pMod); }, inLg = function(r){ return state.pLg === 'all' || r.lg === state.pLg; };
+  const cM = function(k){ return all.filter(function(r){ return pruEn(r, k) && inSp(r) && inLg(r); }).length; }, cL = function(k){ return all.filter(function(r){ return r.lg === k && inSp(r) && inMod(r); }).length; };
   const lgList = Object.keys(lgs).sort(function(a, b){ return lgs[b] - lgs[a] || a.localeCompare(b, 'es'); });
   const list = all.filter(function(r){ return inSp(r) && inMod(r) && inLg(r); });
   const t = todayLima(), days = {};
@@ -1498,7 +1512,7 @@ function vPru(){
   function pqRow(r){
         const c = /Gan/.test(r.res) ? 'win' : /Perd/.test(r.res) ? 'loss' : r.res === 'Nulo' ? 'void' : 'off';
         const hr = r.h.min === 99999 ? (r.hour || '') : r.h.label + ' ' + r.h.ap;
-        return '<details class="pq"><summary><span class="pq-ic">' + mkIcon(r.market, r.sport, r.sel) + '</span><span class="pq-t"><b>' + esc(r.sel) + '</b><small>' + (hr ? '<span class="pq-hr">' + esc(hr) + '</span> · ' : '') + esc(r.match) + ' · ' + esc(r.lg === 'Champions League' || !r.league ? r.lg : r.league) + '</small><small class="pq-m">' + esc(r.model) + '</small></span>' +
+        return '<details class="pq"><summary><span class="pq-ic">' + mkIcon(r.market, r.sport, r.sel) + '</span><span class="pq-t"><b>' + esc(r.sel) + '</b><small>' + (hr ? '<span class="pq-hr">' + esc(hr) + '</span> · ' : '') + esc(r.match) + ' · ' + esc(r.lg === 'Champions League' || !r.league ? r.lg : r.league) + '</small><small class="pq-m">' + esc(r.model) + (r.bar ? ' · El más barato' : '') + (r.ant ? ' · pago anticipado' : '') + '</small></span>' +
           '<span class="pq-o">' + (r.odds ? '@' + f2(r.odds) : '—') + '<span class="tag ' + c + '">' + esc(r.res) + '</span></span></summary>' +
           '<div class="pq-b">' + (r.porque ? '<p>' + esc(r.porque) + '</p>' : '') + (r.arg ? '<p class="pq-a">' + esc(r.arg) + '</p>' : '') + '' + '</div></details>';
   }
@@ -2311,7 +2325,7 @@ document.addEventListener('click', function(ev){
   if(act === 'psp'){
     if(state.pSp !== val){ state.pSp = val; state.pLg = 'all'; }
     /* si el modelo elegido no tiene picks en ese deporte, se suelta el modelo (nunca queda una lista vacía por arrastre) */
-    if(state.pMod !== 'all' && val !== 'all' && !state.pru.some(function(r){ return (r.sport || 'Otros') === val && r.model === state.pMod; })) state.pMod = 'all';
+    if(state.pMod !== 'all' && val !== 'all' && !state.pru.some(function(r){ return (r.sport || 'Otros') === val && pruEn(r, state.pMod); })) state.pMod = 'all';
     render(); return;
   }
   if(act === 'pday'){ state.pDay = val; render(); return; }
