@@ -214,7 +214,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Contrario · Gol del local | 16 | 8-8 | 50% | 34% | ±21 | +7.4 | +46.1% | — | — | 8-8 (+7.4u) | midiendo 16/30 |
 | Gana con 2 Goles de Ventaja | 5 | 5-0 | 100% | 61% | — | +3.3 | +65.4% | — | — | 5-0 (+3.3u) | midiendo 5/30 |
 | Tarjetas | 108 | 83-25 | 77% | 75% | ±7 | +3.2 | +2.9% | — | — | 25-4 (+4.5u) | supera, puede ser suerte |
-| El más barato del partido | 12 | 10-2 | 83% | 75% | ±18 | +1.5 | +12.7% | — | — | 10-2 (+1.5u) | midiendo 12/30 |
+| El más barato del partido | 13 | 10-3 | 77% | 75% | ±19 | +0.5 | +4.1% | — | — | 10-3 (+0.5u) | midiendo 13/30 |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | — | midiendo 15/30 |
 | Goles 1.22–1.29 | 153 | 123-30 | 80% | 80% | ±5 | +0.3 | +0.2% | 65-13 (+2.9u) | 35-8 (+0.7u) | 46-11 (+0.4u) | no supera |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | — | no supera |
@@ -226,7 +226,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles 1.56–2.00 | 68 | 38-30 | 56% | 60% | ±10 | -4.2 | -6.2% | 24-12 (+4.7u) | 10-14 (-7.7u) | 11-14 (-7.1u) | no supera |
 | Contrario · Córners | 21 | 5-16 | 24% | 31% | ±15 | -4.3 | -20.6% | — | — | 5-16 (-4.3u) | midiendo 21/30 |
 | Goles 1.30–1.55 | 163 | 109-54 | 67% | 72% | ±6 | -12.0 | -7.4% | 70-28 (-1.6u) | 24-16 (-6.3u) | 28-17 (-5.8u) | no supera |
-| Goles de equipo · Menos | 373 | 261-112 | 70% | 73% | ±4 | -14.4 | -3.9% | 97-33 (+10.6u) | 33-17 (-2.6u) | 65-26 (-1.5u) | no supera |
+| Goles de equipo · Menos | 375 | 262-113 | 70% | 73% | ±4 | -14.9 | -4.0% | 97-33 (+10.6u) | 34-17 (-2.1u) | 66-27 (-2.0u) | no supera |
 | Córners | 184 | 120-64 | 65% | 76% | ±6 | -25.7 | -13.9% | — | 1-2 (-1.6u) | 22-5 (+2.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 241 | 151-90 | 63% | 73% | ±5 | -33.2 | -13.8% | 49-17 (+2.7u) | 14-12 (-5.3u) | 29-20 (-7.0u) | PIERDE (fuera del error) |
 | Cobertura (control) | 605 | 367-238 | 61% | 67% | ±3 | -57.6 | -9.5% | — | — | 144-96 (-12.1u) | grupo de control |

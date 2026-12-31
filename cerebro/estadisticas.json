@@ -2120,13 +2120,13 @@
    "estado": "supera, puede ser suerte"
   },
   "El más barato del partido": {
-   "n": 12,
+   "n": 13,
    "g": 10,
-   "p": 2,
-   "tasa": 83.3,
-   "equilibrio": 74.7,
-   "unidades": 1.53,
-   "estado": "midiendo 12/30"
+   "p": 3,
+   "tasa": 76.9,
+   "equilibrio": 74.8,
+   "unidades": 0.53,
+   "estado": "midiendo 13/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 373,
-   "g": 261,
-   "p": 112,
-   "tasa": 70.0,
+   "n": 375,
+   "g": 262,
+   "p": 113,
+   "tasa": 69.9,
    "equilibrio": 73.0,
-   "unidades": -14.37,
+   "unidades": -14.9,
    "estado": "no supera"
   },
   "Córners": {
