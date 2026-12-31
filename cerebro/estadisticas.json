@@ -2119,15 +2119,6 @@
    "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
-  "El más barato del partido": {
-   "n": 6,
-   "g": 5,
-   "p": 1,
-   "tasa": 83.3,
-   "equilibrio": 73.7,
-   "unidades": 0.83,
-   "estado": "midiendo 6/30"
-  },
   "Escáner de valor": {
    "n": 15,
    "g": 11,
@@ -2137,6 +2128,15 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
+  "El más barato del partido": {
+   "n": 8,
+   "g": 6,
+   "p": 2,
+   "tasa": 75.0,
+   "equilibrio": 74.5,
+   "unidades": 0.08,
+   "estado": "midiendo 8/30"
+  },
   "Tenis · favoritos": {
    "n": 37,
    "g": 26,
@@ -2144,6 +2144,15 @@
    "tasa": 70.3,
    "equilibrio": 70.2,
    "unidades": -0.38,
+   "estado": "no supera"
+  },
+  "Goles 1.22–1.29": {
+   "n": 150,
+   "g": 120,
+   "p": 30,
+   "tasa": 80.0,
+   "equilibrio": 80.2,
+   "unidades": -0.4,
    "estado": "no supera"
   },
   "E-sports · mapas": {
@@ -2164,15 +2173,6 @@
    "unidades": -0.65,
    "estado": "midiendo 2/30"
   },
-  "Goles 1.22–1.29": {
-   "n": 149,
-   "g": 119,
-   "p": 30,
-   "tasa": 79.9,
-   "equilibrio": 80.2,
-   "unidades": -0.65,
-   "estado": "no supera"
-  },
   "NBA · jugador": {
    "n": 55,
    "g": 29,
@@ -2192,12 +2192,12 @@
    "estado": "no supera"
   },
   "Doble oportunidad": {
-   "n": 153,
-   "g": 115,
+   "n": 154,
+   "g": 116,
    "p": 38,
-   "tasa": 75.2,
-   "equilibrio": 76.5,
-   "unidades": -3.73,
+   "tasa": 75.3,
+   "equilibrio": 76.6,
+   "unidades": -3.49,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 370,
+   "n": 371,
    "g": 259,
-   "p": 111,
-   "tasa": 70.0,
+   "p": 112,
+   "tasa": 69.8,
    "equilibrio": 73.1,
-   "unidades": -14.35,
+   "unidades": -15.35,
    "estado": "no supera"
   },
   "Córners": {
@@ -2255,12 +2255,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 592,
-   "g": 359,
-   "p": 233,
+   "n": 596,
+   "g": 361,
+   "p": 235,
    "tasa": 60.6,
    "equilibrio": 67.3,
-   "unidades": -58.05,
+   "unidades": -58.84,
    "estado": "grupo de control"
   }
  },
