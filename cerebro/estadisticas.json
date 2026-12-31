@@ -2137,15 +2137,6 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
-  "NBA · jugador": {
-   "n": 54,
-   "g": 29,
-   "p": 25,
-   "tasa": 53.7,
-   "equilibrio": 54.3,
-   "unidades": -0.3,
-   "estado": "no supera"
-  },
   "Tenis · favoritos": {
    "n": 37,
    "g": 26,
@@ -2182,13 +2173,22 @@
    "unidades": -0.65,
    "estado": "no supera"
   },
+  "NBA · jugador": {
+   "n": 55,
+   "g": 29,
+   "p": 26,
+   "tasa": 52.7,
+   "equilibrio": 54.3,
+   "unidades": -1.3,
+   "estado": "no supera"
+  },
   "NBA · partido": {
-   "n": 74,
-   "g": 38,
-   "p": 36,
-   "tasa": 51.4,
+   "n": 77,
+   "g": 40,
+   "p": 37,
+   "tasa": 51.9,
    "equilibrio": 53.0,
-   "unidades": -2.42,
+   "unidades": -1.57,
    "estado": "no supera"
   },
   "Doble oportunidad": {
