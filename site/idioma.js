@@ -153,8 +153,10 @@
     if(t == null){ var g = memo(s); if(g) t = g; else { if(parece(s) || s.split(' ').length > 6){ faltan[s] = 1; if(donde) pide(s, donde); } return null; } }
     return m[1] + t + m[3];
   }
+  /* mientras la página baja, el último texto puede llegar cortado: se traduce cuando ya está entero */
+  function amedias(n){ if(D.readyState !== 'loading') return false; for(var x = n; x && x !== D; x = x.parentNode) if(x.nextSibling) return false; return true; }
   function texto(n){
-    var p = n.parentNode; if(!p || fuera(p.nodeType === 1 ? p : null)) return;
+    var p = n.parentNode; if(!p || fuera(p.nodeType === 1 ? p : null) || amedias(n)) return;
     if(n.__tr !== undefined && n.data === n.__tr) n.data === n.__es || (n.__l !== l && (n.data = n.__es)); else { n.__es = n.data; n.__tr = undefined; }
     n.__l = l; if(l === 'es' || !dic) { n.__tr = undefined; return; }
     if(l === 'pt' && /^\s*[AP]M( aprox\.)?\s*$/.test(n.__es) && ampm(n, p)) return;
