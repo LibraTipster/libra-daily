@@ -5,7 +5,7 @@
    Probabilidad: precio de DraftKings en ESPN, sin comisión (si aún no salió, la línea principal de la casa). A eso se suma lo que añaden los factores, medido
    en 171.716 líneas de jugador de 2023-24, 2025-26 y 2026-27: con los cuatro cumplidos la línea se dio 82 de cada 100 (el precio decía 79,5); con dos o menos, 77-78.
    Factores de jugador: últimos 10, temporada, minutos estables (24 o más, desviación hasta 6), sin riesgo de paliza (solo a Más), sin duda médica, la línea no va en contra.
-   Vías: ACIERTO (probabilidad 72 % o más, cuota 1.22-1.60, todos los factores, costo máximo 5 %; hasta 2 jugadores y 1 línea de partido) ·
+   Vías: ACIERTO (probabilidad 72 % o más, cuota 1.22-1.60, todos los factores, costo máximo 5 %, y 8 % en jugador porque Betano los cobra más caros; hasta 2 jugadores y 1 línea de partido) ·
    PRECIO (ventaja de 3 % o más y probabilidad de 60 % o más; una por partido; se mide aparte porque depende de la casa).
    Uso (pestaña de betano.pe): eval del código; window.__nba=null; window.__nbaMotor({desde:'AAAA-MM-DD',jug:true}).then(x=>{window.__nba=x}).catch(e=>{window.__nba='ERR '+e}); 'started'
    Se lee window.__nba (texto) al minuto; window.__nbaJ trae la lista. No escribe nada.
@@ -39,7 +39,7 @@ window.__nbaT={justa,colas,media,N,inv,nv,PAR};
 
 const BONO={1:{4:.015,2:-.01},'-1':{4:.025,2:0}};   // lo que suman o restan los factores (Más / Menos), por lo bajo de lo medido
 window.__nbaMotor=async function(o){
-  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,pAc:.72,cAc:1.60,evAc:-.05,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
+  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,pAc:.72,cAc:1.60,evAc:-.05,evJ:-.08,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
   const [Y,M,D]=o.desde.split('-').map(Number), t0=Date.UTC(Y,M-1,D,5), t1=t0+864e5, log=[], out=[], med={cj:0,aj:0,ag:0,n:0,ev:0,c0:0,c3:0,jn:0,jev:0,j0:0,j3:0};
   const j=await api(o.lista), E=new Map(); (function w(x,d){ if(!x||typeof x!=='object'||d>9) return; if(x.id&&x.startTime&&x.url&&/ - /.test(x.name||'')) E.set(x.id,x); for(const k in x) w(x[k],d+1); })(j,0);
   const L=[...E.values()].filter(e=>e.startTime>=t0&&e.startTime<t1&&e.startTime>Date.now());
@@ -86,9 +86,9 @@ window.__nbaMotor=async function(o){
     const prueba=async l=>{ let k=0; await Promise.all([0,1,2,3,4].map(async()=>{ while(k<l.length){ const z=l[k++]; try{ await evalua(z); }catch(q){ z.todo=false; z.q=z.p; z.a=0; z.n=z.n||[]; log.push(z.s+': sin historial '+q); } } })); };
     const fuera=z=>z.jug&&/^(out|doubtful)$/i.test(baja[nk(z.jug)]||''), usa=new Set(), pick=[], ok=z=>!usa.has(z.jug||z.fam)&&!fuera(z), mete=(z,via)=>{ z.via=via; usa.add(z.jug||z.fam); pick.push(z); }, orden=(a,b)=>(b.q+b.ev)-(a.q+a.ev);
     // candidatas a ACIERTO: por jugador, sus 4 mejores; hasta 25 jugadores por partido
-    const base=C.filter(z=>!fuera(z)&&z.p>=o.pAc-.025&&z.cu<=o.cAc&&z.p*z.cu-1>=o.evAc-.03).sort((a,b)=>(b.p*b.cu+b.p)-(a.p*a.cu+a.p)), pj={}, cj=[], cp=[]; for(const z of base){ if(!z.jug){ if(cp.length<12) cp.push(z); continue; } if(!PAR[z.st][4]) continue; const v=pj[z.jug]=pj[z.jug]||[]; if(v.length<4&&(v.length||Object.keys(pj).length<=25)){ v.push(z); cj.push(z); } }
+    const base=C.filter(z=>!fuera(z)&&z.p>=o.pAc-.025&&z.cu<=o.cAc&&z.p*z.cu-1>=(z.jug?o.evJ:o.evAc)-.03).sort((a,b)=>(b.p*b.cu+b.p)-(a.p*a.cu+a.p)), pj={}, cj=[], cp=[]; for(const z of base){ if(!z.jug){ if(cp.length<12) cp.push(z); continue; } if(!PAR[z.st][4]) continue; const v=pj[z.jug]=pj[z.jug]||[]; if(v.length<4&&(v.length||Object.keys(pj).length<=25)){ v.push(z); cj.push(z); } }
     await prueba(cj); await prueba(cp);
-    const vale=z=>z.todo&&z.q>=o.pAc&&z.ev>=o.evAc, aj=cj.filter(vale).sort(orden), ag=cp.filter(vale).sort(orden); med.cj+=cj.length; med.aj+=new Set(aj.map(z=>z.jug)).size; med.ag+=ag.length;
+    const vale=z=>z.todo&&z.q>=o.pAc&&z.ev>=(z.jug?o.evJ:o.evAc), aj=cj.filter(vale).sort(orden), ag=cp.filter(vale).sort(orden); med.cj+=cj.length; med.aj+=new Set(aj.map(z=>z.jug)).size; med.ag+=ag.length;
     let st=null; for(const v of [z=>true,z=>z.st!==st,z=>true]){ if(pick.length>=2) break; const z=aj.find(y=>ok(y)&&v(y)); if(z){ mete(z,'ACIERTO'); st=z.st; } }   // el segundo, de otra estadística si se puede
     { const z=ag.find(ok); if(z) mete(z,'ACIERTO'); }
     const pr=C.filter(z=>z.dk!==false&&z.p*z.cu-1>=o.ev&&z.p>=.60&&ok(z)).sort((a,b)=>b.p*b.cu-a.p*a.cu).slice(0,1); await prueba(pr); if(pr[0]) mete(pr[0],'PRECIO');
