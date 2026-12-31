@@ -5,7 +5,7 @@
    Probabilidad: precio de DraftKings en ESPN, sin comisión (si aún no salió, la línea principal de la casa). A eso se suma lo que añaden los factores, medido
    en 171.716 líneas de jugador de 2023-24, 2025-26 y 2026-27: con los cuatro cumplidos la línea se dio 82 de cada 100 (el precio decía 79,5); con dos o menos, 77-78.
    Factores de jugador: últimos 10, temporada, minutos estables (24 o más, desviación hasta 6), sin riesgo de paliza (solo a Más), sin duda médica, la línea no va en contra.
-   Vías: ACIERTO (probabilidad 70 % o más, cuota 1.22-1.60, todos los factores, ventaja no peor que -3 %; hasta 2 jugadores y 1 línea de partido) ·
+   Vías: ACIERTO (probabilidad 72 % o más, cuota 1.22-1.60, todos los factores, costo máximo 5 %; hasta 2 jugadores y 1 línea de partido) ·
    PRECIO (ventaja de 3 % o más y probabilidad de 60 % o más; una por partido; se mide aparte porque depende de la casa).
    Uso (pestaña de betano.pe): eval del código; window.__nba=null; window.__nbaMotor({desde:'AAAA-MM-DD',jug:true}).then(x=>{window.__nba=x}).catch(e=>{window.__nba='ERR '+e}); 'started'
    Se lee window.__nba (texto) al minuto; window.__nbaJ trae la lista. No escribe nada.
@@ -39,7 +39,7 @@ window.__nbaT={justa,colas,media,N,inv,nv,PAR};
 
 const BONO={1:{4:.015,2:-.01},'-1':{4:.025,2:0}};   // lo que suman o restan los factores (Más / Menos), por lo bajo de lo medido
 window.__nbaMotor=async function(o){
-  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,pAc:.70,cAc:1.60,evAc:-.03,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
+  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,pAc:.72,cAc:1.60,evAc:-.05,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
   const [Y,M,D]=o.desde.split('-').map(Number), t0=Date.UTC(Y,M-1,D,5), t1=t0+864e5, log=[], out=[], med={cj:0,aj:0,ag:0,n:0,ev:0,c0:0,c3:0,jn:0,jev:0,j0:0,j3:0};
   const j=await api(o.lista), E=new Map(); (function w(x,d){ if(!x||typeof x!=='object'||d>9) return; if(x.id&&x.startTime&&x.url&&/ - /.test(x.name||'')) E.set(x.id,x); for(const k in x) w(x[k],d+1); })(j,0);
   const L=[...E.values()].filter(e=>e.startTime>=t0&&e.startTime<t1&&e.startTime>Date.now());
@@ -77,7 +77,7 @@ window.__nbaMotor=async function(o){
     const evalua=async z=>{ if(z.F) return z; const F=z.F=[], n=z.n=[];
       if(z.jug){ const gs=await hist(z.id), da=v=>z.mas?v[z.st]>=z.k:v[z.st]<z.k, u=gs.slice(0,10), h=u.filter(da).length, tt=gs.filter(da).length, me=u.reduce((a,b)=>a+b.min,0)/Math.max(1,u.length), sd=Math.sqrt(u.reduce((a,b)=>a+(b.min-me)**2,0)/Math.max(1,u.length)), b=baja[nk(z.jug)];
         F.push(['últimos 10',u.length>=10&&h>=Math.round(10*z.p)],['temporada',gs.length>=10&&tt/gs.length>=z.p-.02],['minutos estables',me>=24&&sd<=6],['sin riesgo de paliza',!z.mas||Math.abs(c.sp)<10]);
-        const a=F.filter(f=>f[1]).length, bo=BONO[z.mas?1:-1]; z.q=lim(z.p+(PAR[z.st][4]&&z.st!=='T'?(a===4?bo[4]:a<=2?bo[2]:0):0),.02,.95); F.push(['sin duda médica',!b],['la línea no va en contra',z.mueve>=-.01]);
+        const a=F.filter(f=>f[1]).length, bo=BONO[z.mas?1:-1]; z.q=lim(z.p+(z.st==='T'?-.01:PAR[z.st][4]?(a===4?bo[4]:a<=2?bo[2]:0):0),.02,.95)   /* los triples no mejoran con los factores */; F.push(['sin duda médica',!b],['la línea no va en contra',z.mueve>=-.01]);
         n.push('últimos '+u.length+': '+h+' · temporada '+tt+' de '+gs.length+' · minutos '+me.toFixed(0)+' ±'+sd.toFixed(0)); if(b) n.push('estado: '+b); z.txt='La cumplió en '+h+' de sus últimos '+u.length+' partidos y en '+tt+' de '+gs.length+' de la temporada, con '+me.toFixed(0)+' minutos de media.'; }
       else { const [mi,ri]=z.eq==='a'?[x.ai,x.hi]:[x.hi,x.ai], A=await cal(mi), B=(await cal(ri)).map(v=>z.eq==='t'?v:{f:v.c,c:v.f,d:-v.d,q:v.q}), na=A.filter(z.x).length, nb=B.filter(z.x).length, un=z.eq==='a'?away:home, ot=z.eq==='a'?home:away; z.q=z.p;
         F.push(['últimos 10 de '+un,A.length>=10&&na>=7],['últimos 10 de '+ot,B.length>=10&&nb>=7],['la línea no va en contra',z.mueve>=-.5]); if(z.fam==='LADO'&&A.length) F.push(['sin partido ayer',e.startTime-Date.parse(A[A.length-1].q)>30*36e5]);
@@ -95,7 +95,7 @@ window.__nbaMotor=async function(o){
     for(const z of pick){ const F=z.F, a=z.a, no=F.filter(f=>!f[1]).map(f=>f[0]), P=(100*z.q).toFixed(1), eqb=(100/z.cu).toFixed(1), mi=Math.ceil(100/z.q)/100; if(z.p*z.cu-1>=.15) log.push('ventaja muy grande, comprobar que Betano no tenga otra línea o una baja de última hora: '+z.s+' @'+z.cu);
       out.push({via:z.via,fam:z.fam,fecha:lima.slice(0,10),hora:lima.slice(11,16),partido:home+' vs '+away,mercado:z.mercado,sel:z.s,cuota:z.cu,prob:+P,ev:+(100*z.ev).toFixed(1),minima:mi,fac:a+'/'+F.length,url:e.url,espn:x.id,
         arg:'SOMBRA NBA v5 · familia '+z.fam+' · vía '+z.via+' · factores '+a+'/'+F.length+(no.length?' (falta: '+no.join(', ')+')':'')+' · probabilidad '+P+' % (precio solo '+(100*z.p).toFixed(1)+'; la cuota pide '+eqb+') · '+z.ref+' · '+z.n.join(' · '),
-        porque:z.txt+' Probabilidad: '+Math.round(100*z.q)+' de cada 100. Vale en cualquier casa que pague '+mi.toFixed(2)+' o más. El riesgo: '+(z.jug?(z.mas?'faltas tempranas o una noche floja de tiro.':'más minutos de lo normal o una prórroga.'):z.fam==='TOTAL'?'una prórroga o una noche rara de tiros.':'una baja de última hora.')}); }
+        porque:z.txt+' Probabilidad: '+Math.round(100*z.q)+' de cada 100. Compensa en cualquier casa desde cuota '+mi.toFixed(2)+'. El riesgo: '+(z.jug?(z.mas?'faltas tempranas o una noche floja de tiro.':'más minutos de lo normal o una prórroga.'):z.fam==='TOTAL'?'una prórroga o una noche rara de tiros.':'una baja de última hora.')}); }
     if(!pick.length) log.push(e.name+': ninguna línea cumple todos los factores');
     log.push(e.name+': líneas '+C.length+', de jugador con DraftKings '+dkn+' y con la casa '+cas);
   }
