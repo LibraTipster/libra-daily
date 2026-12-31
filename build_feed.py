@@ -137,6 +137,19 @@ def todo(rows):
     return rows
 
 
+# A27 (30/12/2026, OK de Alejandro: "Sí, exígelos"): solo se publica lo que cumple TODOS sus factores. Lo deciden las tareas al
+# escribir la fila; esto es el freno en código por si una se escapa. Vale para partidos desde el 01/01/2027.
+FACTORES_DESDE = "2027-01-01"
+
+
+def completo(r):
+    """True si el Argumento trae sus factores (o su FICHA) y están todos cumplidos: "factores 9/9", "FICHA 10/10", "FICHA-T 8/8"."""
+    if str(r.get("date:Fecha:start") or "")[:10] < FACTORES_DESDE:
+        return True
+    m = re.search(r"(?:factores|FICHA(?:-[A-Z]{1,2})?)[^0-9\n]{0,12}(\d+)\s*/\s*(\d+)", str(r.get("Argumento") or ""), re.I)
+    return bool(m) and 0 < int(m.group(2)) <= int(m.group(1))
+
+
 def query(ds, body, token, pages=8):
     rows, cur = [], None
     for _ in range(pages):
@@ -160,6 +173,10 @@ def fetch_props():
     rows = query(PROPUESTAS_DS, body, token, pages=50)
     # filas de servicio del publicador (cola y sesión de Telegram): nunca viajan a miembros
     rows = [r for r in rows if not re.match(r"\s*TG-", str(r.get("Partido") or ""))]
+    fuera = [r for r in rows if not completo(r)]
+    if fuera:
+        print(f"A27: {len(fuera)} sin todos sus factores, no se publican")
+        rows = [r for r in rows if completo(r)]
     return todo(rows) if MIEMBROS_TODO else max4(precio(compuerta(rows)))
 
 
