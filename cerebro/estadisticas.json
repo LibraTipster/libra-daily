@@ -2201,12 +2201,12 @@
    "estado": "midiendo 21/30"
   },
   "Doble oportunidad": {
-   "n": 150,
-   "g": 112,
+   "n": 151,
+   "g": 113,
    "p": 38,
-   "tasa": 74.7,
+   "tasa": 74.8,
    "equilibrio": 76.6,
-   "unidades": -4.8,
+   "unidades": -4.57,
    "estado": "no supera"
   },
   "Goles 1.56–2.00": {
@@ -2255,12 +2255,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 589,
-   "g": 357,
+   "n": 590,
+   "g": 358,
    "p": 232,
-   "tasa": 60.6,
+   "tasa": 60.7,
    "equilibrio": 67.4,
-   "unidades": -58.68,
+   "unidades": -57.96,
    "estado": "grupo de control"
   }
  },
