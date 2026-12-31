@@ -251,6 +251,7 @@ def version_ajustada(modelo, arg, sel, partido, liga, cuota):
     """True/False si el pick cumple la versión ajustada de su modelo; None si el modelo no tiene. Mismas reglas que PRU_ADJ en la app."""
     c, h = cuota or 0, _k((partido or "").split(" vs ")[0])
     local = bool(h) and h[:8] in _k(sel)
+    if modelo in ("NBA · partido", "NBA · jugador"): return bool(re.match(r"SOMBRA NBA v5", (arg or "").strip(), re.I))   # A29: precio atrasado
     if modelo.startswith("Goles 1"):
         l = _k(liga)
         return not (re.search(r"champions league|europa|conference|\bucl\b|\buecl\b", l) or re.match(
