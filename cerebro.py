@@ -201,9 +201,21 @@ PRU_BAR = "El más barato del partido"   # A23 (28/12): se cruza con los demás;
 PRU_DOS = "Gana con 2 Goles de Ventaja"   # A24 (28/12): Betano paga si el equipo se pone 2 arriba aunque no gane; liquidar.py lo anota como "ganó por pago anticipado"
 
 
+# A26 (30/12): líneas que se dan mucho (analizador/frecuentes.js). Mismos nombres que PRU_FRE en la app.
+FREC = {"ALTURA": "Local de altura · Perú", "FAVORITO": "Favorito en casa · Grecia y LaLiga", "LINEA": "Línea de liga", "CLASICOS": "Clásicos · Tarjetas",
+        "GRAND": "Tenis · Grand Slam", "NBA": "NBA · Puntos extra"}
+
+
+def frecuente(arg):
+    """modelo de línea frecuente que lleva el Argumento, o None. Misma regla que pruFre() en la app."""
+    m = re.search(r"FRECUENTE\s*[·:]\s*(ALTURA PER[UÚ]|FAVORITO EN CASA|L[IÍ]NEA DE LIGA|CL[AÁ]SICOS|GRAND SLAM|NBA PUNTOS EXTRA)", arg or "")
+    return FREC[m.group(1).split(" ")[0].translate(str.maketrans("ÁÍÚ", "AIU"))] if m else None
+
+
 def modelo_prueba(arg, dep, merc, sel, cuota):
     """un modelo es deporte + mercado (+ cuota en goles); nunca un partido, un jugador ni un motivo de descarte"""
     a, d, m, s = (arg or "").strip(), (dep or "").lower(), (merc or "").strip().lower(), (sel or "").strip().lower()
+    if re.match(r"PRUEBA\s*·\s*FRECUENTE\s*·", a, re.I) and frecuente(a): return frecuente(a)
     if re.match(r"SOMBRA NBA", a, re.I) or re.search(r"b[aá]s(quet|ket)", d):
         return "NBA · jugador" if re.search(r"familia\s+JUGADOR", a, re.I) else "NBA · partido"
     if "tenis" in d: return "Tenis · favoritos"
@@ -266,6 +278,8 @@ def cargar_pruebas():
         if mod == PRU_DOS: fila_["ant"] = fila_["win"] and "pago anticipado" in (val(p.get("Dato real")) or "")
         rows.append(fila_)
         if es_barato(val(p.get("Argumento"))): rows.append(dict(fila_, modelo=PRU_BAR, aj=None))
+        fr = frecuente(val(p.get("Argumento")))
+        if fr and fr != mod: rows.append(dict(fila_, modelo=fr, aj=None))
     # los más baratos que SÍ se publicaron van en su propia fila (la app no los suma: están en el récord oficial)
     pub = {"and": [{"property": "Decisión", "select": {"equals": "Aceptada"}}, {"property": "Argumento", "rich_text": {"contains": "MÁS BARATO"}},
                    {"or": [{"property": "Resultado", "select": {"equals": "Ganó"}}, {"property": "Resultado", "select": {"equals": "Perdió"}}]}]}
