@@ -1249,6 +1249,7 @@ async function loadCov(force){
    sale del deporte, el mercado y la cuota. Partido, jugador y motivo quedan solo como detalle dentro del pick. */
 function pruModel(r){
   const a = String(r.arg || '').trim(), sp = String(r.sport || ''), sel = String(r.sel || ''), o = r.odds || 0;
+  if(/^PRUEBA\s*·\s*FRECUENTE\s*·/i.test(a) && pruFre(a)) return pruFre(a);   /* A26: antes que el deporte, porque también hay tenis y NBA */
   if(/^SOMBRA NBA/i.test(a) || /b[aá]s(quet|ket)/i.test(sp)) return /familia\s+JUGADOR/i.test(a) ? 'NBA · jugador' : 'NBA · partido';
   if(/tenis/i.test(sp)) return 'Tenis · favoritos';
   if(/e-?sports?/i.test(sp)) return 'E-sports · mapas';
@@ -1276,7 +1277,12 @@ function pruBar(r){ return /M[ÁA]S BARATO/.test(String(r.arg || '')); }
    "ganó por pago anticipado"; la tarjeta muestra el récord con y sin la oferta para que nada se infle. */
 const PRU_DOS = 'Gana con 2 Goles de Ventaja';
 function pruSinDos(rows){ return tkStats(rows.map(function(r){ return r.ant ? Object.assign({}, r, { res: 'Perdió' }) : r; })); }
-function pruEn(r, k){ return r.model === k || (k === PRU_BAR && r.bar); }
+/* A26 (30/12, OK de Alejandro): líneas que se dan mucho, de analizador/frecuentes.js. "PRUEBA · FRECUENTE · <modelo>" es su modelo; si la línea ya estaba
+   escrita por otro, lleva "FRECUENTE: <modelo>" y cuenta en los dos. Mismos nombres que FREC en cerebro.py. */
+const PRU_FRE = { ALTURA: 'Local de altura · Perú', FAVORITO: 'Favorito en casa · Grecia y LaLiga', LINEA: 'Línea de liga', CLASICOS: 'Clásicos · Tarjetas', GRAND: 'Tenis · Grand Slam', NBA: 'NBA · Puntos extra' };
+function pruFre(a){ const m = /FRECUENTE\s*[·:]\s*(ALTURA PER[UÚ]|FAVORITO EN CASA|L[IÍ]NEA DE LIGA|CL[AÁ]SICOS|GRAND SLAM|NBA PUNTOS EXTRA)/.exec(String(a || ''));
+  return m ? PRU_FRE[m[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ')[0]] : null; }
+function pruEn(r, k){ return r.model === k || (k === PRU_BAR && r.bar) || (!!r.fre && r.fre === k); }
 const PRU_INFO = {
   'Goles 1.22–1.29': 'Goles totales del partido a cuota baja, con 80 % o más de los factores a favor.',
   'Goles 1.30–1.55': 'Goles totales y ambos anotan que casi cumplen todo para publicarse.',
@@ -1295,6 +1301,12 @@ const PRU_INFO = {
   'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.',
   'El más barato del partido': 'De las líneas de goles de cada partido, la que menos comisión cobra según el precio justo. Un pick puede contar también en otro modelo; los que se publican van en el récord oficial.',
   'Gana con 2 Goles de Ventaja': 'Gana local o visita a cuota 1.40–2.00, en partidos con la oferta de Betano que paga si el equipo se pone 2 goles arriba aunque luego no gane. Solo equipos que vienen rindiendo menos de lo que decían sus cuotas.',
+  'Local de altura · Perú': 'Gana el local de altura (Cusco, Huancayo, Andahuaylas, Tarma…) a cuota 1.40–2.00 contra un equipo de costa o selva que no es Alianza, Universitario ni Cristal.',
+  'Favorito en casa · Grecia y LaLiga': 'Gana el favorito local a cuota 1.22–1.50, en las dos ligas donde más cumplió.',
+  'Línea de liga': 'Córners, tarjetas y gol en el primer tiempo que se dan el 70 % o más con esos dos equipos, solo si Betano paga lo suficiente.',
+  'Clásicos · Tarjetas': 'Más tarjetas en los clásicos de LaLiga, Portugal, Turquía y Países Bajos, solo si Betano paga lo suficiente.',
+  'Tenis · Grand Slam': 'Sets, primer set y tie-break según lo claro que es el favorito, solo en los cuatro grandes.',
+  'NBA · Puntos extra': 'El no favorito con 6 a 12 puntos más que su línea, solo si Betano paga lo suficiente.',
   'Contrario · Córners': 'Cuando los dos equipos llegan con racha de córners, se mide el lado opuesto con su cuota real.',
   'Contrario · Gol del local': 'Cuando el local llega con racha de marcar, se mide que no marque, con su cuota real.'
 };
@@ -1346,7 +1358,7 @@ function nPru(r){
     league: plain(r['Liga']), market: r['Mercado'] || '', sel: plain(r['Selección']), odds: o != null ? o : rf, res: r['Resultado'] || 'Pendiente',
     prob: num(r['Prob. estimada (%)']), arg: plain(r['Argumento']), porque: plain(r['Por qué']) };
   row.ant = row.res === 'Ganó' && /pago anticipado/i.test(String(r['Dato real'] || ''));
-  row.model = pruModel(row); row.bar = pruBar(row); row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
+  row.model = pruModel(row); row.bar = pruBar(row); row.fre = pruFre(row.arg); if(row.fre === row.model) row.fre = null; row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
   return row;
 }
 /* 16/12 (Alejandro no veía la NBA del día): Pruebas se leía una sola vez por sesión. Si la app quedaba abierta desde la
@@ -1402,7 +1414,7 @@ function vPru(){
   const all = state.pru;
   if(!all.length) return head + err + '<div class="empty"><b>Aún no hay picks en prueba.</b><br>Aquí aparecen los modelos que se miden con resultado real antes de publicarse.</div>';
   const by = {};
-  all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); if(r.bar) (by[PRU_BAR] = by[PRU_BAR] || []).push(r); });
+  all.forEach(function(r){ (by[r.model] = by[r.model] || []).push(r); if(r.bar) (by[PRU_BAR] = by[PRU_BAR] || []).push(r); if(r.fre) (by[r.fre] = by[r.fre] || []).push(r); });
   const models = Object.keys(by).sort(function(a, b){ return by[b].length - by[a].length || a.localeCompare(b, 'es'); });
   if(state.pMod !== 'all' && !by[state.pMod]) state.pMod = 'all';
   const tot = tkStats(all), ctlS = by[PRU_CTL] ? tkStats(by[PRU_CTL]) : null, own = tkStats(all.filter(function(r){ return r.model !== PRU_CTL; }));
