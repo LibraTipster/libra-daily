@@ -28,6 +28,13 @@
    Evidencia (prueba con los picks de Alejandro 01/11–06/12, research_notes/Metodo Alejandro/prueba_v2.md): v1 aceptaba 35
    (77 %, +1,3 %); v2 acepta 71 (82 %, +6,9 %); lo rechazado va −7,4 %. Dentro de muestra: se mide en vivo y con 4 perdidas
    de las primeras 10 una sección vuelve a prueba.
+   AJUSTE 30/12/2026 noche (A27, OK de Alejandro: "Sí, exígelos"): TENDENCIA exige TODOS los factores (a = b). Si falta alguno sale como
+     PRUEBA con el motivo "factores incompletos" y se sigue midiendo. Picks publicados con los factores anotados, 29/11–30/12: completos
+     54-17 (+3,7 u), incompletos 25-22 (−12,4 u).
+   GRADUADOS 30/12/2026 noche (A28, OK de Alejandro: "mantén los factores, pero pasemos esas dos tendencias de prueba a picks normales"):
+     · goles totales y ambos anotan a cuota 1.22–1.29 con TODOS los factores (en Pruebas: 84-18, 82 %, hacía falta 80);
+     · Más tarjetas a cuota 1.22–1.55 con TODOS los factores (en Pruebas: 25-8, 76 %; con los incompletos 45-12).
+     Salen como "TENDENCIA (A28 …)". Si falta un factor siguen en Pruebas como antes. Se revisan con 30 resueltos nuevos cada uno.
    AJUSTE 25/12/2026 (A17, revisión de las Pruebas pedida por Alejandro; 1.671 resueltas del 07 al 25/12). Solo cambia el
      nivel PRUEBA, no lo que se publica:
        · córners y goles de equipo ya no entran a Pruebas con cuota menor de 1.30 (iban 150-81: 65 % cuando hacía falta 80 %);
@@ -208,7 +215,9 @@ window.__tendencias = async function(o){
       const masEvid=(l.fam==='dc'&&l.dir==='12')||(l.mercado==='Remates'&&l.dir==='Más')||ligaEvid;
       const evidOk=m10>=80&&Lc.p>=U&&Vc.p>=U;
       let nivel=null, motivo='';
-      if(l.c<1.30){ if(m10>=80&&facP>=80){ nivel='PRUEBA'; motivo='1.22-1.29'; } }
+      const gol28=(l.fam==='goles'||l.fam==='btts')&&l.c<1.30&&m10>=80&&fac===facN, tar28=l.fam==='tar'&&l.dir==='Más'&&l.c<=1.55&&m10>=80&&fac===facN; // A28
+      if(gol28||tar28){ nivel='TENDENCIA'; motivo=gol28?'A28 goles cuota baja':'A28 tarjetas Más'; }
+      else if(l.c<1.30){ if(m10>=80&&facP>=80){ nivel='PRUEBA'; motivo='1.22-1.29'; } }
       else if(l.c>1.55){ if(P>=eq){ nivel='PRUEBA'; motivo='valor alto 1.56-2.00'; } }
       else nivel='TENDENCIA';
       if(!nivel) continue;
@@ -219,8 +228,9 @@ window.__tendencias = async function(o){
           prob:+q.toFixed(1),equilibrio:+(100/l.cx).toFixed(1),Lc:Lc.h+'/'+Lc.n,Vc:Vc.h+'/'+Vc.n,L6:L6.h+'/6',V6:V6.h+'/6',L10:L10.h+'/'+L10.n,V10:V10.h+'/'+V10.n,factores:fac+'/'+facN,modelo:'s/m',puntaje:0,seccion:'Valor',url:e.url});
       }
       if(nivel==='PRUEBA'&&l.c<1.30&&/^(cor|goles[LV])/.test(l.fam)) continue; // A17 (25/12)
-      if(nivel==='TENDENCIA'&&est){ nivel='PRUEBA'; motivo='mercado en prueba ('+l.mercado+')'; }
+      if(nivel==='TENDENCIA'&&est&&!tar28){ nivel='PRUEBA'; motivo='mercado en prueba ('+l.mercado+')'; }
       if(nivel==='TENDENCIA'&&masEvid&&!evidOk){ nivel='PRUEBA'; motivo='más evidencia'+(ligaEvid?' (liga)':''); }
+      if(nivel==='TENDENCIA'&&fac<facN){ nivel='INCOMPLETA'; motivo='factores incompletos'; } // A27
       const punt=(L10.p-U)+(V10.p-U)+0.5*((Lc.p-U)+(Vc.p-U))+(P-eq)+((/^goles[LV]$/.test(l.fam)&&l.dir==='Menos')?5:0)+((l.c>=1.30&&l.c<1.50)?5:0)-(masEvid?10:0);
       pas.push({nivel,motivo,fecha,hora,liga:ligaN,partido:home+' vs '+away,mercado:l.mercado,fam:l.fam,dir:l.dir,seleccion:l.sel,cuota:l.c,
         prob:+P.toFixed(1),equilibrio:+eq.toFixed(1),Lc:Lc.h+'/'+Lc.n,Vc:Vc.h+'/'+Vc.n,L6:L6.h+'/6',V6:V6.h+'/6',L10:L10.h+'/'+L10.n,V10:V10.h+'/'+V10.n,
@@ -234,6 +244,9 @@ window.__tendencias = async function(o){
     pas.sort((a,b)=>b.puntaje-a.puntaje);
     for(const nv of ['TENDENCIA','PRUEBA']){ const fams=new Set(); let c=0;
       for(const p of (nv==='PRUEBA'?pas.slice().sort((a,b)=>b.pc*b.cuota-a.pc*a.cuota||b.puntaje-a.puntaje):pas)){ if(p.nivel!==nv) continue; const fb=p.fam.replace(/[LV]$/,''); if(c<2&&!fams.has(fb)){ cand.push(p); fams.add(fb); c++; } } }
+    // A27: lo que se publicaba con algún factor sin cumplir pasa a Pruebas. Se elige aparte (máx. 2 por partido) para no quitar sitio a lo que ya se medía
+    { const fams=new Set(cand.filter(p=>p.nivel==='TENDENCIA'&&pas.includes(p)).map(p=>p.fam.replace(/[LV]$/,''))); let c=0;
+      for(const p of pas){ if(p.nivel!=='INCOMPLETA') continue; p.nivel='PRUEBA'; const fb=p.fam.replace(/[LV]$/,''); if(c<2&&!fams.has(fb)){ cand.push(p); fams.add(fb); c++; } } }
     // A21: una más por partido que cumpla la versión ajustada (si no salió ya)
     const fr=p=>{const [a,b]=p.factores.split('/').map(Number); return a/b;};
     const aj=pas.filter(p=>!cand.includes(p)&&((p.fam==='golesL'&&p.dir==='Menos'&&p.cuota>=1.30)||(/^goles[LV]$/.test(p.fam)&&p.dir==='Más'&&p.cuota>=1.30&&fr(p)<0.8)||(p.fam==='dc'&&p.dir==='1X')));
@@ -258,7 +271,7 @@ window.__tendencias = async function(o){
   window.__tendJ=cand; window.__tendDos=dos; window.__tendLog=log; window.__tendRem={n:remT.length, media:remT.length?+(remT.reduce((s,x)=>s+x,0)/remT.length).toFixed(1):null};
   const nT=cand.filter(c=>c.nivel==='TENDENCIA').length, nP=cand.length-nT;
   const head='TENDENCIAS v2 (p39) | '+o.desde+' +'+o.dias+'d | ligas '+resumen.ligas+' | partidos '+resumen.partidos+' | con datos '+resumen.conDatos+' | sin datos '+resumen.sinDatos+' | líneas 1.22-2.00 '+resumen.lineas+' | publicar '+nT+' | prueba '+nP;
-  return [head].concat(cand.map(c=>[c.nivel==='PRUEBA'?'TENDENCIA PRUEBA ('+c.motivo+')':'TENDENCIA',c.fecha+' '+c.hora,c.liga,c.partido,c.seleccion,'@'+c.cuota,'P '+c.prob+' (eq '+c.equilibrio+')','Lc '+c.Lc,'Vc '+c.Vc,'L6 '+c.L6,'V6 '+c.V6,'L10 '+c.L10,'V10 '+c.V10,'factores '+c.factores,'modelo '+c.modelo,'puntaje '+c.puntaje,c.seccion].concat(c.pRacha==null?[]:['P racha '+c.pRacha],c.arco==null?[]:['arco '+(c.arco>0?'+':'')+c.arco],c.justo==null?[]:['justo '+c.justo+' EV '+(c.ev>0?'+':'')+c.ev+'%'],c.barato?['MÁS BARATO'].concat(c.rem||[]):[]).join(' | ')))
+  return [head].concat(cand.map(c=>[c.nivel==='PRUEBA'?'TENDENCIA PRUEBA ('+c.motivo+')':'TENDENCIA'+(c.motivo?' ('+c.motivo+')':''),c.fecha+' '+c.hora,c.liga,c.partido,c.seleccion,'@'+c.cuota,'P '+c.prob+' (eq '+c.equilibrio+')','Lc '+c.Lc,'Vc '+c.Vc,'L6 '+c.L6,'V6 '+c.V6,'L10 '+c.L10,'V10 '+c.V10,'factores '+c.factores,'modelo '+c.modelo,'puntaje '+c.puntaje,c.seccion].concat(c.pRacha==null?[]:['P racha '+c.pRacha],c.arco==null?[]:['arco '+(c.arco>0?'+':'')+c.arco],c.justo==null?[]:['justo '+c.justo+' EV '+(c.ev>0?'+':'')+c.ev+'%'],c.barato?['MÁS BARATO'].concat(c.rem||[]):[]).join(' | ')))
     .concat(['CON 2 GOLES DE VENTAJA (A24) | partidos con la oferta '+con2+' | candidatos '+dos.length+' | falta el filtro de equipo en frío: frio.py'])
     .concat(dos.sort((a,b)=>b.ev-a.ev).map(d=>['DOS GOLES',d.fecha+' '+d.hora,d.slug,d.liga,d.partido,d.seleccion,'@'+d.cuota,'P '+d.prob+' (eq '+d.equilibrio+')','gana '+d.pg,'2 arriba sin ganar '+d.pd,'EV '+(d.ev>0?'+':'')+d.ev+'%'].join(' | ')))
     .concat(log.length?['AVISOS ('+log.length+'): '+log.slice(0,15).join(' ; ')]:[]).join('\n');
