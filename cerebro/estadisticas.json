@@ -2120,13 +2120,13 @@
    "estado": "supera, puede ser suerte"
   },
   "El más barato del partido": {
-   "n": 5,
-   "g": 4,
+   "n": 6,
+   "g": 5,
    "p": 1,
-   "tasa": 80.0,
-   "equilibrio": 73.3,
-   "unidades": 0.51,
-   "estado": "midiendo 5/30"
+   "tasa": 83.3,
+   "equilibrio": 73.7,
+   "unidades": 0.83,
+   "estado": "midiendo 6/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2192,12 +2192,12 @@
    "estado": "no supera"
   },
   "Doble oportunidad": {
-   "n": 152,
-   "g": 114,
+   "n": 153,
+   "g": 115,
    "p": 38,
-   "tasa": 75.0,
+   "tasa": 75.2,
    "equilibrio": 76.5,
-   "unidades": -3.95,
+   "unidades": -3.73,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2210,21 +2210,21 @@
    "estado": "midiendo 21/30"
   },
   "Goles 1.56–2.00": {
-   "n": 65,
-   "g": 35,
+   "n": 66,
+   "g": 36,
    "p": 30,
-   "tasa": 53.8,
-   "equilibrio": 59.7,
-   "unidades": -6.15,
+   "tasa": 54.5,
+   "equilibrio": 59.8,
+   "unidades": -5.53,
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 160,
-   "g": 107,
-   "p": 53,
-   "tasa": 66.9,
+   "n": 162,
+   "g": 108,
+   "p": 54,
+   "tasa": 66.7,
    "equilibrio": 71.9,
-   "unidades": -11.71,
+   "unidades": -12.39,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
