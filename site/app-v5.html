@@ -813,6 +813,11 @@ html:not(.embebida) .out-btn{display:none}
 .ibtn.idi-btn{font:800 13px/1 var(--body);letter-spacing:.03em;color:var(--gold2)}
 .ns-sync .idi-btn{margin-left:auto}
 .ns-sync .idi-btn + .tour-btn{margin-left:0}
+/* idiomas: estos textos van en el estilo y el traductor no los ve */
+html[data-idioma=en] .sbtn::after{content:"Bet slip"}
+html[data-idioma=en] .sbtn.on::after{content:"In bet slip"}
+html[data-idioma=pt] .sbtn::after{content:"Bilhete"}
+html[data-idioma=pt] .sbtn.on::after{content:"No bilhete"}
 </style>
 <script>window.MAV_APP = 1;</script>
 <script src="idioma.js"></script>
@@ -857,11 +862,25 @@ function dayWord(d){ const t = todayLima(); return d === t ? 'Hoy' : d === addDa
 function dayShort(d){ return new Date(d + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', ''); }
 function dayLong(d){ return new Date(d + 'T12:00:00Z').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
 function limaMin(){ const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return +p[0] * 60 + +p[1]; }
+/* Horas en la zona de cada persona (30/12/2026, OK de Alejandro). Los datos vienen en hora de Lima (UTC-5 todo el año). Quien vive en UTC-5 fijo
+   (Perú, Colombia, Ecuador…) lo ve igual que siempre. El día sigue siendo la jornada de Lima, para que cifras y listas sean iguales para todos:
+   si en el país de la persona el partido cae en otra fecha, la hora lleva "+1 día" o "−1 día". */
+const ZONA_LIMA = [0, 6].every(function(m){ return new Date(2026, m, 15).getTimezoneOffset() === 300; });
+function h12(min){ const hh = Math.floor(min / 60); return { label: (hh % 12 === 0 ? 12 : hh % 12) + ':' + pad(min % 60), ap: hh >= 12 ? 'PM' : 'AM' }; }
+function fechaLocal(t){ return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); }
+function deLima(d, min){ const p = String(d || '').split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 5, min)); }
+/* 'Lima' o 'tu hora (GMT−3)' */
+function zonaTxt(d){
+  if(ZONA_LIMA) return 'Lima';
+  const t = d ? deLima(d, 720) : new Date(), o = -(isNaN(t) ? new Date() : t).getTimezoneOffset(), a = Math.abs(o);
+  return 'tu hora (GMT' + (o < 0 ? '−' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + pad(a % 60) : '') + ')';
+}
 /* próxima revisión del Crítico: { when: 'hoy' | 'mañana', at: '1:47 PM' } */
 function nextRun(){
   const now = limaMin(), mins = CRIT_RUNS.map(function(t){ const p = t.split(':'); return +p[0] * 60 + +p[1]; });
-  const nx = mins.filter(function(m){ return m > now; })[0], m = nx == null ? mins[0] : nx, hh = Math.floor(m / 60);
-  return { when: nx == null ? 'mañana' : 'hoy', at: (hh % 12 === 0 ? 12 : hh % 12) + ':' + pad(m % 60) + ' ' + (hh >= 12 ? 'PM' : 'AM') };
+  const nx = mins.filter(function(m){ return m > now; })[0], m = nx == null ? mins[0] : nx;
+  const t = ZONA_LIMA ? null : deLima(addDays(todayLima(), nx == null ? 1 : 0), m), h = h12(t ? t.getHours() * 60 + t.getMinutes() : m);
+  return { when: (t ? fechaLocal(t) !== fechaLocal(new Date()) : nx == null) ? 'mañana' : 'hoy', at: h.label + ' ' + h.ap };
 }
 function resCls(res){ return /Gan/.test(res) ? 'win' : /Perd/.test(res) ? 'loss' : res === 'Nulo' ? 'void' : ''; }
 function profit(res, odds, st){
@@ -931,7 +950,8 @@ return {html:function(l,s){return '<svg class="lg-flag" viewBox="0 0 24 16" aria
 })();
 
 /* ---------- horas y partidos ---------- */
-function parseHour(h){
+/* min = minutos en hora de Lima (ordena y agrupa); label y ap = lo que se lee, en la hora de la persona; ap0 = AM/PM sin el "+1 día"; date = su fecha */
+function parseHour(h, d){
   const raw = String(h || ''), approx = /aprox|confirmar/i.test(raw);
   let m = /(\d{1,2})(?::(\d{2}))?\s*([AaPp])\.?\s*[Mm]/.exec(raw), hh, mm;
   if(m){ hh = (+m[1] % 12) + (m[3].toLowerCase() === 'p' ? 12 : 0); mm = +(m[2] || 0); }
@@ -940,7 +960,10 @@ function parseHour(h){
     if(!m24 || +m24[1] > 23 || +m24[2] > 59) return { min: 99999, label: '—', ap: '', approx: approx };
     hh = +m24[1]; mm = +m24[2];
   }
-  return { min: hh * 60 + mm, label: (hh % 12 === 0 ? 12 : hh % 12) + ':' + pad(mm), ap: hh >= 12 ? 'PM' : 'AM', approx: approx };
+  const min = hh * 60 + mm, t = ZONA_LIMA ? null : deLima(d, min);
+  if(!t || isNaN(t)){ const l = h12(min); return { min: min, label: l.label, ap: l.ap, ap0: l.ap, date: d, approx: approx }; }
+  const l = h12(t.getHours() * 60 + t.getMinutes()), date = fechaLocal(t);
+  return { min: min, label: l.label, ap: l.ap + (date === d ? '' : date > d ? ' +1 día' : ' −1 día'), ap0: l.ap, date: date, approx: approx };
 }
 function teamsOf(t){ const p = String(t || '').split(/\s+vs\.?\s+/i); return p.length >= 2 ? [p[0].trim(), p.slice(1).join(' vs ').trim()] : [String(t || ''), '']; }
 const UM_STOP = { fc:1, cf:1, ce:1, cd:1, ca:1, club:1, de:1, del:1, la:1, el:1, deportivo:1, atletico:1, sc:1, ac:1, afc:1, cfc:1, sk:1, fk:1, if:1, bk:1, ik:1 };
@@ -1083,7 +1106,7 @@ function nRow(r){
     crit: r['Veredicto crítico'] || '', critNote: plain(r['Nota del crítico']), critP: num(r['Prob. crítico (%)']),
     ficha: parseFicha(r['Ficha'])
   };
-  row.h = parseHour(row.hour);
+  row.h = parseHour(row.hour, row.date);
   row.odds = row.house != null ? row.house : row.ref;
   row.oddsFrom = row.house != null ? 'casa' : 'referencia';
   const p = row.prob != null ? row.prob / 100 : null;
@@ -1202,7 +1225,7 @@ function nMine(r){
   const row = { url: r.url || '', id: idOf(r.url), match: plain(r['Partido']), date: String(r['date:Fecha:start'] || '').slice(0, 10), hour: r['Hora'] || '',
     sport: r['Deporte'] || 'Otro', league: plain(r['Liga']), market: r['Mercado'] || '', sel: plain(r['Selección']), odds: num(r['Cuota']),
     stake: num(r['Stake (u)']) || 1, res: r['Resultado'] || 'Pendiente', origin: safeUrl(r['Página origen']), op: null };
-  row.key = row.date + '|' + norm(row.match); row.h = parseHour(row.hour); row.selH = humanSel(row.sel, row.match); row.profit = profit(row.res, row.odds, row.stake);
+  row.key = row.date + '|' + norm(row.match); row.h = parseHour(row.hour, row.date); row.selH = humanSel(row.sel, row.match); row.profit = profit(row.res, row.odds, row.stake);
   return row;
 }
 function nOp(r){
@@ -1303,8 +1326,8 @@ const PRU_INFO = {
   'Cobertura (control)': 'Un pick en cada partido que ningún modelo eligió. No busca ganar: sirve para comparar si los demás eligen mejor.',
   'Tenis · favoritos': 'Favoritos claros: ganador, sets o hándicap de juegos.',
   'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
-  'NBA · partido': 'Ganador, hándicap y totales de NBA donde Betano paga igual o más que el precio justo.',
-  'NBA · jugador': 'Puntos, rebotes, asistencias, triples y sus combinaciones, a más o a menos, donde Betano paga más que el precio justo.',
+  'NBA · partido': 'Ganador, hándicap y totales de NBA con probabilidad alta y todos los factores a favor.',
+  'NBA · jugador': 'Líneas de jugador que se dan 72 de cada 100 veces o más, con todos los factores a favor.',
   'El más barato del partido': 'De las líneas de goles de cada partido, la que menos comisión cobra según el precio justo. Un pick puede contar también en otro modelo; los que se publican van en el récord oficial.',
   'Gana con 2 Goles de Ventaja': 'Gana local o visita a cuota 1.40–2.00, en partidos con la oferta de Betano que paga si el equipo se pone 2 goles arriba aunque luego no gane. Solo equipos que vienen rindiendo menos de lo que decían sus cuotas.',
   'Local de altura · Perú': 'Gana el local de altura (Cusco, Huancayo, Andahuaylas, Tarma…) a cuota 1.40–2.00 contra un equipo de costa o selva que no es Alianza, Universitario ni Cristal.',
@@ -1327,8 +1350,8 @@ function pruFac(r){ const m = /factores (\d+)\/(\d+)/.exec(r.arg || ''); return 
 function pruGrande(r){ const l = pruKey(r.league);
   return /champions league|europa|conference|\bucl\b|\buecl\b/.test(l) || /^(premier league( inglaterra)?|laliga( ea sports)?( espana)?|serie a( italia)?|bundesliga( alemania)?|ligue 1.*|primeira liga.*|liga portugal( betclic)?|eredivisie.*|belgian pro.*)$/.test(l); }
 const PRU_GOL = { por: 'en las ligas grandes y las copas de Europa la cuota ya está muy ajustada.', reg: 'solo ligas fuera de las grandes de Europa.', ok: function(r){ return !pruGrande(r); } };
-/* A29 (30/12): la NBA v5 (analizador/nba.js) elige por precio atrasado; la versión ajustada son sus filas y la v4 queda como "antes". */
-const PRU_NBA = { por: 'elegía por rachas, medianas y proyecciones, y eso la cuota ya lo sabe.', reg: 'solo líneas donde Betano paga igual o más que el precio justo de la casa que mejor calcula la NBA (desde el 31/12).', ok: function(r){ return /^SOMBRA NBA v5/i.test(r.arg || ''); } };
+/* A29 (30/12): la NBA v5 (analizador/nba.js) elige por acierto, con todos los factores; la versión ajustada son sus filas y la v4 queda como "antes". */
+const PRU_NBA = { por: 'elegía por la mediana y por proyecciones propias, sin exigir todos los factores.', reg: 'primero el acierto: solo líneas con todos los factores cumplidos, que se puedan jugar en cualquier casa (desde el 31/12).', ok: function(r){ return /^SOMBRA NBA v5/i.test(r.arg || ''); } };
 const PRU_ADJ = {
   'NBA · partido': PRU_NBA, 'NBA · jugador': PRU_NBA,
   'Goles 1.22–1.29': PRU_GOL, 'Goles 1.30–1.55': PRU_GOL, 'Goles 1.56–2.00': PRU_GOL,
@@ -1367,7 +1390,7 @@ function nPru(r){
     league: plain(r['Liga']), market: r['Mercado'] || '', sel: plain(r['Selección']), odds: o != null ? o : rf, res: r['Resultado'] || 'Pendiente',
     prob: num(r['Prob. estimada (%)']), arg: plain(r['Argumento']), porque: plain(r['Por qué']) };
   row.ant = row.res === 'Ganó' && /pago anticipado/i.test(String(r['Dato real'] || ''));
-  row.model = pruModel(row); row.bar = pruBar(row); row.fre = pruFre(row.arg); if(row.fre === row.model) row.fre = null; row.h = parseHour(row.hour); row.lg = lgName(row.league, row.sport);
+  row.model = pruModel(row); row.bar = pruBar(row); row.fre = pruFre(row.arg); if(row.fre === row.model) row.fre = null; row.h = parseHour(row.hour, row.date); row.lg = lgName(row.league, row.sport);
   return row;
 }
 /* 16/12 (Alejandro no veía la NBA del día): Pruebas se leía una sola vez por sesión. Si la app quedaba abierta desde la
@@ -1689,10 +1712,10 @@ function vSideNav(){
 function stampText(){
   const busy = state.loading || state.mineBusy > 0 || state.covBusy > 0;
   if(DEMO) return 'vista de ejemplo';
-  return busy ? 'actualizando…' : state.stamp ? 'actualizado ' + new Date(state.stamp).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' }) + ' · Lima' : 'conectando…';
+  return busy ? 'actualizando…' : state.stamp ? 'actualizado ' + new Date(state.stamp).toLocaleTimeString('es-PE', ZONA_LIMA ? { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' } : { hour: 'numeric', minute: '2-digit' }) + (ZONA_LIMA ? ' · Lima' : ' · tu hora') : 'conectando…';
 }
 function stampSmall(){
-  const st = stampText(), core = st.replace(/ · Lima$/, ''), syncing = state.loading || state.mineBusy > 0 || state.covBusy > 0;
+  const st = stampText(), core = st.replace(/ · (Lima|tu hora)$/, ''), syncing = state.loading || state.mineBusy > 0 || state.covBusy > 0;
   return '<small><i class="sdot' + (syncing ? ' busy' : '') + '" aria-hidden="true"></i><span><span class="st-long">Mavline Picks · ' + esc(st) + '</span><span class="st-short">' + esc(cap1(core)) + '</span><span class="st-tiny">' + esc(cap1(core.replace(/^actualizado /, 'act. '))) + '</span></span></small>';
 }
 function vTop(){
@@ -1859,7 +1882,7 @@ function pageHead(kicker, title, sub){
 }
 /* día sin picks: cuándo vuelve a revisar el Crítico y atajos a lo que sí hay */
 function dayPhrase(d){ const w = dayWord(d); return /^(Hoy|Mañana|Ayer)$/.test(w) ? w.toLowerCase() : 'el ' + w.toLowerCase() + ' ' + dayShort(d); }
-function nextLine(){ const n = nextRun(); return 'Un pick aparece aquí cuando el Crítico lo aprueba. Próxima revisión: <b>' + n.when + ' a las ' + n.at + '</b> (hora de Lima).' + UPD_NOTE; }
+function nextLine(){ const n = nextRun(); return 'Un pick aparece aquí cuando el Crítico lo aprueba. Próxima revisión: <b>' + n.when + ' a las ' + n.at + '</b> (' + (ZONA_LIMA ? 'hora de Lima' : 'tu hora') + ').' + UPD_NOTE; }
 function goDays(valor){
   const t = todayLima(), out = [], nOther = dayRows(state.day, !valor).length;
   if(nOther) out.push('<button type="button" class="lbtn" data-act="goday" data-val="' + state.day + '" data-sec="' + (valor ? 'normal' : 'valor') + '" data-fid="go-sec">Ver ' + (valor ? 'Normal' : 'Valor') + ' de ' + esc(dayPhrase(state.day)) + ' · ' + nOther + '</button>');
@@ -1876,7 +1899,7 @@ function vPicks(){
   const w = dayWord(state.day), all0 = state.rows ? dayRows(state.day) : [];
   const nm = matchesOf(all0).length;
   let html = pageHead('Picks · ' + (valor ? 'sección Valor' : 'sección Normal'), /^(Hoy|Ayer|Mañana)$/.test(w) ? w + ' · ' + dayLong(state.day) : cap1(dayLong(state.day)),
-    state.rows ? all0.length + (all0.length === 1 ? ' pick' : ' picks') + ' en ' + nm + (nm === 1 ? ' partido' : ' partidos') : '');
+    state.rows ? all0.length + (all0.length === 1 ? ' pick' : ' picks') + ' en ' + nm + (nm === 1 ? ' partido' : ' partidos') + (ZONA_LIMA ? '' : ' · ' + zonaTxt(state.day)) : '');
   const sportAll = all0.filter(function(r){ return state.sport === 'all' || r.sport === state.sport; });
   html += vPanel(all0, sportAll);
   if(state.loading && !state.rows) return html + '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
@@ -1959,7 +1982,7 @@ function vDetail(){
   const picks = state.rows.filter(function(r){ return r.key === state.sel && !!r.valor === state.selValor && r.decision !== 'Descartada'; }).sort(byProb);
   if(!picks.length) return '<div class="ph" style="position:relative"><button type="button" class="close" data-act="close" data-fid="close"><span>Volver</span>' + svgI('x', 2) + '</button><b>Ese partido ya no está en la lista.</b>Actualiza o elige otro.</div>';
   const r = picks.filter(function(p){ return p.id === state.selPick; })[0] || picks[0], h = r.h;
-  const chips = '<span class="hchip g">' + LGF.html(r.league, r.sport) + esc(r.league) + '</span><span class="hchip">' + esc(cap1(dayLong(r.date))) + '</span><span class="hchip">' + esc(h.label + ' ' + h.ap + (h.approx ? ' aprox.' : '')) + ' · Lima</span>';
+  const chips = '<span class="hchip g">' + LGF.html(r.league, r.sport) + esc(r.league) + '</span><span class="hchip">' + esc(cap1(dayLong(h.date || r.date))) + '</span><span class="hchip">' + esc(h.label + ' ' + (h.ap0 || h.ap) + (h.approx ? ' aprox.' : '') + ' · ' + zonaTxt(r.date)) + '</span>';
   const tabs = picks.length > 1 ? '<div class="sec" style="margin-top:14px"><h3>Lo mejor del partido<span style="font:400 12.5px var(--body);color:var(--mu)">' + picks.length + ' picks</span></h3><div class="mkt">' +
     FAMS.filter(function(f){ return picks.some(function(p){ return p.fam === f[0]; }); }).map(function(f){
       return '<div class="mkt-g"><h4>' + esc(f[1]) + '</h4>' + picks.filter(function(p){ return p.fam === f[0]; }).map(function(p){
@@ -2034,7 +2057,7 @@ function vMineDetail(){
   const op = r.op, k = vk(r), imp = r.odds ? 100 / r.odds : null, prob = op ? op.prob : null;
   const fair = op && op.fair != null ? op.fair : (prob ? 100 / prob : null), adv = op && op.adv != null ? op.adv : (prob != null && r.odds ? prob * r.odds - 100 : null);
   const sibs = mineDay().filter(function(x){ return x.key === r.key; });
-  const chips = '<span class="hchip g">' + LGF.html(r.league, r.sport) + esc(r.league || r.sport) + '</span><span class="hchip">' + esc(cap1(dayLong(r.date))) + '</span><span class="hchip">' + esc(r.h.label + ' ' + r.h.ap) + ' · Lima</span>';
+  const chips = '<span class="hchip g">' + LGF.html(r.league, r.sport) + esc(r.league || r.sport) + '</span><span class="hchip">' + esc(cap1(dayLong(r.h.date || r.date))) + '</span><span class="hchip">' + esc(r.h.label + ' ' + (r.h.ap0 || r.h.ap) + ' · ' + zonaTxt(r.date)) + '</span>';
   let vd;
   if(!op) vd = '';
   else if(k === 's') vd = '<p class="verd none"><b>Sin datos.</b> No se pudo verificar este pick o no hay modelo para este mercado.</p>';
@@ -2070,7 +2093,7 @@ function vFav(){
   const isOpen = function(d){ return state.favOpen[d] !== undefined ? state.favOpen[d] : d === first; };
   const allOpen = keys.every(isOpen);
   /* un guardado de un día que ya no está cargado no tiene resultado conocido: no se cuenta como pendiente */
-  const itemsOf = function(d){ return days[d].map(function(x){ return x.row || Object.assign({ id: x.snap.pid, res: 'Pendiente', h: parseHour(x.snap.hour), key: d + '|' + norm(x.snap.match), old: true }, x.snap); }); };
+  const itemsOf = function(d){ return days[d].map(function(x){ return x.row || Object.assign({ id: x.snap.pid, res: 'Pendiente', h: parseHour(x.snap.hour, x.snap.date || d), key: d + '|' + norm(x.snap.match), old: true }, x.snap); }); };
   const tot = record(list.map(function(x){ return x.row || Object.assign({ res: 'Pendiente' }, x.snap); }).filter(function(i){ return i.stake; }));
   function day(d){
     const items = itemsOf(d), open = isOpen(d), ms = matchesOf(items).sort(function(a, b){ return a.h.min - b.h.min; });

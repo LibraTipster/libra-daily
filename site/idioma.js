@@ -5,7 +5,7 @@
   'use strict';
   if(window.mavIdioma) return;
   var D = document, H = D.documentElement, YO = D.currentScript && D.currentScript.src || 'https://app.libratipster.online/idioma.js';
-  var BASE = YO.replace(/[^\/]*$/, ''), VER = 'd34422ef', GEO = 'https://mavline-acceso.alejandrobq30.workers.dev/cdn-cgi/trace', IA = 'https://mavline-acceso.alejandrobq30.workers.dev/traducir';
+  var BASE = YO.replace(/[^\/]*$/, ''), VER = '5a355a3c', GEO = 'https://mavline-acceso.alejandrobq30.workers.dev/cdn-cgi/trace', IA = 'https://mavline-acceso.alejandrobq30.workers.dev/traducir';
   var NOM = { es: 'Español', en: 'English', pt: 'Português' }, ORDEN = ['es', 'en', 'pt'], HTML = { es: 'es', en: 'en', pt: 'pt-BR' };
   var ES_P = ' AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE ', PT_P = ' BR PT AO MZ CV GW ST TL ';
   var APP = !!window.MAV_APP, l = 'es', dic = null, cache = {}, obs = null, listo = false, faltan = window.__mavFaltan = {};
@@ -34,7 +34,7 @@
 
   /* ---------- traductor ---------- */
   var NUM = /\d+(?:[.,:\/]\d+)*/g, B = 'A-Za-z0-9_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F';
-  var TIPO = { x: '[^\\s]+', n: '[+\u2212\u2013-]?\\d[\\d.,]*', u: '[+\u2212\u2013-]?\\d[\\d.,]*u', h: '\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?\\s?[Mm]\\.?)?', w: 'hoy|ma\u00F1ana', d: 'hoy|ma\u00F1ana|ayer|el [^.]{3,40}' };
+  var TIPO = { x: '[^\\s]+', n: '[+\u2212\u2013-]?\\d[\\d.,]*', u: '[+\u2212\u2013-]?\\d[\\d.,]*u', h: '\\d{1,2}:\\d{2}(?:\\s?[AaPp]\\.?\\s?[Mm]\\.?(?: [+\u2212]1 d\u00EDa)?)?', w: 'hoy|ma\u00F1ana', d: 'hoy|ma\u00F1ana|ayer|el [^.]{3,40}' };
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function numeros(s){ var a = []; var k = s.replace(NUM, function(m){ a.push(m); return '#'; }); return [k, a]; }
   function llena(t, a){ var i = 0; return t.replace(/#/g, function(){ return i < a.length ? a[i++] : '#'; }); }
@@ -59,10 +59,11 @@
   function parece(s){ return ESP.test(s) || /[\u00BF\u00A1]/.test(s); }
   function mayus(o, t){ var c = o.charAt(0); return c !== c.toLowerCase() && c === c.toUpperCase() ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 
+  function otroDia(s){ return s ? s.replace('d\u00EDa', l === 'pt' ? 'dia' : 'day') : ''; }  /* "+1 día": el partido cae en otra fecha en el país de la persona */
   function hora(h){
-    var m = /^(\d{1,2}):(\d{2})\s?(?:([AaPp])\.?\s?[Mm]\.?)?$/.exec(h); if(!m || !m[3]) return h;
+    var m = /^(\d{1,2}):(\d{2})\s?(?:([AaPp])\.?\s?[Mm]\.?( [+\u2212]1 d\u00EDa)?)?$/.exec(h); if(!m || !m[3]) return h;
     var p = m[3].toUpperCase() === 'P', x = +m[1] % 12 + (p ? 12 : 0);
-    return l === 'pt' ? (x < 10 ? '0' : '') + x + ':' + m[2] : m[1] + ':' + m[2] + ' ' + (p ? 'PM' : 'AM');
+    return (l === 'pt' ? (x < 10 ? '0' : '') + x + ':' + m[2] : m[1] + ':' + m[2] + ' ' + (p ? 'PM' : 'AM')) + otroDia(m[4]);
   }
   var DIA = ['domingo', 'lunes', 'martes', 'mi\u00E9rcoles', 'jueves', 'viernes', 's\u00E1bado'], MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var F = {
@@ -107,7 +108,7 @@
   function tr0(s, p){
     var t = fijo(s), m, i;
     if(t != null) return t;
-    if(/^\d{1,2}:\d{2}\s?[AaPp]\.?\s?[Mm]\.?$/.test(s)) return hora(s);
+    if(/^\d{1,2}:\d{2}\s?[AaPp]\.?\s?[Mm]\.?( [+\u2212]1 d\u00EDa)?$/.test(s)) return hora(s);
     if(dic.pa[s]) return dic.pa[s];
     if((t = fecha(s)) != null) return t;
     if(!new RegExp('[' + 'A-Za-z\u00C0-\u024F' + ']{2}').test(s)) return s;
@@ -159,7 +160,7 @@
     var p = n.parentNode; if(!p || fuera(p.nodeType === 1 ? p : null) || amedias(n)) return;
     if(n.__tr !== undefined && n.data === n.__tr) n.data === n.__es || (n.__l !== l && (n.data = n.__es)); else { n.__es = n.data; n.__tr = undefined; }
     n.__l = l; if(l === 'es' || !dic) { n.__tr = undefined; return; }
-    if(l === 'pt' && /^\s*[AP]M( aprox\.)?\s*$/.test(n.__es) && ampm(n, p)) return;
+    if(l === 'pt' && /^\s*[AP]M( [+\u2212]1 d\u00EDa)?( aprox\.)?\s*$/.test(n.__es) && ampm(n, p)) return;
     var t = uno(n.__es, n); if(t != null && t !== n.data){ n.__tr = t; n.data = t; } else if(t != null) n.__tr = t;
   }
   /* "8:00" y "PM" van en etiquetas separadas: en portugués se escribe 20:00 */
@@ -167,7 +168,7 @@
     var a = p.previousSibling; if(a && a.nodeType === 1) a = a.lastChild; if(!a || a.nodeType !== 3) return false;
     var o = a.__es || a.data, m = /^(\s*)(\d{1,2}:\d{2})(\s*)$/.exec(o); if(!m) return false;
     a.__es = o; a.__l = l; a.__tr = m[1] + hora(m[2] + ' ' + n.__es.trim().slice(0, 2)) + m[3]; a.data = a.__tr;
-    n.__tr = /aprox/.test(n.__es) ? 'aprox.' : ''; n.data = n.__tr; return true;
+    n.__tr = (otroDia((/ [+\u2212]1 d\u00EDa/.exec(n.__es) || [])[0]) + (/aprox/.test(n.__es) ? ' aprox.' : '')).trim(); n.data = n.__tr; return true;
   }
   function atributos(e){
     if(fuera(e)) return;
