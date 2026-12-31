@@ -2119,15 +2119,6 @@
    "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
-  "El más barato del partido": {
-   "n": 13,
-   "g": 10,
-   "p": 3,
-   "tasa": 76.9,
-   "equilibrio": 74.8,
-   "unidades": 0.53,
-   "estado": "midiendo 13/30"
-  },
   "Escáner de valor": {
    "n": 15,
    "g": 11,
@@ -2137,14 +2128,14 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
-  "Goles 1.22–1.29": {
-   "n": 153,
-   "g": 123,
-   "p": 30,
-   "tasa": 80.4,
-   "equilibrio": 80.2,
-   "unidades": 0.3,
-   "estado": "no supera"
+  "El más barato del partido": {
+   "n": 15,
+   "g": 11,
+   "p": 4,
+   "tasa": 73.3,
+   "equilibrio": 75.6,
+   "unidades": -0.25,
+   "estado": "midiendo 15/30"
   },
   "Tenis · favoritos": {
    "n": 37,
@@ -2153,6 +2144,15 @@
    "tasa": 70.3,
    "equilibrio": 70.2,
    "unidades": -0.38,
+   "estado": "no supera"
+  },
+  "Goles 1.22–1.29": {
+   "n": 155,
+   "g": 124,
+   "p": 31,
+   "tasa": 80.0,
+   "equilibrio": 80.2,
+   "unidades": -0.48,
    "estado": "no supera"
   },
   "E-sports · mapas": {
@@ -2219,21 +2219,21 @@
    "estado": "midiendo 21/30"
   },
   "Goles 1.30–1.55": {
-   "n": 163,
-   "g": 109,
+   "n": 164,
+   "g": 110,
    "p": 54,
-   "tasa": 66.9,
+   "tasa": 67.1,
    "equilibrio": 71.9,
-   "unidades": -12.04,
+   "unidades": -11.66,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 375,
-   "g": 262,
+   "n": 376,
+   "g": 263,
    "p": 113,
    "tasa": 69.9,
    "equilibrio": 73.0,
-   "unidades": -14.9,
+   "unidades": -14.4,
    "estado": "no supera"
   },
   "Córners": {
@@ -2255,12 +2255,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 614,
+   "n": 616,
    "g": 370,
-   "p": 244,
-   "tasa": 60.3,
+   "p": 246,
+   "tasa": 60.1,
    "equilibrio": 67.1,
-   "unidades": -62.23,
+   "unidades": -64.23,
    "estado": "grupo de control"
   }
  },
