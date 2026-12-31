@@ -2119,6 +2119,15 @@
    "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
+  "El más barato del partido": {
+   "n": 9,
+   "g": 7,
+   "p": 2,
+   "tasa": 77.8,
+   "equilibrio": 72.5,
+   "unidades": 0.83,
+   "estado": "midiendo 9/30"
+  },
   "Escáner de valor": {
    "n": 15,
    "g": 11,
@@ -2127,15 +2136,6 @@
    "equilibrio": 72.6,
    "unidades": 0.41,
    "estado": "midiendo 15/30"
-  },
-  "El más barato del partido": {
-   "n": 8,
-   "g": 6,
-   "p": 2,
-   "tasa": 75.0,
-   "equilibrio": 74.5,
-   "unidades": 0.08,
-   "estado": "midiendo 8/30"
   },
   "Tenis · favoritos": {
    "n": 37,
@@ -2192,12 +2192,12 @@
    "estado": "no supera"
   },
   "Doble oportunidad": {
-   "n": 154,
-   "g": 116,
+   "n": 155,
+   "g": 117,
    "p": 38,
-   "tasa": 75.3,
-   "equilibrio": 76.6,
-   "unidades": -3.49,
+   "tasa": 75.5,
+   "equilibrio": 76.5,
+   "unidades": -3.16,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2210,12 +2210,12 @@
    "estado": "midiendo 21/30"
   },
   "Goles 1.56–2.00": {
-   "n": 66,
-   "g": 36,
+   "n": 67,
+   "g": 37,
    "p": 30,
-   "tasa": 54.5,
-   "equilibrio": 59.8,
-   "unidades": -5.53,
+   "tasa": 55.2,
+   "equilibrio": 59.7,
+   "unidades": -4.78,
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 371,
-   "g": 259,
+   "n": 373,
+   "g": 261,
    "p": 112,
-   "tasa": 69.8,
-   "equilibrio": 73.1,
-   "unidades": -15.35,
+   "tasa": 70.0,
+   "equilibrio": 73.0,
+   "unidades": -14.37,
    "estado": "no supera"
   },
   "Córners": {
@@ -2255,12 +2255,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 596,
-   "g": 361,
-   "p": 235,
-   "tasa": 60.6,
-   "equilibrio": 67.3,
-   "unidades": -58.84,
+   "n": 603,
+   "g": 365,
+   "p": 238,
+   "tasa": 60.5,
+   "equilibrio": 67.2,
+   "unidades": -58.99,
    "estado": "grupo de control"
   }
  },
