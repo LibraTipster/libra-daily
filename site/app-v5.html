@@ -1279,7 +1279,7 @@ async function loadCov(force){
 function pruModel(r){
   const a = String(r.arg || '').trim(), sp = String(r.sport || ''), sel = String(r.sel || ''), o = r.odds || 0;
   if(/^PRUEBA\s*·\s*FRECUENTE\s*·/i.test(a) && pruFre(a)) return pruFre(a);   /* A26: antes que el deporte, porque también hay tenis y NBA */
-  if(/^SOMBRA NBA/i.test(a) || /b[aá]s(quet|ket)/i.test(sp)) return /familia\s+JUGADOR/i.test(a) ? 'NBA · jugador' : 'NBA · partido';
+  if(/^SOMBRA NBA/i.test(a) || /b[aá]s(quet|ket)/i.test(sp)) return /vía CUOTA ALTA/i.test(a) ? 'NBA · Cuota alta' : /vía VARIEDAD/i.test(a) ? 'NBA · Variedad' : /familia\s+JUGADOR/i.test(a) ? 'NBA · jugador' : 'NBA · partido';   /* 31/12: dos etiquetas aparte; el filtro estricto no cambia */
   if(/tenis/i.test(sp)) return 'Tenis · favoritos';
   if(/e-?sports?/i.test(sp)) return 'E-sports · mapas';
   if(/^PRUEBA\s*·\s*COBERTURA/i.test(a)) return PRU_CTL;
@@ -1328,6 +1328,8 @@ const PRU_INFO = {
   'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
   'NBA · partido': 'Ganador, hándicap y totales de NBA con probabilidad alta y todos los factores a favor.',
   'NBA · jugador': 'Líneas de jugador que se dan 72 de cada 100 veces o más, con todos los factores a favor.',
+  'NBA · Variedad': 'Casi pasan el filtro: les faltan uno o dos factores. Se miden aparte para tener más picks sin bajar la exigencia de los otros.',
+  'NBA · Cuota alta': 'Líneas de jugador a cuota 1.80–2.50. Aciertan cerca de la mitad, pero cada acierto paga más. Solo entran si la cuota compensa.',
   'El más barato del partido': 'De las líneas de goles de cada partido, la que menos comisión cobra según el precio justo. Un pick puede contar también en otro modelo; los que se publican van en el récord oficial.',
   'Gana con 2 Goles de Ventaja': 'Gana local o visita a cuota 1.40–2.00, en partidos con la oferta de Betano que paga si el equipo se pone 2 goles arriba aunque luego no gane. Solo equipos que vienen rindiendo menos de lo que decían sus cuotas.',
   'Local de altura · Perú': 'Gana el local de altura (Cusco, Huancayo, Andahuaylas, Tarma…) a cuota 1.40–2.00 contra un equipo de costa o selva que no es Alianza, Universitario ni Cristal.',
