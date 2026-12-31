@@ -1303,8 +1303,8 @@ const PRU_INFO = {
   'Cobertura (control)': 'Un pick en cada partido que ningún modelo eligió. No busca ganar: sirve para comparar si los demás eligen mejor.',
   'Tenis · favoritos': 'Favoritos claros: ganador, sets o hándicap de juegos.',
   'E-sports · mapas': 'Mapas en CS2, LoL y Dota 2.',
-  'NBA · partido': 'Ganador, hándicap y totales de NBA.',
-  'NBA · jugador': 'Puntos de titulares de 30 minutos o más, línea baja, sin dudas de lesión.',
+  'NBA · partido': 'Ganador, hándicap y totales de NBA donde Betano paga igual o más que el precio justo.',
+  'NBA · jugador': 'Puntos, rebotes, asistencias, triples y sus combinaciones, a más o a menos, donde Betano paga más que el precio justo.',
   'El más barato del partido': 'De las líneas de goles de cada partido, la que menos comisión cobra según el precio justo. Un pick puede contar también en otro modelo; los que se publican van en el récord oficial.',
   'Gana con 2 Goles de Ventaja': 'Gana local o visita a cuota 1.40–2.00, en partidos con la oferta de Betano que paga si el equipo se pone 2 goles arriba aunque luego no gane. Solo equipos que vienen rindiendo menos de lo que decían sus cuotas.',
   'Local de altura · Perú': 'Gana el local de altura (Cusco, Huancayo, Andahuaylas, Tarma…) a cuota 1.40–2.00 contra un equipo de costa o selva que no es Alianza, Universitario ni Cristal.',
@@ -1327,7 +1327,10 @@ function pruFac(r){ const m = /factores (\d+)\/(\d+)/.exec(r.arg || ''); return 
 function pruGrande(r){ const l = pruKey(r.league);
   return /champions league|europa|conference|\bucl\b|\buecl\b/.test(l) || /^(premier league( inglaterra)?|laliga( ea sports)?( espana)?|serie a( italia)?|bundesliga( alemania)?|ligue 1.*|primeira liga.*|liga portugal( betclic)?|eredivisie.*|belgian pro.*)$/.test(l); }
 const PRU_GOL = { por: 'en las ligas grandes y las copas de Europa la cuota ya está muy ajustada.', reg: 'solo ligas fuera de las grandes de Europa.', ok: function(r){ return !pruGrande(r); } };
+/* A29 (30/12): la NBA v5 (analizador/nba.js) elige por precio atrasado; la versión ajustada son sus filas y la v4 queda como "antes". */
+const PRU_NBA = { por: 'elegía por rachas, medianas y proyecciones, y eso la cuota ya lo sabe.', reg: 'solo líneas donde Betano paga igual o más que el precio justo de la casa que mejor calcula la NBA (desde el 31/12).', ok: function(r){ return /^SOMBRA NBA v5/i.test(r.arg || ''); } };
 const PRU_ADJ = {
+  'NBA · partido': PRU_NBA, 'NBA · jugador': PRU_NBA,
   'Goles 1.22–1.29': PRU_GOL, 'Goles 1.30–1.55': PRU_GOL, 'Goles 1.56–2.00': PRU_GOL,
   'Goles de equipo · Menos': { por: 'el visitante y las cuotas menores de 1.30.', reg: 'solo el equipo local y cuota 1.30 o más.', ok: function(r){ return pruLocal(r) && r.odds >= 1.30; } },
   'Goles de equipo · Más': { por: 'elegía equipos en racha perfecta, y eso la cuota ya lo cobra.', reg: 'cuota 1.30 o más y sin racha perfecta (menos del 80 % de los factores).', ok: function(r){ const f = pruFac(r); return r.odds >= 1.30 && f != null && f < 0.8; } },

@@ -5,7 +5,7 @@
   'use strict';
   if(window.mavIdioma) return;
   var D = document, H = D.documentElement, YO = D.currentScript && D.currentScript.src || 'https://app.libratipster.online/idioma.js';
-  var BASE = YO.replace(/[^\/]*$/, ''), VER = 'a5de8f77', GEO = 'https://mavline-acceso.alejandrobq30.workers.dev/cdn-cgi/trace', IA = 'https://mavline-acceso.alejandrobq30.workers.dev/traducir';
+  var BASE = YO.replace(/[^\/]*$/, ''), VER = 'd34422ef', GEO = 'https://mavline-acceso.alejandrobq30.workers.dev/cdn-cgi/trace', IA = 'https://mavline-acceso.alejandrobq30.workers.dev/traducir';
   var NOM = { es: 'Español', en: 'English', pt: 'Português' }, ORDEN = ['es', 'en', 'pt'], HTML = { es: 'es', en: 'en', pt: 'pt-BR' };
   var ES_P = ' AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE ', PT_P = ' BR PT AO MZ CV GW ST TL ';
   var APP = !!window.MAV_APP, l = 'es', dic = null, cache = {}, obs = null, listo = false, faltan = window.__mavFaltan = {};
