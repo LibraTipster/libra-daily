@@ -809,7 +809,13 @@ html:not(.embebida) .out-btn{display:none}
 .tour-b .tour-next:hover{background:var(--gold2)}
 .tour-b button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.tour-ring,.tour-card{transition:none}}
+/* idioma (30/12) */
+.ibtn.idi-btn{font:800 13px/1 var(--body);letter-spacing:.03em;color:var(--gold2)}
+.ns-sync .idi-btn{margin-left:auto}
+.ns-sync .idi-btn + .tour-btn{margin-left:0}
 </style>
+<script>window.MAV_APP = 1;</script>
+<script src="idioma.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -1675,7 +1681,7 @@ function vSideNav(){
   }
   return '<aside class="nav-side" aria-label="Navegación"><div class="ns-brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Mavline"><small>Análisis deportivo</small></div></div>' +
     '<p class="ns-cap">Secciones</p>' + vTabs('tabs-side') +
-    '<div class="ns-foot">' + slip + '<div class="ns-sync"><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="ns-refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><span>' + esc(cap1(stampText())) + '</span><button type="button" class="ibtn tour-btn" data-tour="1" data-fid="ns-tour" aria-label="Guía: qué es cada sección" title="Guía">?</button></div></div></aside>';
+    '<div class="ns-foot">' + slip + '<div class="ns-sync"><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="ns-refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><span>' + esc(cap1(stampText())) + '</span><button type="button" class="ibtn idi-btn" data-idioma-btn="1" data-mav-no="1" data-fid="ns-idioma" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma · Language"><span class="mi-c">' + (window.mavIdioma ? window.mavIdioma.l : 'es').toUpperCase() + '</span></button><button type="button" class="ibtn tour-btn" data-tour="1" data-fid="ns-tour" aria-label="Guía: qué es cada sección" title="Guía">?</button></div></div></aside>';
 }
 function stampText(){
   const busy = state.loading || state.mineBusy > 0 || state.covBusy > 0;
@@ -1689,7 +1695,7 @@ function stampSmall(){
 function vTop(){
   const busy = state.loading || state.mineBusy > 0;
   return '<header class="top"><div class="wrap top-in"><div class="brand"><img class="lion" src="' + LION + '" alt=""><div><img class="wm" src="' + WORD + '" alt="Mavline">' + stampSmall() + '</div></div>' +
-    vTabs('tabs-top') + '<button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><button type="button" class="ibtn out-btn" data-salir="1" aria-label="Cerrar sesión" title="Cerrar sesión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></header>';
+    vTabs('tabs-top') + '<button type="button" class="ibtn idi-btn" data-idioma-btn="1" data-mav-no="1" data-fid="idioma" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma · Language"><span class="mi-c">' + (window.mavIdioma ? window.mavIdioma.l : 'es').toUpperCase() + '</span></button><button type="button" class="ibtn tour-btn" data-tour="1" data-fid="tour" aria-label="Guía: qué es cada sección" title="Guía">?</button><button type="button" class="ibtn' + (busy ? ' spin' : '') + '" data-act="refresh" data-fid="refresh" aria-label="Actualizar"' + (busy ? ' disabled' : '') + '>' + svgI('refresh', 2) + '</button><button type="button" class="ibtn out-btn" data-salir="1" aria-label="Cerrar sesión" title="Cerrar sesión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></header>';
 }
 function vDays(countFn){
   const t = todayLima();
@@ -2279,7 +2285,7 @@ function render(){
      se reemplaza el contenido, el desplazamiento de cada franja horizontal y la posición del botón tocado. */
   const y0 = window.scrollY, anc = lastTap && Date.now() - lastTap.t < 1500 ? lastTap : null; lastTap = null;
   const sx = {};
-  Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ if(s.scrollLeft) sx[s.getAttribute('aria-label')] = s.scrollLeft; });
+  Array.prototype.forEach.call(app.querySelectorAll('.strip[aria-label]'), function(s){ if(s.scrollLeft) sx[window.mavIdioma ? window.mavIdioma.original(s, 'aria-label') : s.getAttribute('aria-label')] = s.scrollLeft; });
   app.style.minHeight = app.offsetHeight + 'px';
   app.innerHTML = vSideNav() + '<div class="main-col">' + vTop() + '<main class="page"><div class="wrap"><div class="layout' + (selOn ? ' det-on' : '') + '"><div class="content">' + body +
     '<footer class="foot"><p>Probabilidad conservadora de Mavline (bruta menos 2 puntos; córners, tiros y games menos 4). ALTA = 78% o más. Máximo 4 picks normales por partido.</p><p>Equilibrio = 1 / cuota: el acierto mínimo para no perder dinero a ese precio. Historial = picks resueltos del mismo mercado, dirección, línea o liga.</p></footer></div>' + side + '</div></div></main></div>' + slipBar() + vTabs('tabs-bot');
