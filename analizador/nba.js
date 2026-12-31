@@ -1,11 +1,12 @@
 /* Mavline · Motor de NBA v5 "NBA v5" (30/12/2026). SOLO PRUEBAS: nada de esto se publica.
-   Idea: DraftKings pone el precio más exacto de la NBA y ESPN lo muestra gratis. Se calcula la probabilidad justa de cada línea con ese precio
-   (sin comisión) y se busca dónde Betano paga de más. Probado con 18.211 apuestas de jugador de 2025-27: tomar un precio atrasado con ventaja
-   de 3 % o más acertó 58,6 % (hacía falta 52,6) y ganó +11,5 % ±2,1, en las dos temporadas. Con hándicap y totales, 60 % de acierto.
-   Lo que NO sirvió (y por eso no decide): rachas, medianas y nuestra proyección contra el precio final; Menos en el primer cuarto; favoritos a ciegas.
-   Lo que falta saber: cuántas veces Betano se atrasa. Por eso va a Pruebas.
-   Vías: PRECIO (ventaja >= 3 %, cuota 1.40-2.00) · SEGURO (se da 72 % o más, cuota 1.22-1.55, ventaja >= 0) · MEJOR PRECIO (si el partido no
-   tiene nada de lo anterior: la línea que menos pierde, con tope de -2 %; se mide aparte).
+   Alejandro, 30/12: "lo más importante es que nuestras líneas se ganen"; hay miembros de todo el mundo y no todos usan la misma casa.
+   Por eso PRIMERO EL ACIERTO: líneas que cualquier casa ofrece, con probabilidad alta y TODOS los factores cumplidos; la cuota de Betano es solo un ejemplo
+   y cada pick lleva su cuota mínima, que vale en cualquier casa. No se cuenta ninguna oferta propia de Betano (20 puntos de ventaja).
+   Probabilidad: precio de DraftKings en ESPN, sin comisión (si aún no salió, la línea principal de la casa). A eso se suma lo que añaden los factores, medido
+   en 171.716 líneas de jugador de 2023-24, 2025-26 y 2026-27: con los cuatro cumplidos la línea se dio 82 de cada 100 (el precio decía 79,5); con dos o menos, 77-78.
+   Factores de jugador: últimos 10, temporada, minutos estables (24 o más, desviación hasta 6), sin riesgo de paliza (solo a Más), sin duda médica, la línea no va en contra.
+   Vías: ACIERTO (probabilidad 70 % o más, cuota 1.22-1.60, todos los factores, ventaja no peor que -3 %; hasta 2 jugadores y 1 línea de partido) ·
+   PRECIO (ventaja de 3 % o más y probabilidad de 60 % o más; una por partido; se mide aparte porque depende de la casa).
    Uso (pestaña de betano.pe): eval del código; window.__nba=null; window.__nbaMotor({desde:'AAAA-MM-DD',jug:true}).then(x=>{window.__nba=x}).catch(e=>{window.__nba='ERR '+e}); 'started'
    Se lee window.__nba (texto) al minuto; window.__nbaJ trae la lista. No escribe nada.
    Detalle y pruebas: research_notes/NBA a fondo 30-12. */
@@ -36,9 +37,10 @@ const jugDK=pb=>{ const T={}, R={}; for(const i of pb.items){ const s=DKT[(i.typ
   for(const k in T){ const z=T[k]; if(z.length!==2) continue; const v=z.map(i=>[num(((i.odds||{}).total||{}).value),+(((i.odds||{}).decimal||{}).value),num(((i.odds||{}).total||{}).open),+(((i.odds||{}).decimal||{}).open)]); if(v[0][0]==null||v[0][0]!==v[1][0]||v[0][0]===Math.round(v[0][0])||!v[0][1]||!v[1][1]) continue; const su=1/v[0][1]+1/v[1][1]; if(su<1.01||su>1.14) continue; R[k]={L:v[0][0],o:v[0][1],u:v[1][1],L0:v[0][2],o0:v[0][3],u0:v[1][3]}; } return R; };
 window.__nbaT={justa,colas,media,N,inv,nv,PAR};
 
+const BONO={1:{4:.015,2:-.01},'-1':{4:.025,2:0}};   // lo que suman o restan los factores (Más / Menos), por lo bajo de lo medido
 window.__nbaMotor=async function(o){
-  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,porPartido:3,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
-  const [Y,M,D]=o.desde.split('-').map(Number), t0=Date.UTC(Y,M-1,D,5), t1=t0+864e5, log=[], out=[], med={n:0,ev:0,c0:0,c3:0,jn:0,jev:0,j0:0,j3:0};
+  o=Object.assign({jug:true,min:1.22,max:2.00,ev:.03,pAc:.70,cAc:1.60,evAc:-.03,lista:'/sport/basquetbol/ee-uu/nba/441g/'},o||{});
+  const [Y,M,D]=o.desde.split('-').map(Number), t0=Date.UTC(Y,M-1,D,5), t1=t0+864e5, log=[], out=[], med={cj:0,aj:0,ag:0,n:0,ev:0,c0:0,c3:0,jn:0,jev:0,j0:0,j3:0};
   const j=await api(o.lista), E=new Map(); (function w(x,d){ if(!x||typeof x!=='object'||d>9) return; if(x.id&&x.startTime&&x.url&&/ - /.test(x.name||'')) E.set(x.id,x); for(const k in x) w(x[k],d+1); })(j,0);
   const L=[...E.values()].filter(e=>e.startTime>=t0&&e.startTime<t1&&e.startTime>Date.now());
   const sb=await ig(SI+'scoreboard?dates='+o.desde.replace(/-/g,'')), DK=(sb.events||[]).map(e=>{ const c=e.competitions[0].competitors, h=c.find(x=>x.homeAway==='home').team, a=c.find(x=>x.homeAway==='away').team; return {id:e.id,h:h.displayName,a:a.displayName,hi:h.id,ai:a.id}; });
@@ -47,50 +49,59 @@ window.__nbaMotor=async function(o){
   async function partido(e){
     const [home,away]=e.name.split(' - '), x=DK.find(d=>eq(d.h)===eq(home)&&eq(d.a)===eq(away)); if(!x){ log.push(e.name+': no está en ESPN'); return; }
     const od=await ig(EV+x.id+'/competitions/'+x.id+'/odds'), it=((od||{}).items||[]).find(i=>i.provider.id==='100'); if(!it){ log.push(e.name+': sin línea de DraftKings'); return; }
-    const c0=(await api(e.url)).data, ms=c0.event.markets||[], of=((c0.marketOffersData||{}).marketOffers)||{};
+    const c0=(await api(e.url)).data, ms=c0.event.markets||[];
     const c=lee(it,'current')||lee(it,'close'), ap=lee(it,'open'); if(!c){ log.push(e.name+': línea de DraftKings incompleta'); return; }
     const mu=mm(c), to=mt(c), mu0=ap?mm(ap):mu, to0=ap?mt(ap):to, ph=nv(c.mh,c.ma), C=[];
     const lima=new Date(e.startTime-5*36e5).toISOString();
     const pon=(fam,mercado,s,cu,p,mueve,misma,ref,extra)=>{ if(!(cu>1)||!(p>0)) return; const ev=p*cu-1, jg=fam==='JUGADOR'; if(cu<o.min||cu>o.max||p>=.97) return; med.n++; med.ev+=ev; med.c0+=ev>=0; med.c3+=ev>=o.ev; if(jg){ med.jn++; med.jev+=ev; med.j0+=ev>=0; med.j3+=ev>=o.ev; } C.push(Object.assign({fam,mercado,s,cu,p,ev,mueve,misma,ref},extra||{})); };
-    // GANADOR con la oferta de 20 puntos de ventaja (suma lo medido en 3.140 partidos, por lo bajo)
-    const g=ms.find(m=>m.name==='Ganador'); if(g){ const v20=(of[g.id]||[]).some(z=>/20 puntos/i.test(z.text||'')); (g.selections||[]).slice(0,2).forEach((s,i)=>{ const p=i?1-ph:ph, ex=v20?oferta(p):0; pon('LADO','Ganador','Gana '+(i?away:home)+(v20?' (o va 20 arriba)':''),s.price,p+ex,(i?-1:1)*(mu-mu0),true,'DraftKings '+(i?c.ma:c.mh)+(v20?' · la oferta de 20 puntos suma '+(100*ex).toFixed(1):''),{eq:i?'a':'h',x:v=>v.d>0}); }); }
+    const g=ms.find(m=>m.name==='Ganador'); if(g) (g.selections||[]).slice(0,2).forEach((s,i)=>pon('LADO','Ganador','Gana '+(i?away:home),s.price,i?1-ph:ph,(i?-1:1)*(mu-mu0),true,'DraftKings '+(i?c.ma:c.mh),{eq:i?'a':'h',x:v=>v.d>0}));
     for(const m of ms){
       if(m.name==='Hándicap') for(const s of sel(m)){ const loc=s.name.indexOf(home)===0, h=+s.handicap; if(isNaN(h)||h===Math.round(h)) continue; const p=loc?1-N((-h-mu)/13):N((h-mu)/13); pon('LADO','Hándicap asiático',(loc?home:away)+' '+(h>0?'+':'')+h,s.price,p,(loc?1:-1)*(mu-mu0),h===(loc?c.sp:-c.sp),'DraftKings '+home+' '+(c.sp>0?'+':'')+c.sp+' ('+c.sh+'/'+c.sa+')',{eq:loc?'h':'a',x:v=>v.d+h>0}); }
       const eT=m.name==='Total de Puntos'?[to,18,'',to-to0]:m.name==='Total de Puntos '+home?[(to+mu)/2,11.5,home+' ',(to-to0+mu-mu0)/2]:m.name==='Total de Puntos '+away?[(to-mu)/2,11.5,away+' ',(to-to0-mu+mu0)/2]:null;
       if(eT&&m.tableLayout) for(const s of sel(m)){ const h=+s.handicap, mas=/^M[aá]s/i.test(s.name); if(isNaN(h)||h===Math.round(h)) continue; const p=mas?1-N((h-eT[0])/eT[1]):N((h-eT[0])/eT[1]); pon('TOTAL','Otro',eT[2]+(mas?'Más de ':'Menos de ')+h+' puntos'+(eT[2]?'':' totales'),s.price,p,(mas?1:-1)*eT[3],!eT[2]&&h===c.L,'DraftKings total '+c.L+' ('+c.ov+'/'+c.un+')'+(eT[2]?', '+home+' '+(c.sp>0?'+':'')+c.sp:''),{eq:eT[2]?(eT[2]===home+' '?'h':'a'):'t',x:v=>{ const k=eT[2]?v.f:v.f+v.c; return mas?k>h:k<h; }}); }
     }
     // JUGADORES
-    let dkn=0; if(o.jug){ const pb=await ig(EV+x.id+'/competitions/'+x.id+'/odds/100/propBets?limit=1000'); if(!pb) log.push(e.name+': DraftKings aún sin jugadores'); else {
-      const nom={}; await Promise.all([x.hi,x.ai].map(async t=>{ for(const a of (await ig(SI+'teams/'+t+'/roster')).athletes||[]) nom[a.id]=a.displayName; }));
-      const J=jugDK(pb), R={}; for(const k in J){ const [a,s]=k.split('|'); if(nom[a]){ R[nk(nom[a])+'|'+s]=Object.assign({id:a},J[k]); dkn++; } }
-      const c1=(await api(e.url,1)).data.event.markets||[], une=(nombre,s,k,cu,mas)=>{ const r=R[nk(nombre)+'|'+s]; if(!r) return; const pm=justa(s,r.L,r.o,r.u,k); if(pm==null) return; const K0=r.L0!=null?Math.floor(r.L0)+1:null, p0=K0&&r.o0&&r.u0?justa(s,r.L0,r.o0,r.u0,k):null;
-        pon('JUGADOR','Otro',nombre+' '+(mas?'Más de ':'Menos de ')+(k-.5)+' '+PAR[s][3],cu,mas?pm:1-pm,p0==null?0:(mas?1:-1)*(pm-p0),k===Math.floor(r.L)+1,'DraftKings '+r.L+' ('+r.o+'/'+r.u+')'+(r.L0!=null&&r.L0!==r.L?', abrió en '+r.L0:''),{jug:nombre,id:r.id,st:s,k,mas}); };
-      for(const m of c1){ const z=BET.find(b=>b[0].test(m.name)), t=(m.tableLayout||{}).title, es=!z&&ESC[t]; if(!z&&!es) continue; for(const f of (m.tableLayout||{}).rows||[]) for(const s of (f.groupSelections||[]).flatMap(g=>g.selections||[])){ if(!s.price) continue; if(es){ const k=parseInt(s.name); if(k) une(f.title,es,k,s.price,true); } else { const h=+s.handicap; if(h!==Math.round(h)) une(f.title,z[1],Math.floor(h)+1,s.price,/^M[aá]s/i.test(s.name)); } } }
-    } }
-    // elección: hasta porPartido, una por jugador y una por familia de partido
-    const usa=new Set(), pick=[], ok=z=>!usa.has(z.jug||z.fam)&&!(z.jug&&/^(out|doubtful)$/i.test(baja[nk(z.jug)]||'')), mete=(z,via)=>{ z.via=via; usa.add(z.jug||z.fam); pick.push(z); };
-    const pr=C.filter(z=>z.ev>=o.ev&&z.cu>=1.4).sort((a,b)=>b.ev-a.ev), se=C.filter(z=>z.ev>=0&&z.p>=.72&&z.cu<=1.55).sort((a,b)=>b.ev-a.ev);
-    for(const z of se){ if(pick.length>=1) break; if(ok(z)) mete(z,'SEGURO'); }
-    for(const z of pr){ if(pick.length>=o.porPartido) break; if(ok(z)) mete(z,'PRECIO'); }
-    if(!pick.length){ const z=C.filter(y=>y.ev>=-.02&&ok(y)).sort((a,b)=>b.ev-a.ev)[0]; if(z) mete(z,'MEJOR PRECIO'); }
-    for(const z of pick){
-      const F=[['precio',z.ev>=o.ev],['misma línea que DraftKings',z.misma],['la línea no va en contra',z.mueve>=-(z.jug?.01:.3)]], n=[];
-      if(z.jug){ try{ const gl=await ig('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/'+z.id+'/gamelog?season='+(M>=8?Y+1:Y)), S={}; for(const t of gl.seasonTypes||[]) if(/Regular|Postseason/i.test(t.displayName)) for(const k of t.categories||[]) for(const v of k.events||[]) S[v.eventId]=v.stats;
-          const gs=Object.keys(S).map(k=>[((gl.events||{})[k]||{}).gameDate||'',S[k]]).sort((a,b)=>a[0]<b[0]?1:-1).map(v=>v[1]).filter(v=>+v[0]>0), i=gl.names, g=(v,k)=>v[i.indexOf(k)], val=v=>{ const p=+g(v,'points'),r=+g(v,'totalRebounds'),a=+g(v,'assists'),t=parseInt(g(v,'threePointFieldGoalsMade-threePointFieldGoalsAttempted')),s=+g(v,'steals'),b=+g(v,'blocks'); return {P:p,R:r,A:a,T:t,S:p+r+a,PR:p+r,PA:p+a,RA:r+a,ST:s,BL:b,SB:s+b}[z.st]; };
-          const da=v=>z.mas?val(v)>=z.k:val(v)<z.k, u=gs.slice(0,10), h=u.filter(da).length, tt=gs.filter(da).length, mi=u.map(v=>+v[0]), me=mi.reduce((a,b)=>a+b,0)/Math.max(1,mi.length), sd=Math.sqrt(mi.reduce((a,b)=>a+(b-me)**2,0)/Math.max(1,mi.length));
-          F.push(['últimos 10',u.length>=8&&h/u.length>=1/z.cu-.03],['temporada',gs.length>=10&&tt/gs.length>=1/z.cu-.03],['minutos estables',me>=20&&sd<=7]); n.push('últimos '+u.length+': '+h+' · temporada '+tt+' de '+gs.length+' · minutos '+me.toFixed(0)+' ±'+sd.toFixed(0)); z.h=h; z.u=u.length; }catch(x){ log.push(z.jug+': sin historial '+x); }
-        const b=baja[nk(z.jug)]; F.push(['sin duda médica',!b],['sin riesgo de paliza',!z.mas||Math.abs(c.sp)<10]); if(b) n.push('estado: '+b); }
-      if(z.x){ try{ const [mi,ri]=z.eq==='a'?[x.ai,x.hi]:[x.hi,x.ai], G=async(t,vu)=>((await ig(SI+'teams/'+t+'/schedule')).events||[]).map(q=>{ const k=q.competitions[0], a=k.competitors.find(w=>w.id===t), b=k.competitors.find(w=>w.id!==t); if(!((k.status||{}).type||{}).completed||!a.score||!b.score) return null; const f=a.score.value, c=b.score.value; return vu?{f:c,c:f,d:c-f,q:q.date}:{f,c,d:f-c,q:q.date}; }).filter(Boolean).slice(-10), A=await G(mi,false), B=await G(ri,z.eq!=='t'), na=A.filter(z.x).length, nb=B.filter(z.x).length, ba=1/z.cu-.03, un=z.eq==='a'?away:home, ot=z.eq==='a'?home:away;
-          F.push(['últimos 10 de '+un,A.length>=8&&na/A.length>=ba],['últimos 10 de '+ot,B.length>=8&&nb/B.length>=ba]); if(A.length&&z.fam==='LADO') F.push(['sin partido ayer',e.startTime-Date.parse(A[A.length-1].q)>30*36e5]); n.push('se dio en '+na+' de los últimos '+A.length+' de '+un+' y en '+nb+' de '+B.length+' de '+ot); z.txt=' Se dio en '+na+' de los últimos '+A.length+' partidos de '+un+' y en '+nb+' de los de '+ot+'.'; }catch(q){ log.push(e.name+': sin historial de equipos '+q); } }
-      const a=F.filter(f=>f[1]).length, no=F.filter(f=>!f[1]).map(f=>f[0]), P=(100*z.p).toFixed(1), eqb=(100/z.cu).toFixed(1); if(z.ev>=.15) log.push('ventaja muy grande, comprobar que Betano no tenga otra línea o una baja de última hora: '+z.s+' @'+z.cu);
-      out.push({via:z.via,fam:z.fam,fecha:lima.slice(0,10),hora:lima.slice(11,16),partido:home+' vs '+away,mercado:z.mercado,sel:z.s,cuota:z.cu,prob:+P,ev:+(100*z.ev).toFixed(1),minima:+(1/z.p).toFixed(2),fac:a+'/'+F.length,url:e.url,espn:x.id,
-        arg:'SOMBRA NBA v5 · familia '+z.fam+' · vía '+z.via+' · factores '+a+'/'+F.length+(no.length?' (falta: '+no.join(', ')+')':'')+' · justa '+P+' % (hace falta '+eqb+') · ventaja '+(100*z.ev).toFixed(1)+' % · '+z.ref+(n.length?' · '+n.join(' · '):''),
-        porque:'Según el precio de la casa que mejor calcula la NBA, esta línea se da '+P+' de cada 100 veces, y con esta cuota hacen falta '+eqb+'.'+(z.h!=null?' El jugador la cumplió en '+z.h+' de sus últimos '+z.u+' partidos.':z.txt||'')+(z.ev<0?' Aquí no hay ventaja: es la línea que menos pierde del partido.':'')+' El riesgo: '+(z.jug?(z.mas?'faltas tempranas o una paliza que lo siente en el banco.':'más minutos de lo normal o una prórroga.'):z.fam==='TOTAL'?'una prórroga o una noche rara de tiros.':'una baja de última hora.')}); }
-    log.push(e.name+': líneas '+C.length+', jugadores en DraftKings '+dkn);
+    let dkn=0, cas=0; if(o.jug){ const pb=await ig(EV+x.id+'/competitions/'+x.id+'/odds/100/propBets?limit=1000'), nom={}, ids={}, R={};
+      await Promise.all([x.hi,x.ai].map(async t=>{ for(const a of (await ig(SI+'teams/'+t+'/roster')).athletes||[]){ nom[a.id]=a.displayName; ids[nk(a.displayName)]=a.id; } }));
+      if(pb){ const J=jugDK(pb); for(const k in J){ const [a,s]=k.split('|'); if(nom[a]){ R[nk(nom[a])+'|'+s]=Object.assign({id:a,f:'DraftKings'},J[k]); dkn++; } } } else log.push(e.name+': DraftKings aún sin jugadores, se usa la línea principal de la casa');
+      const c1=(await api(e.url,1)).data.event.markets||[], F=[];
+      for(const m of c1){ const z=BET.find(b=>b[0].test(m.name)), t=(m.tableLayout||{}).title, es=!z&&ESC[t]; if(!z&&!es) continue; for(const f of (m.tableLayout||{}).rows||[]){ const Q={}; for(const s of (f.groupSelections||[]).flatMap(g=>g.selections||[])){ if(!s.price) continue; if(es){ const k=parseInt(s.name); if(k) F.push([f.title,es,k,s.price,true]); } else { const h=+s.handicap, mas=/^M[aá]s/i.test(s.name); if(h!==Math.round(h)){ F.push([f.title,z[1],Math.floor(h)+1,s.price,mas]); (Q[h]=Q[h]||{})[mas?'o':'u']=s.price; } } }
+          if(z){ const y=nk(f.title)+'|'+z[1], b=Object.keys(Q).filter(h=>Q[h].o&&Q[h].u).sort((a,b)=>Math.abs(1/Q[a].o-1/Q[a].u)-Math.abs(1/Q[b].o-1/Q[b].u))[0]; if(b!=null&&!R[y]&&ids[nk(f.title)]){ R[y]={id:ids[nk(f.title)],f:'línea principal',L:+b,o:Q[b].o,u:Q[b].u}; cas++; } } } }
+      for(const [nombre,s,k,cu,mas] of F){ const r=R[nk(nombre)+'|'+s]; if(!r) continue; const pm=justa(s,r.L,r.o,r.u,k); if(pm==null) continue; const p0=r.L0!=null&&r.o0&&r.u0?justa(s,r.L0,r.o0,r.u0,k):null;
+        pon('JUGADOR','Otro',nombre+' '+(mas?'Más de ':'Menos de ')+(k-.5)+' '+PAR[s][3],cu,mas?pm:1-pm,p0==null?0:(mas?1:-1)*(pm-p0),k===Math.floor(r.L)+1,r.f+' '+r.L+' ('+r.o+'/'+r.u+')'+(r.L0!=null&&r.L0!==r.L?', abrió en '+r.L0:''),{jug:nombre,id:r.id,st:s,k,mas,dk:r.f==='DraftKings'}); }
+    }
+    // factores de cada candidata: z.F = [nombre, sí/no], z.q = probabilidad con lo que suman los factores
+    const GL={}, hist=id=>GL[id]=GL[id]||(async()=>{ const gl=await ig('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/'+id+'/gamelog?season='+(M>=8?Y+1:Y)), S={}; for(const t of gl.seasonTypes||[]) if(/Regular|Postseason/i.test(t.displayName)) for(const k of t.categories||[]) for(const v of k.events||[]) S[v.eventId]=v.stats;
+      const i=gl.names, g=(v,k)=>v[i.indexOf(k)]; return Object.keys(S).map(k=>[((gl.events||{})[k]||{}).gameDate||'',S[k]]).sort((a,b)=>a[0]<b[0]?1:-1).map(v=>v[1]).filter(v=>+v[0]>0).map(v=>{ const p=+g(v,'points'),r=+g(v,'totalRebounds'),a=+g(v,'assists'),t=parseInt(g(v,'threePointFieldGoalsMade-threePointFieldGoalsAttempted')),s=+g(v,'steals'),b=+g(v,'blocks'); return {min:+v[0],P:p,R:r,A:a,T:t,S:p+r+a,PR:p+r,PA:p+a,RA:r+a,ST:s,BL:b,SB:s+b}; }); })();
+    const EQ={}, cal=t=>EQ[t]=EQ[t]||(async()=>((await ig(SI+'teams/'+t+'/schedule')).events||[]).map(q=>{ const k=q.competitions[0], a=k.competitors.find(w=>w.id===t), b=k.competitors.find(w=>w.id!==t); if(!((k.status||{}).type||{}).completed||!a.score||!b.score) return null; const f=a.score.value, c=b.score.value; return {f,c,d:f-c,q:q.date}; }).filter(Boolean).slice(-10))();
+    const evalua=async z=>{ if(z.F) return z; const F=z.F=[], n=z.n=[];
+      if(z.jug){ const gs=await hist(z.id), da=v=>z.mas?v[z.st]>=z.k:v[z.st]<z.k, u=gs.slice(0,10), h=u.filter(da).length, tt=gs.filter(da).length, me=u.reduce((a,b)=>a+b.min,0)/Math.max(1,u.length), sd=Math.sqrt(u.reduce((a,b)=>a+(b.min-me)**2,0)/Math.max(1,u.length)), b=baja[nk(z.jug)];
+        F.push(['últimos 10',u.length>=10&&h>=Math.round(10*z.p)],['temporada',gs.length>=10&&tt/gs.length>=z.p-.02],['minutos estables',me>=24&&sd<=6],['sin riesgo de paliza',!z.mas||Math.abs(c.sp)<10]);
+        const a=F.filter(f=>f[1]).length, bo=BONO[z.mas?1:-1]; z.q=lim(z.p+(PAR[z.st][4]&&z.st!=='T'?(a===4?bo[4]:a<=2?bo[2]:0):0),.02,.95); F.push(['sin duda médica',!b],['la línea no va en contra',z.mueve>=-.01]);
+        n.push('últimos '+u.length+': '+h+' · temporada '+tt+' de '+gs.length+' · minutos '+me.toFixed(0)+' ±'+sd.toFixed(0)); if(b) n.push('estado: '+b); z.txt='La cumplió en '+h+' de sus últimos '+u.length+' partidos y en '+tt+' de '+gs.length+' de la temporada, con '+me.toFixed(0)+' minutos de media.'; }
+      else { const [mi,ri]=z.eq==='a'?[x.ai,x.hi]:[x.hi,x.ai], A=await cal(mi), B=(await cal(ri)).map(v=>z.eq==='t'?v:{f:v.c,c:v.f,d:-v.d,q:v.q}), na=A.filter(z.x).length, nb=B.filter(z.x).length, un=z.eq==='a'?away:home, ot=z.eq==='a'?home:away; z.q=z.p;
+        F.push(['últimos 10 de '+un,A.length>=10&&na>=7],['últimos 10 de '+ot,B.length>=10&&nb>=7],['la línea no va en contra',z.mueve>=-.5]); if(z.fam==='LADO'&&A.length) F.push(['sin partido ayer',e.startTime-Date.parse(A[A.length-1].q)>30*36e5]);
+        n.push('se dio en '+na+' de los últimos '+A.length+' de '+un+' y en '+nb+' de '+B.length+' de '+ot); z.txt='Se dio en '+na+' de los últimos '+A.length+' partidos de '+un+' y en '+nb+' de los últimos '+B.length+' de '+ot+'.'; }
+      z.a=F.filter(f=>f[1]).length; z.todo=z.a===F.length; z.ev=z.q*z.cu-1; return z; };
+    const prueba=async l=>{ let k=0; await Promise.all([0,1,2,3,4].map(async()=>{ while(k<l.length){ const z=l[k++]; try{ await evalua(z); }catch(q){ z.todo=false; z.q=z.p; z.a=0; z.n=z.n||[]; log.push(z.s+': sin historial '+q); } } })); };
+    const fuera=z=>z.jug&&/^(out|doubtful)$/i.test(baja[nk(z.jug)]||''), usa=new Set(), pick=[], ok=z=>!usa.has(z.jug||z.fam)&&!fuera(z), mete=(z,via)=>{ z.via=via; usa.add(z.jug||z.fam); pick.push(z); }, orden=(a,b)=>(b.q+b.ev)-(a.q+a.ev);
+    // candidatas a ACIERTO: por jugador, sus 4 mejores; hasta 25 jugadores por partido
+    const base=C.filter(z=>!fuera(z)&&z.p>=o.pAc-.025&&z.cu<=o.cAc&&z.p*z.cu-1>=o.evAc-.03).sort((a,b)=>(b.p*b.cu+b.p)-(a.p*a.cu+a.p)), pj={}, cj=[], cp=[]; for(const z of base){ if(!z.jug){ if(cp.length<12) cp.push(z); continue; } if(!PAR[z.st][4]) continue; const v=pj[z.jug]=pj[z.jug]||[]; if(v.length<4&&(v.length||Object.keys(pj).length<=25)){ v.push(z); cj.push(z); } }
+    await prueba(cj); await prueba(cp);
+    const vale=z=>z.todo&&z.q>=o.pAc&&z.ev>=o.evAc, aj=cj.filter(vale).sort(orden), ag=cp.filter(vale).sort(orden); med.cj+=cj.length; med.aj+=new Set(aj.map(z=>z.jug)).size; med.ag+=ag.length;
+    let st=null; for(const v of [z=>true,z=>z.st!==st,z=>true]){ if(pick.length>=2) break; const z=aj.find(y=>ok(y)&&v(y)); if(z){ mete(z,'ACIERTO'); st=z.st; } }   // el segundo, de otra estadística si se puede
+    { const z=ag.find(ok); if(z) mete(z,'ACIERTO'); }
+    const pr=C.filter(z=>z.dk!==false&&z.p*z.cu-1>=o.ev&&z.p>=.60&&ok(z)).sort((a,b)=>b.p*b.cu-a.p*a.cu).slice(0,1); await prueba(pr); if(pr[0]) mete(pr[0],'PRECIO');
+    for(const z of pick){ const F=z.F, a=z.a, no=F.filter(f=>!f[1]).map(f=>f[0]), P=(100*z.q).toFixed(1), eqb=(100/z.cu).toFixed(1), mi=Math.ceil(100/z.q)/100; if(z.p*z.cu-1>=.15) log.push('ventaja muy grande, comprobar que Betano no tenga otra línea o una baja de última hora: '+z.s+' @'+z.cu);
+      out.push({via:z.via,fam:z.fam,fecha:lima.slice(0,10),hora:lima.slice(11,16),partido:home+' vs '+away,mercado:z.mercado,sel:z.s,cuota:z.cu,prob:+P,ev:+(100*z.ev).toFixed(1),minima:mi,fac:a+'/'+F.length,url:e.url,espn:x.id,
+        arg:'SOMBRA NBA v5 · familia '+z.fam+' · vía '+z.via+' · factores '+a+'/'+F.length+(no.length?' (falta: '+no.join(', ')+')':'')+' · probabilidad '+P+' % (precio solo '+(100*z.p).toFixed(1)+'; la cuota pide '+eqb+') · '+z.ref+' · '+z.n.join(' · '),
+        porque:z.txt+' Probabilidad: '+Math.round(100*z.q)+' de cada 100. Vale en cualquier casa que pague '+mi.toFixed(2)+' o más. El riesgo: '+(z.jug?(z.mas?'faltas tempranas o una noche floja de tiro.':'más minutos de lo normal o una prórroga.'):z.fam==='TOTAL'?'una prórroga o una noche rara de tiros.':'una baja de última hora.')}); }
+    if(!pick.length) log.push(e.name+': ninguna línea cumple todos los factores');
+    log.push(e.name+': líneas '+C.length+', de jugador con DraftKings '+dkn+' y con la casa '+cas);
   }
   let k=0; await Promise.all([0,1,2].map(async()=>{ while(k<L.length){ const e=L[k++]; try{ await partido(e); }catch(x){ log.push(e.name+': ERR '+x); } } }));
   out.sort((a,b)=>a.fecha+a.hora<b.fecha+b.hora?-1:a.fecha+a.hora>b.fecha+b.hora?1:b.ev-a.ev); window.__nbaJ=out; window.__nbaMed=med; const pc=(a,b)=>b?(100*a/b).toFixed(1)+' %':'-', V={}; out.forEach(z=>V[z.via]=(V[z.via]||0)+1);
-  return ['NBA v5 | '+o.desde+' | partidos '+L.length+' | líneas comparadas '+med.n+' (ventaja media '+pc(med.ev,med.n)+', a favor '+med.c0+', con 3 % o más '+med.c3+') | jugadores '+med.jn+' (media '+pc(med.jev,med.jn)+', a favor '+med.j0+', con 3 % o más '+med.j3+') | elegidas '+out.length+' '+JSON.stringify(V)]
+  return ['NBA v5 | '+o.desde+' | partidos '+L.length+' | líneas comparadas '+med.n+' (ventaja media '+pc(med.ev,med.n)+', a favor '+med.c0+', con 3 % o más '+med.c3+') | jugadores '+med.jn+' (media '+pc(med.jev,med.jn)+', a favor '+med.j0+', con 3 % o más '+med.j3+') | con todos los factores: '+med.aj+' jugadores (de '+med.cj+' líneas miradas) y '+med.ag+' líneas de partido | elegidas '+out.length+' '+JSON.stringify(V)]
     .concat(out.map(z=>['NBA',z.fecha+' '+z.hora,z.partido,z.mercado,z.sel,'@'+z.cuota,'P '+z.prob,'mínima '+z.minima,'ESPN '+z.espn,'ARG: '+z.arg,'PORQUE: '+z.porque].join(' | '))).concat(['AVISOS: '+log.join(' ; ')]).join('\n');
 };
 
