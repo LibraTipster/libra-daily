@@ -217,6 +217,8 @@ def modelo_prueba(arg, dep, merc, sel, cuota):
     a, d, m, s = (arg or "").strip(), (dep or "").lower(), (merc or "").strip().lower(), (sel or "").strip().lower()
     if re.match(r"PRUEBA\s*·\s*FRECUENTE\s*·", a, re.I) and frecuente(a): return frecuente(a)
     if re.match(r"SOMBRA NBA", a, re.I) or re.search(r"b[aá]s(quet|ket)", d):
+        if re.search(r"vía CUOTA ALTA", a, re.I): return "NBA · Cuota alta"   # 31/12: etiquetas aparte, el filtro estricto no cambia
+        if re.search(r"vía VARIEDAD", a, re.I): return "NBA · Variedad"
         return "NBA · jugador" if re.search(r"familia\s+JUGADOR", a, re.I) else "NBA · partido"
     if "tenis" in d: return "Tenis · favoritos"
     if re.search(r"e-?sports?", d): return "E-sports · mapas"
