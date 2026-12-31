@@ -2119,15 +2119,6 @@
    "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
-  "El más barato del partido": {
-   "n": 3,
-   "g": 3,
-   "p": 0,
-   "tasa": 100.0,
-   "equilibrio": 73.1,
-   "unidades": 1.11,
-   "estado": "midiendo 3/30"
-  },
   "Escáner de valor": {
    "n": 15,
    "g": 11,
@@ -2136,6 +2127,15 @@
    "equilibrio": 72.6,
    "unidades": 0.41,
    "estado": "midiendo 15/30"
+  },
+  "El más barato del partido": {
+   "n": 4,
+   "g": 3,
+   "p": 1,
+   "tasa": 75.0,
+   "equilibrio": 73.8,
+   "unidades": 0.11,
+   "estado": "midiendo 4/30"
   },
   "Tenis · favoritos": {
    "n": 37,
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 369,
+   "n": 370,
    "g": 259,
-   "p": 110,
-   "tasa": 70.2,
-   "equilibrio": 73.0,
-   "unidades": -13.35,
+   "p": 111,
+   "tasa": 70.0,
+   "equilibrio": 73.1,
+   "unidades": -14.35,
    "estado": "no supera"
   },
   "Córners": {
