@@ -38,6 +38,8 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           MEMBERS_KEY: ${{ secrets.MEMBERS_KEY }}
           DATOS_KEY: ${{ secrets.DATOS_KEY }}
+      - name: Idiomas (espanol, ingles y portugues)
+        run: cp site/idioma*.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
