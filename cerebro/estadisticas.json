@@ -2119,6 +2119,15 @@
    "unidades": 3.18,
    "estado": "supera, puede ser suerte"
   },
+  "El más barato del partido": {
+   "n": 17,
+   "g": 13,
+   "p": 4,
+   "tasa": 76.5,
+   "equilibrio": 75.3,
+   "unidades": 0.5,
+   "estado": "midiendo 17/30"
+  },
   "Escáner de valor": {
    "n": 15,
    "g": 11,
@@ -2128,22 +2137,13 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
-  "El más barato del partido": {
-   "n": 16,
-   "g": 12,
-   "p": 4,
-   "tasa": 75.0,
-   "equilibrio": 75.6,
-   "unidades": 0.08,
-   "estado": "midiendo 16/30"
-  },
   "NBA · jugador": {
-   "n": 61,
-   "g": 34,
-   "p": 27,
-   "tasa": 55.7,
-   "equilibrio": 56.1,
-   "unidades": -0.11,
+   "n": 68,
+   "g": 39,
+   "p": 29,
+   "tasa": 57.4,
+   "equilibrio": 57.6,
+   "unidades": -0.38,
    "estado": "no supera"
   },
   "Tenis · favoritos": {
@@ -2183,40 +2183,40 @@
    "estado": "midiendo 2/30"
   },
   "NBA · Variedad": {
-   "n": 4,
-   "g": 2,
-   "p": 2,
-   "tasa": 50.0,
-   "equilibrio": 81.3,
-   "unidades": -1.54,
-   "estado": "midiendo 4/30"
-  },
-  "NBA · Cuota alta": {
-   "n": 4,
-   "g": 1,
+   "n": 11,
+   "g": 8,
    "p": 3,
-   "tasa": 25.0,
-   "equilibrio": 50.3,
-   "unidades": -2.1,
-   "estado": "midiendo 4/30"
-  },
-  "Doble oportunidad": {
-   "n": 156,
-   "g": 118,
-   "p": 38,
-   "tasa": 75.6,
-   "equilibrio": 76.6,
-   "unidades": -2.88,
-   "estado": "no supera"
+   "tasa": 72.7,
+   "equilibrio": 81.3,
+   "unidades": -1.16,
+   "estado": "midiendo 11/30"
   },
   "NBA · partido": {
-   "n": 80,
-   "g": 41,
+   "n": 85,
+   "g": 46,
    "p": 39,
-   "tasa": 51.2,
-   "equilibrio": 54.1,
-   "unidades": -3.34,
+   "tasa": 54.1,
+   "equilibrio": 55.7,
+   "unidades": -2.2,
    "estado": "no supera"
+  },
+  "Doble oportunidad": {
+   "n": 157,
+   "g": 118,
+   "p": 39,
+   "tasa": 75.2,
+   "equilibrio": 76.6,
+   "unidades": -3.88,
+   "estado": "no supera"
+  },
+  "NBA · Cuota alta": {
+   "n": 12,
+   "g": 4,
+   "p": 8,
+   "tasa": 33.3,
+   "equilibrio": 51.5,
+   "unidades": -4.01,
+   "estado": "midiendo 12/30"
   },
   "Goles 1.56–2.00": {
    "n": 68,
@@ -2237,21 +2237,21 @@
    "estado": "midiendo 21/30"
   },
   "Goles 1.30–1.55": {
-   "n": 164,
-   "g": 110,
+   "n": 165,
+   "g": 111,
    "p": 54,
-   "tasa": 67.1,
+   "tasa": 67.3,
    "equilibrio": 71.9,
-   "unidades": -11.66,
+   "unidades": -11.28,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 378,
-   "g": 264,
+   "n": 379,
+   "g": 265,
    "p": 114,
-   "tasa": 69.8,
+   "tasa": 69.9,
    "equilibrio": 73.0,
-   "unidades": -15.07,
+   "unidades": -14.65,
    "estado": "no supera"
   },
   "Córners": {
