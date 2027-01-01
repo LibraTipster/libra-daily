@@ -2111,22 +2111,22 @@
    "estado": "midiendo 21/30"
   },
   "Tarjetas": {
-   "n": 116,
-   "g": 89,
+   "n": 117,
+   "g": 90,
    "p": 27,
-   "tasa": 76.7,
+   "tasa": 76.9,
    "equilibrio": 73.6,
-   "unidades": 5.12,
+   "unidades": 5.38,
    "estado": "supera, puede ser suerte"
   },
   "Línea de liga": {
-   "n": 2,
-   "g": 2,
+   "n": 3,
+   "g": 3,
    "p": 0,
    "tasa": 100.0,
-   "equilibrio": 78.7,
-   "unidades": 0.54,
-   "estado": "midiendo 2/30"
+   "equilibrio": 75.2,
+   "unidades": 1.01,
+   "estado": "midiendo 3/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2136,6 +2136,15 @@
    "equilibrio": 72.6,
    "unidades": 0.41,
    "estado": "midiendo 15/30"
+  },
+  "El más barato del partido": {
+   "n": 35,
+   "g": 26,
+   "p": 9,
+   "tasa": 74.3,
+   "equilibrio": 74.9,
+   "unidades": -0.04,
+   "estado": "no supera"
   },
   "NBA · jugador": {
    "n": 68,
@@ -2153,15 +2162,6 @@
    "tasa": 70.3,
    "equilibrio": 70.2,
    "unidades": -0.38,
-   "estado": "no supera"
-  },
-  "El más barato del partido": {
-   "n": 34,
-   "g": 25,
-   "p": 9,
-   "tasa": 73.5,
-   "equilibrio": 75.0,
-   "unidades": -0.4,
    "estado": "no supera"
   },
   "Goles 1.22–1.29": {
@@ -2236,31 +2236,31 @@
    "unidades": -4.01,
    "estado": "midiendo 12/30"
   },
-  "Goles 1.56–2.00": {
-   "n": 69,
-   "g": 38,
-   "p": 31,
-   "tasa": 55.1,
-   "equilibrio": 59.8,
-   "unidades": -5.21,
+  "Contrario · Córners": {
+   "n": 31,
+   "g": 8,
+   "p": 23,
+   "tasa": 25.8,
+   "equilibrio": 30.9,
+   "unidades": -4.76,
    "estado": "no supera"
   },
-  "Contrario · Córners": {
-   "n": 30,
-   "g": 7,
-   "p": 23,
-   "tasa": 23.3,
-   "equilibrio": 30.6,
-   "unidades": -6.33,
+  "Goles 1.56–2.00": {
+   "n": 70,
+   "g": 38,
+   "p": 32,
+   "tasa": 54.3,
+   "equilibrio": 59.8,
+   "unidades": -6.21,
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 182,
-   "g": 125,
+   "n": 183,
+   "g": 126,
    "p": 57,
-   "tasa": 68.7,
+   "tasa": 68.9,
    "equilibrio": 71.9,
-   "unidades": -8.7,
+   "unidades": -8.34,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
@@ -2273,12 +2273,12 @@
    "estado": "no supera"
   },
   "Córners": {
-   "n": 185,
-   "g": 120,
+   "n": 186,
+   "g": 121,
    "p": 65,
-   "tasa": 64.9,
+   "tasa": 65.1,
    "equilibrio": 75.6,
-   "unidades": -26.65,
+   "unidades": -26.08,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
