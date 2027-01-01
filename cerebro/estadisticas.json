@@ -2120,13 +2120,13 @@
    "estado": "supera, puede ser suerte"
   },
   "El más barato del partido": {
-   "n": 17,
-   "g": 13,
+   "n": 18,
+   "g": 14,
    "p": 4,
-   "tasa": 76.5,
-   "equilibrio": 75.3,
-   "unidades": 0.5,
-   "estado": "midiendo 17/30"
+   "tasa": 77.8,
+   "equilibrio": 75.4,
+   "unidades": 0.81,
+   "estado": "midiendo 18/30"
   },
   "Escáner de valor": {
    "n": 15,
@@ -2237,12 +2237,12 @@
    "estado": "midiendo 21/30"
   },
   "Goles 1.30–1.55": {
-   "n": 165,
-   "g": 111,
+   "n": 166,
+   "g": 112,
    "p": 54,
-   "tasa": 67.3,
+   "tasa": 67.5,
    "equilibrio": 71.9,
-   "unidades": -11.28,
+   "unidades": -10.97,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
@@ -2273,12 +2273,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 617,
+   "n": 618,
    "g": 371,
-   "p": 246,
-   "tasa": 60.1,
-   "equilibrio": 67.1,
-   "unidades": -63.68,
+   "p": 247,
+   "tasa": 60.0,
+   "equilibrio": 67.0,
+   "unidades": -64.68,
    "estado": "grupo de control"
   }
  },
