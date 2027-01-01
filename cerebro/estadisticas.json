@@ -2102,13 +2102,13 @@
    "pago_anticipado": 0
   },
   "Contrario · Gol del local": {
-   "n": 20,
+   "n": 21,
    "g": 9,
-   "p": 11,
-   "tasa": 45.0,
-   "equilibrio": 32.8,
-   "unidades": 6.67,
-   "estado": "midiendo 20/30"
+   "p": 12,
+   "tasa": 42.9,
+   "equilibrio": 32.9,
+   "unidades": 5.67,
+   "estado": "midiendo 21/30"
   },
   "Tarjetas": {
    "n": 116,
@@ -2155,6 +2155,24 @@
    "unidades": -0.38,
    "estado": "no supera"
   },
+  "El más barato del partido": {
+   "n": 34,
+   "g": 25,
+   "p": 9,
+   "tasa": 73.5,
+   "equilibrio": 75.0,
+   "unidades": -0.4,
+   "estado": "no supera"
+  },
+  "Goles 1.22–1.29": {
+   "n": 160,
+   "g": 128,
+   "p": 32,
+   "tasa": 80.0,
+   "equilibrio": 80.2,
+   "unidades": -0.48,
+   "estado": "no supera"
+  },
   "E-sports · mapas": {
    "n": 17,
    "g": 9,
@@ -2172,24 +2190,6 @@
    "equilibrio": 72.2,
    "unidades": -0.65,
    "estado": "midiendo 2/30"
-  },
-  "Goles 1.22–1.29": {
-   "n": 159,
-   "g": 127,
-   "p": 32,
-   "tasa": 79.9,
-   "equilibrio": 80.3,
-   "unidades": -0.75,
-   "estado": "no supera"
-  },
-  "El más barato del partido": {
-   "n": 32,
-   "g": 23,
-   "p": 9,
-   "tasa": 71.9,
-   "equilibrio": 74.8,
-   "unidades": -0.98,
-   "estado": "no supera"
   },
   "NBA · Variedad": {
    "n": 11,
@@ -2209,15 +2209,6 @@
    "unidades": -2.2,
    "estado": "no supera"
   },
-  "Doble oportunidad": {
-   "n": 167,
-   "g": 127,
-   "p": 40,
-   "tasa": 76.0,
-   "equilibrio": 76.8,
-   "unidades": -2.6,
-   "estado": "no supera"
-  },
   "El más barato del partido · publicados": {
    "n": 4,
    "g": 1,
@@ -2226,6 +2217,15 @@
    "equilibrio": 78.3,
    "unidades": -2.74,
    "estado": "se suma con las pruebas"
+  },
+  "Doble oportunidad": {
+   "n": 168,
+   "g": 127,
+   "p": 41,
+   "tasa": 75.6,
+   "equilibrio": 76.7,
+   "unidades": -3.6,
+   "estado": "no supera"
   },
   "NBA · Cuota alta": {
    "n": 12,
@@ -2255,12 +2255,12 @@
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 181,
-   "g": 124,
+   "n": 182,
+   "g": 125,
    "p": 57,
-   "tasa": 68.5,
-   "equilibrio": 71.8,
-   "unidades": -9.01,
+   "tasa": 68.7,
+   "equilibrio": 71.9,
+   "unidades": -8.7,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
