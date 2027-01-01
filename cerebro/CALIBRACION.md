@@ -223,7 +223,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Remates | 2 | 1-1 | 50% | 72% | — | -0.6 | -32.5% | — | — | 0-1 (-1.0u) | midiendo 2/30 |
 | NBA · Variedad | 11 | 8-3 | 73% | 81% | ±22 | -1.2 | -10.5% | — | — | 8-3 (-1.2u) | midiendo 11/30 |
 | NBA · partido | 85 | 46-39 | 54% | 56% | ±9 | -2.2 | -2.6% | — | 6-2 (-0.6u) | 15-10 (-0.5u) | no supera |
-| Doble oportunidad | 157 | 118-39 | 75% | 77% | ±6 | -3.9 | -2.5% | 12-0 (+3.0u) | 6-3 (-0.8u) | 32-11 (-1.1u) | no supera |
+| Doble oportunidad | 158 | 119-39 | 75% | 77% | ±6 | -3.6 | -2.3% | 12-0 (+3.0u) | 6-3 (-0.8u) | 33-11 (-0.8u) | no supera |
 | NBA · Cuota alta | 12 | 4-8 | 33% | 51% | ±22 | -4.0 | -33.4% | — | — | 4-8 (-4.0u) | midiendo 12/30 |
 | Goles 1.56–2.00 | 68 | 38-30 | 56% | 60% | ±10 | -4.2 | -6.2% | 24-12 (+4.7u) | 10-14 (-7.7u) | 10-14 (-7.7u) | no supera |
 | Contrario · Córners | 21 | 5-16 | 24% | 31% | ±15 | -4.3 | -20.6% | — | — | 5-16 (-4.3u) | midiendo 21/30 |
@@ -231,6 +231,6 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles de equipo · Menos | 379 | 265-114 | 70% | 73% | ±4 | -14.7 | -3.9% | 97-33 (+10.6u) | 36-17 (-1.3u) | 68-28 (-2.0u) | no supera |
 | Córners | 184 | 120-64 | 65% | 76% | ±6 | -25.7 | -13.9% | — | 1-2 (-1.6u) | 22-5 (+2.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 241 | 151-90 | 63% | 73% | ±5 | -33.2 | -13.8% | 49-17 (+2.7u) | 14-12 (-5.3u) | 27-20 (-7.8u) | PIERDE (fuera del error) |
-| Cobertura (control) | 618 | 371-247 | 60% | 67% | ±3 | -64.7 | -10.5% | — | — | 127-91 (-11.2u) | grupo de control |
+| Cobertura (control) | 620 | 372-248 | 60% | 67% | ±3 | -65.1 | -10.5% | — | — | 128-92 (-11.6u) | grupo de control |
 
 Gana con 2 Goles de Ventaja: 0 de sus ganados fueron por pago anticipado (iba 2 arriba y no ganó el partido). Sin la oferta su récord sería 5-0 (+3.3u).

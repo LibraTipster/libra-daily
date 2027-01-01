@@ -2201,12 +2201,12 @@
    "estado": "no supera"
   },
   "Doble oportunidad": {
-   "n": 157,
-   "g": 118,
+   "n": 158,
+   "g": 119,
    "p": 39,
-   "tasa": 75.2,
+   "tasa": 75.3,
    "equilibrio": 76.6,
-   "unidades": -3.88,
+   "unidades": -3.61,
    "estado": "no supera"
   },
   "NBA · Cuota alta": {
@@ -2273,12 +2273,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 618,
-   "g": 371,
-   "p": 247,
+   "n": 620,
+   "g": 372,
+   "p": 248,
    "tasa": 60.0,
    "equilibrio": 67.0,
-   "unidades": -64.68,
+   "unidades": -65.06,
    "estado": "grupo de control"
   }
  },
