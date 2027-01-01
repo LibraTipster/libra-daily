@@ -215,8 +215,8 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Gana con 2 Goles de Ventaja | 5 | 5-0 | 100% | 61% | — | +3.3 | +65.4% | — | — | 5-0 (+3.3u) | midiendo 5/30 |
 | Tarjetas | 108 | 83-25 | 77% | 75% | ±7 | +3.2 | +2.9% | — | — | 25-4 (+4.5u) | supera, puede ser suerte |
 | Escáner de valor | 15 | 11-4 | 73% | 73% | ±19 | +0.4 | +2.7% | — | — | — | midiendo 15/30 |
+| El más barato del partido | 16 | 12-4 | 75% | 76% | ±18 | +0.1 | +0.5% | — | — | 12-4 (+0.1u) | midiendo 16/30 |
 | NBA · jugador | 61 | 34-27 | 56% | 56% | ±10 | -0.1 | -0.2% | — | 5-1 (+1.2u) | 12-10 (-2.0u) | no supera |
-| El más barato del partido | 15 | 11-4 | 73% | 76% | ±19 | -0.3 | -1.7% | — | — | 11-4 (-0.3u) | midiendo 15/30 |
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | — | no supera |
 | Goles 1.22–1.29 | 155 | 124-31 | 80% | 80% | ±5 | -0.5 | -0.3% | 65-13 (+2.9u) | 36-9 (-0.1u) | 45-12 (-0.9u) | no supera |
 | E-sports · mapas | 17 | 9-8 | 53% | 55% | ±20 | -0.6 | -3.6% | — | — | 1-0 (+0.6u) | midiendo 17/30 |
@@ -228,7 +228,7 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles 1.56–2.00 | 68 | 38-30 | 56% | 60% | ±10 | -4.2 | -6.2% | 24-12 (+4.7u) | 10-14 (-7.7u) | 10-14 (-7.7u) | no supera |
 | Contrario · Córners | 21 | 5-16 | 24% | 31% | ±15 | -4.3 | -20.6% | — | — | 5-16 (-4.3u) | midiendo 21/30 |
 | Goles 1.30–1.55 | 164 | 110-54 | 67% | 72% | ±6 | -11.7 | -7.1% | 70-28 (-1.6u) | 25-16 (-5.9u) | 28-17 (-5.7u) | no supera |
-| Goles de equipo · Menos | 376 | 263-113 | 70% | 73% | ±4 | -14.4 | -3.8% | 97-33 (+10.6u) | 35-17 (-1.6u) | 66-27 (-1.8u) | no supera |
+| Goles de equipo · Menos | 378 | 264-114 | 70% | 73% | ±4 | -15.1 | -4.0% | 97-33 (+10.6u) | 36-17 (-1.3u) | 67-28 (-2.4u) | no supera |
 | Córners | 184 | 120-64 | 65% | 76% | ±6 | -25.7 | -13.9% | — | 1-2 (-1.6u) | 22-5 (+2.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 241 | 151-90 | 63% | 73% | ±5 | -33.2 | -13.8% | 49-17 (+2.7u) | 14-12 (-5.3u) | 27-20 (-7.8u) | PIERDE (fuera del error) |
 | Cobertura (control) | 617 | 371-246 | 60% | 67% | ±3 | -63.7 | -10.3% | — | — | 127-90 (-10.2u) | grupo de control |

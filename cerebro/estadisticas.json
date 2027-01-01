@@ -2128,6 +2128,15 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
+  "El más barato del partido": {
+   "n": 16,
+   "g": 12,
+   "p": 4,
+   "tasa": 75.0,
+   "equilibrio": 75.6,
+   "unidades": 0.08,
+   "estado": "midiendo 16/30"
+  },
   "NBA · jugador": {
    "n": 61,
    "g": 34,
@@ -2136,15 +2145,6 @@
    "equilibrio": 56.1,
    "unidades": -0.11,
    "estado": "no supera"
-  },
-  "El más barato del partido": {
-   "n": 15,
-   "g": 11,
-   "p": 4,
-   "tasa": 73.3,
-   "equilibrio": 75.6,
-   "unidades": -0.25,
-   "estado": "midiendo 15/30"
   },
   "Tenis · favoritos": {
    "n": 37,
@@ -2246,12 +2246,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 376,
-   "g": 263,
-   "p": 113,
-   "tasa": 69.9,
+   "n": 378,
+   "g": 264,
+   "p": 114,
+   "tasa": 69.8,
    "equilibrio": 73.0,
-   "unidades": -14.4,
+   "unidades": -15.07,
    "estado": "no supera"
   },
   "Córners": {
