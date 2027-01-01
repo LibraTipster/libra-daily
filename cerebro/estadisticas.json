@@ -2174,12 +2174,12 @@
    "estado": "midiendo 2/30"
   },
   "Goles 1.22–1.29": {
-   "n": 158,
-   "g": 126,
+   "n": 159,
+   "g": 127,
    "p": 32,
-   "tasa": 79.7,
+   "tasa": 79.9,
    "equilibrio": 80.3,
-   "unidades": -0.99,
+   "unidades": -0.75,
    "estado": "no supera"
   },
   "NBA · Variedad": {
@@ -2192,12 +2192,12 @@
    "estado": "midiendo 11/30"
   },
   "El más barato del partido": {
-   "n": 30,
-   "g": 21,
+   "n": 31,
+   "g": 22,
    "p": 9,
-   "tasa": 70.0,
-   "equilibrio": 74.6,
-   "unidades": -1.54,
+   "tasa": 71.0,
+   "equilibrio": 74.8,
+   "unidades": -1.3,
    "estado": "no supera"
   },
   "NBA · partido": {
@@ -2264,12 +2264,12 @@
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 388,
+   "n": 389,
    "g": 269,
-   "p": 119,
-   "tasa": 69.3,
+   "p": 120,
+   "tasa": 69.2,
    "equilibrio": 72.9,
-   "unidades": -17.98,
+   "unidades": -18.98,
    "estado": "no supera"
   },
   "Córners": {
@@ -2291,12 +2291,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 652,
+   "n": 653,
    "g": 393,
-   "p": 259,
-   "tasa": 60.3,
+   "p": 260,
+   "tasa": 60.2,
    "equilibrio": 66.8,
-   "unidades": -63.55,
+   "unidades": -64.55,
    "estado": "grupo de control"
   }
  },

@@ -220,9 +220,9 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Tenis · favoritos | 37 | 26-11 | 70% | 70% | ±12 | -0.4 | -1.0% | — | — | — | no supera |
 | E-sports · mapas | 17 | 9-8 | 53% | 55% | ±20 | -0.6 | -3.6% | — | — | 1-0 (+0.6u) | midiendo 17/30 |
 | Remates | 2 | 1-1 | 50% | 72% | — | -0.6 | -32.5% | — | — | 0-1 (-1.0u) | midiendo 2/30 |
-| Goles 1.22–1.29 | 158 | 126-32 | 80% | 80% | ±5 | -1.0 | -0.6% | 65-13 (+2.9u) | 38-10 (-0.6u) | 47-13 (-1.4u) | no supera |
+| Goles 1.22–1.29 | 159 | 127-32 | 80% | 80% | ±5 | -0.8 | -0.5% | 65-13 (+2.9u) | 39-10 (-0.3u) | 48-13 (-1.1u) | no supera |
 | NBA · Variedad | 11 | 8-3 | 73% | 81% | ±22 | -1.2 | -10.5% | — | — | 8-3 (-1.2u) | midiendo 11/30 |
-| El más barato del partido | 30 | 21-9 | 70% | 75% | ±14 | -1.5 | -5.1% | — | — | 21-9 (-1.5u) | no supera |
+| El más barato del partido | 31 | 22-9 | 71% | 75% | ±13 | -1.3 | -4.2% | — | — | 22-9 (-1.3u) | no supera |
 | NBA · partido | 85 | 46-39 | 54% | 56% | ±9 | -2.2 | -2.6% | — | 6-2 (-0.6u) | 15-10 (-0.5u) | no supera |
 | El más barato del partido · publicados | 4 | 1-3 | 25% | 78% | — | -2.7 | -68.5% | — | — | 1-3 (-2.7u) | se suma con las pruebas |
 | Doble oportunidad | 166 | 126-40 | 76% | 77% | ±5 | -2.9 | -1.7% | 12-0 (+3.0u) | 7-3 (-0.6u) | 40-12 (-0.1u) | no supera |
@@ -230,9 +230,9 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles 1.56–2.00 | 69 | 38-31 | 55% | 60% | ±10 | -5.2 | -7.6% | 24-12 (+4.7u) | 10-15 (-8.7u) | 10-15 (-8.7u) | no supera |
 | Contrario · Córners | 30 | 7-23 | 23% | 31% | ±13 | -6.3 | -21.1% | — | — | 7-23 (-6.3u) | no supera |
 | Goles 1.30–1.55 | 180 | 123-57 | 68% | 72% | ±6 | -9.3 | -5.2% | 70-28 (-1.6u) | 38-19 (-3.6u) | 41-20 (-3.4u) | no supera |
-| Goles de equipo · Menos | 388 | 269-119 | 69% | 73% | ±4 | -18.0 | -4.6% | 97-33 (+10.6u) | 39-22 (-5.1u) | 72-33 (-5.3u) | no supera |
+| Goles de equipo · Menos | 389 | 269-120 | 69% | 73% | ±4 | -19.0 | -4.9% | 97-33 (+10.6u) | 39-23 (-6.1u) | 72-34 (-6.3u) | no supera |
 | Córners | 185 | 120-65 | 65% | 76% | ±6 | -26.7 | -14.4% | — | 1-2 (-1.6u) | 22-6 (+1.4u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 245 | 155-90 | 63% | 72% | ±5 | -31.4 | -12.8% | 49-17 (+2.7u) | 16-12 (-4.3u) | 31-20 (-5.9u) | PIERDE (fuera del error) |
-| Cobertura (control) | 652 | 393-259 | 60% | 67% | ±3 | -63.5 | -9.7% | — | — | 149-103 (-10.1u) | grupo de control |
+| Cobertura (control) | 653 | 393-260 | 60% | 67% | ±3 | -64.5 | -9.9% | — | — | 149-104 (-11.1u) | grupo de control |
 
 Gana con 2 Goles de Ventaja: 0 de sus ganados fueron por pago anticipado (iba 2 arriba y no ganó el partido). Sin la oferta su récord sería 10-0 (+7.0u).
