@@ -2182,6 +2182,15 @@
    "unidades": -0.75,
    "estado": "no supera"
   },
+  "El más barato del partido": {
+   "n": 32,
+   "g": 23,
+   "p": 9,
+   "tasa": 71.9,
+   "equilibrio": 74.8,
+   "unidades": -0.98,
+   "estado": "no supera"
+  },
   "NBA · Variedad": {
    "n": 11,
    "g": 8,
@@ -2190,15 +2199,6 @@
    "equilibrio": 81.3,
    "unidades": -1.16,
    "estado": "midiendo 11/30"
-  },
-  "El más barato del partido": {
-   "n": 31,
-   "g": 22,
-   "p": 9,
-   "tasa": 71.0,
-   "equilibrio": 74.8,
-   "unidades": -1.3,
-   "estado": "no supera"
   },
   "NBA · partido": {
    "n": 85,
@@ -2209,6 +2209,15 @@
    "unidades": -2.2,
    "estado": "no supera"
   },
+  "Doble oportunidad": {
+   "n": 167,
+   "g": 127,
+   "p": 40,
+   "tasa": 76.0,
+   "equilibrio": 76.8,
+   "unidades": -2.6,
+   "estado": "no supera"
+  },
   "El más barato del partido · publicados": {
    "n": 4,
    "g": 1,
@@ -2217,15 +2226,6 @@
    "equilibrio": 78.3,
    "unidades": -2.74,
    "estado": "se suma con las pruebas"
-  },
-  "Doble oportunidad": {
-   "n": 166,
-   "g": 126,
-   "p": 40,
-   "tasa": 75.9,
-   "equilibrio": 76.7,
-   "unidades": -2.88,
-   "estado": "no supera"
   },
   "NBA · Cuota alta": {
    "n": 12,
@@ -2255,12 +2255,12 @@
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 180,
-   "g": 123,
+   "n": 181,
+   "g": 124,
    "p": 57,
-   "tasa": 68.3,
+   "tasa": 68.5,
    "equilibrio": 71.8,
-   "unidades": -9.33,
+   "unidades": -9.01,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
