@@ -2209,6 +2209,15 @@
    "unidades": -4.01,
    "estado": "midiendo 12/30"
   },
+  "Doble oportunidad": {
+   "n": 161,
+   "g": 121,
+   "p": 40,
+   "tasa": 75.2,
+   "equilibrio": 76.6,
+   "unidades": -4.11,
+   "estado": "no supera"
+  },
   "Goles 1.56–2.00": {
    "n": 68,
    "g": 38,
@@ -2216,15 +2225,6 @@
    "tasa": 55.9,
    "equilibrio": 59.8,
    "unidades": -4.21,
-   "estado": "no supera"
-  },
-  "Doble oportunidad": {
-   "n": 159,
-   "g": 119,
-   "p": 40,
-   "tasa": 74.8,
-   "equilibrio": 76.6,
-   "unidades": -4.61,
    "estado": "no supera"
   },
   "Contrario · Córners": {
@@ -2237,12 +2237,12 @@
    "estado": "midiendo 22/30"
   },
   "Goles 1.30–1.55": {
-   "n": 170,
-   "g": 115,
-   "p": 55,
-   "tasa": 67.6,
+   "n": 172,
+   "g": 116,
+   "p": 56,
+   "tasa": 67.4,
    "equilibrio": 71.9,
-   "unidades": -10.8,
+   "unidades": -11.27,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
@@ -2273,12 +2273,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 623,
-   "g": 374,
-   "p": 249,
-   "tasa": 60.0,
-   "equilibrio": 67.0,
-   "unidades": -64.74,
+   "n": 644,
+   "g": 388,
+   "p": 256,
+   "tasa": 60.2,
+   "equilibrio": 66.9,
+   "unidades": -63.16,
    "estado": "grupo de control"
   }
  },
