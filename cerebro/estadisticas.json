@@ -2291,12 +2291,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 653,
-   "g": 393,
+   "n": 654,
+   "g": 394,
    "p": 260,
    "tasa": 60.2,
    "equilibrio": 66.8,
-   "unidades": -64.55,
+   "unidades": -64.16,
    "estado": "grupo de control"
   }
  },

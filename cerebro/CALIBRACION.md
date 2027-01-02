@@ -231,6 +231,6 @@ Pestaña Pruebas, a 1u por pick, desde el 07/12. 'Versión ajustada' son los pic
 | Goles de equipo · Menos | 390 | 270-120 | 69% | 73% | ±4 | -18.5 | -4.8% | 97-33 (+10.6u) | 40-23 (-5.6u) | 72-33 (-5.2u) | no supera |
 | Córners | 186 | 121-65 | 65% | 76% | ±6 | -26.1 | -14.0% | — | 1-2 (-1.6u) | 23-6 (+2.0u) | PIERDE (fuera del error) |
 | Goles de equipo · Más | 245 | 155-90 | 63% | 72% | ±5 | -31.4 | -12.8% | 49-17 (+2.7u) | 16-12 (-4.3u) | 31-20 (-5.9u) | PIERDE (fuera del error) |
-| Cobertura (control) | 653 | 393-260 | 60% | 67% | ±3 | -64.5 | -9.9% | — | — | 141-101 (-11.9u) | grupo de control |
+| Cobertura (control) | 654 | 394-260 | 60% | 67% | ±3 | -64.2 | -9.8% | — | — | 142-101 (-11.5u) | grupo de control |
 
 Gana con 2 Goles de Ventaja: 0 de sus ganados fueron por pago anticipado (iba 2 arriba y no ganó el partido). Sin la oferta su récord sería 10-0 (+7.0u).
