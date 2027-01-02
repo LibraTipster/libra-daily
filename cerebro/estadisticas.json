@@ -2102,12 +2102,12 @@
    "pago_anticipado": 1
   },
   "Tarjetas": {
-   "n": 124,
-   "g": 96,
+   "n": 125,
+   "g": 97,
    "p": 28,
-   "tasa": 77.4,
+   "tasa": 77.6,
    "equilibrio": 73.4,
-   "unidades": 6.66,
+   "unidades": 7.05,
    "estado": "supera, puede ser suerte"
   },
   "Contrario · Gol del local": {
@@ -2200,6 +2200,15 @@
    "unidades": -1.22,
    "estado": "midiendo 16/30"
   },
+  "Goles 1.56–2.00": {
+   "n": 84,
+   "g": 49,
+   "p": 35,
+   "tasa": 58.3,
+   "equilibrio": 59.7,
+   "unidades": -1.56,
+   "estado": "no supera"
+  },
   "El más barato del partido · publicados": {
    "n": 10,
    "g": 6,
@@ -2208,15 +2217,6 @@
    "equilibrio": 78.3,
    "unidades": -2.31,
    "estado": "se suma con las pruebas"
-  },
-  "Goles 1.56–2.00": {
-   "n": 83,
-   "g": 48,
-   "p": 35,
-   "tasa": 57.8,
-   "equilibrio": 59.8,
-   "unidades": -2.46,
-   "estado": "no supera"
   },
   "NBA · partido": {
    "n": 89,
@@ -2228,12 +2228,12 @@
    "estado": "no supera"
   },
   "Contrario · Córners": {
-   "n": 33,
+   "n": 34,
    "g": 9,
-   "p": 24,
-   "tasa": 27.3,
+   "p": 25,
+   "tasa": 26.5,
    "equilibrio": 31.0,
-   "unidades": -3.61,
+   "unidades": -4.61,
    "estado": "no supera"
   },
   "NBA · Cuota alta": {
@@ -2246,48 +2246,48 @@
    "estado": "midiendo 19/30"
   },
   "Doble oportunidad": {
-   "n": 186,
-   "g": 139,
+   "n": 187,
+   "g": 140,
    "p": 47,
-   "tasa": 74.7,
+   "tasa": 74.9,
    "equilibrio": 76.7,
-   "unidades": -5.59,
+   "unidades": -5.3,
    "estado": "no supera"
   },
   "El más barato del partido": {
-   "n": 75,
-   "g": 51,
-   "p": 24,
-   "tasa": 68.0,
-   "equilibrio": 75.2,
+   "n": 78,
+   "g": 53,
+   "p": 25,
+   "tasa": 67.9,
+   "equilibrio": 74.9,
    "unidades": -7.38,
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 214,
-   "g": 144,
-   "p": 70,
-   "tasa": 67.3,
+   "n": 217,
+   "g": 145,
+   "p": 72,
+   "tasa": 66.8,
    "equilibrio": 71.8,
-   "unidades": -13.84,
+   "unidades": -15.39,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 413,
-   "g": 286,
+   "n": 414,
+   "g": 287,
    "p": 127,
-   "tasa": 69.2,
+   "tasa": 69.3,
    "equilibrio": 72.7,
-   "unidades": -18.24,
+   "unidades": -17.69,
    "estado": "no supera"
   },
   "Córners": {
-   "n": 192,
-   "g": 126,
+   "n": 193,
+   "g": 127,
    "p": 66,
-   "tasa": 65.6,
-   "equilibrio": 75.0,
-   "unidades": -22.94,
+   "tasa": 65.8,
+   "equilibrio": 74.9,
+   "unidades": -22.34,
    "estado": "PIERDE (fuera del error)"
   },
   "Goles de equipo · Más": {
@@ -2300,12 +2300,12 @@
    "estado": "PIERDE (fuera del error)"
   },
   "Cobertura (control)": {
-   "n": 733,
-   "g": 436,
+   "n": 735,
+   "g": 438,
    "p": 297,
-   "tasa": 59.5,
+   "tasa": 59.6,
    "equilibrio": 66.5,
-   "unidades": -78.52,
+   "unidades": -77.33,
    "estado": "grupo de control"
   }
  },
