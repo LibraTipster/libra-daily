@@ -2137,15 +2137,6 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
-  "El más barato del partido": {
-   "n": 35,
-   "g": 26,
-   "p": 9,
-   "tasa": 74.3,
-   "equilibrio": 74.9,
-   "unidades": -0.04,
-   "estado": "no supera"
-  },
   "NBA · jugador": {
    "n": 68,
    "g": 39,
@@ -2190,6 +2181,15 @@
    "equilibrio": 72.2,
    "unidades": -0.65,
    "estado": "midiendo 2/30"
+  },
+  "El más barato del partido": {
+   "n": 36,
+   "g": 26,
+   "p": 10,
+   "tasa": 72.2,
+   "equilibrio": 74.9,
+   "unidades": -1.04,
+   "estado": "no supera"
   },
   "NBA · Variedad": {
    "n": 11,
@@ -2255,21 +2255,21 @@
    "estado": "no supera"
   },
   "Goles 1.30–1.55": {
-   "n": 183,
-   "g": 126,
-   "p": 57,
-   "tasa": 68.9,
+   "n": 185,
+   "g": 127,
+   "p": 58,
+   "tasa": 68.6,
    "equilibrio": 71.9,
-   "unidades": -8.34,
+   "unidades": -8.9,
    "estado": "no supera"
   },
   "Goles de equipo · Menos": {
-   "n": 389,
-   "g": 269,
+   "n": 390,
+   "g": 270,
    "p": 120,
    "tasa": 69.2,
    "equilibrio": 72.9,
-   "unidades": -18.98,
+   "unidades": -18.53,
    "estado": "no supera"
   },
   "Córners": {
