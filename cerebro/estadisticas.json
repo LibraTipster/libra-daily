@@ -2137,6 +2137,15 @@
    "unidades": 0.41,
    "estado": "midiendo 15/30"
   },
+  "Goles 1.22–1.29": {
+   "n": 161,
+   "g": 129,
+   "p": 32,
+   "tasa": 80.1,
+   "equilibrio": 80.3,
+   "unidades": -0.25,
+   "estado": "no supera"
+  },
   "NBA · jugador": {
    "n": 68,
    "g": 39,
@@ -2153,15 +2162,6 @@
    "tasa": 70.3,
    "equilibrio": 70.2,
    "unidades": -0.38,
-   "estado": "no supera"
-  },
-  "Goles 1.22–1.29": {
-   "n": 160,
-   "g": 128,
-   "p": 32,
-   "tasa": 80.0,
-   "equilibrio": 80.2,
-   "unidades": -0.48,
    "estado": "no supera"
   },
   "E-sports · mapas": {
@@ -2183,12 +2183,12 @@
    "estado": "midiendo 2/30"
   },
   "El más barato del partido": {
-   "n": 36,
-   "g": 26,
+   "n": 37,
+   "g": 27,
    "p": 10,
-   "tasa": 72.2,
-   "equilibrio": 74.9,
-   "unidades": -1.04,
+   "tasa": 73.0,
+   "equilibrio": 75.1,
+   "unidades": -0.81,
    "estado": "no supera"
   },
   "NBA · Variedad": {
