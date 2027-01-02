@@ -19,8 +19,8 @@ Orden: de menor a mayor acierto real (las ligas de arriba son las que más cuida
 | ATP Finals | 18 | 72% | 75% | -3 |  |  |
 | Brasileirão A | 81 | 73% | 76% | -3 | Corners · Más (11-6, 65%) | Goles · Más (14-3, 82%) |
 | Selecciones UEFA | 107 | 73% | 77% | -4 | Corners · Menos (7-8, 47%) | Goles · Más (17-2, 89%) |
+| Premier League | 142 | 73% | 76% | -3 | Tarjetas · Más (7-4, 64%) | Tiros · Menos (12-1, 92%) |
 | ATP 250 Stockholm | 15 | 73% | 77% | -4 |  |  |
-| Premier League | 141 | 74% | 76% | -2 | Tarjetas · Más (7-4, 64%) | Tiros · Menos (12-1, 92%) |
 | Primeira Liga | 54 | 74% | 76% | -2 | Goles · Menos (12-8, 60%) | Goles · Más (6-1, 86%) |
 | Süper Lig | 72 | 75% | 76% | -1 | Tiros · Más (3-3, 50%) | Corners · Menos (10-1, 91%) |
 | Eliteserien | 57 | 75% | 75% | +0 | Goles · Menos (5-2, 71%) | Corners · Menos (8-2, 80%) |
